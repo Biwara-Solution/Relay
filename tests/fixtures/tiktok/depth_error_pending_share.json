@@ -1,0 +1,4 @@
+{
+  "data": {},
+  "error": { "code": "spam_risk_too_many_pending_share", "message": "There may be at most 5 pending shares within any 24-hour period.", "log_id": "d1" }
+}

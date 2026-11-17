@@ -1,0 +1,52 @@
+[package]
+name = "relay"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+license = "UNLICENSED"
+publish = false
+description = "Relay: reusable platform clients (YouTube, TikTok, LinkedIn, Bluesky) with typed results and honest error classes."
+repository = "https://github.com/Biwara-Solution/Relay"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "deny"
+
+# Every external crate is pinned to an exact version (the same pins the Social-Network service used).
+[dependencies]
+async-trait = "=0.1.92"
+base64 = "=0.23.1"
+bytes = "=1.12.1"
+chrono = { version = "=0.4.45", default-features = false, features = ["clock", "serde", "std"] }
+futures = "=0.3.34"
+hex = "=0.4.3"
+# Decodes PNG/JPEG under hard limits and encodes the JPEG of the publish-time image conversion.
+# Only the png and jpeg codecs: no default features, no rayon, no other format.
+image = { version = "=0.25.10", default-features = false, features = ["jpeg", "png"] }
+# Deterministic Flate for the PDF pages of the LinkedIn carousel. 0.8.x on purpose: png depends on
+# miniz_oxide ^0.8, so the carousel PDF and the PNG decoder share one version.
+miniz_oxide = "=0.8.9"
+# ICC profile to sRGB transform for the image conversion. 0.8.x on purpose: the image crate depends
+# on moxcms ^0.8, so this is the single copy in the lock.
+moxcms = "=0.8.1"
+# Typed, low-level PDF writer for the LinkedIn image carousel sent as a document (deterministic bytes).
+pdf-writer = "=0.15.0"
+png = "=0.18.1"
+rand = "=0.10.3"
+reqwest = { version = "=0.13.5", default-features = false, features = ["json", "rustls", "stream"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = "=0.11.1"
+thiserror = "=2.0.21"
+tokio = { version = "=1.54.1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+tracing = "=0.1.44"
+unicode-segmentation = "=1.13.3"
+url = "=2.5.8"
+
+[dev-dependencies]
+axum = { version = "=0.8.9", features = ["macros"] }
+lopdf = { version = "=0.46.0", default-features = false }
+tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "fmt", "json"] }
+wiremock = "=0.6.5"

@@ -1,0 +1,8 @@
+{
+  "kind": "youtube#channelListResponse",
+  "pageInfo": { "totalResults": 2, "resultsPerPage": 5 },
+  "items": [
+    { "id": "UC-one", "snippet": { "title": "One", "customUrl": "@one" } },
+    { "id": "UC-two", "snippet": { "title": "" } }
+  ]
+}

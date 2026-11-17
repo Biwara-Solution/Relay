@@ -1,0 +1,4 @@
+{
+  "data": { "status": "FAILED", "fail_reason": "file_format_check_failed", "publicaly_available_post_id": [] },
+  "error": { "code": "ok", "message": "", "log_id": "s7" }
+}

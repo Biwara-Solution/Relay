@@ -1,0 +1,7 @@
+{
+  "kind": "youtube#video",
+  "etag": "e4",
+  "id": "vid-1",
+  "snippet": { "title": "Hi", "channelId": "UC-test-channel" },
+  "status": { "uploadStatus": "uploaded", "privacyStatus": "public" }
+}

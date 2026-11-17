@@ -1,0 +1,7 @@
+{
+  "data": {
+    "creator_nickname": "Creator One",
+    "privacy_level_options": ["SELF_ONLY"]
+  },
+  "error": { "code": "ok", "message": "", "log_id": "x" }
+}

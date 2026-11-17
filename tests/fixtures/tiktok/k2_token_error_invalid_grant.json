@@ -1,0 +1,5 @@
+{
+  "error": "invalid_grant",
+  "error_description": "Authorization code is expired or the refresh token was replaced.",
+  "log_id": "202206221854370101130062072500FFA3"
+}

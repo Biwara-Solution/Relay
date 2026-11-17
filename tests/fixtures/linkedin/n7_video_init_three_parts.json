@@ -1,0 +1,12 @@
+{
+  "value": {
+    "uploadUrlsExpireAt": 1633234498985,
+    "video": "urn:li:video:VID1",
+    "uploadToken": "tok-UP",
+    "uploadInstructions": [
+      { "uploadUrl": "__BASE__/dms-parts/0?sau=SECRETSIG0", "firstByte": 0, "lastByte": 4194303 },
+      { "uploadUrl": "__BASE__/dms-parts/1?sau=SECRETSIG1", "firstByte": 4194304, "lastByte": 8388607 },
+      { "uploadUrl": "__BASE__/dms-parts/2?sau=SECRETSIG2", "firstByte": 8388608, "lastByte": 12582911 }
+    ]
+  }
+}

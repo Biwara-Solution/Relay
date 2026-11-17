@@ -1,0 +1,4 @@
+{
+  "data": {},
+  "error": { "code": "spam_risk_user_banned_from_posting", "message": "The user is banned from posting.", "log_id": "l2" }
+}

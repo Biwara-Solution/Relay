@@ -1,0 +1,11 @@
+{
+  "value": {
+    "uploadUrlsExpireAt": 1633234498985,
+    "video": "urn:li:video:VID2",
+    "uploadToken": "",
+    "uploadInstructions": [
+      { "uploadUrl": "__BASE__/dms-parts/0", "firstByte": 0, "lastByte": 1999999 },
+      { "uploadUrl": "__BASE__/dms-parts/1", "firstByte": 2000000, "lastByte": 8999999 }
+    ]
+  }
+}

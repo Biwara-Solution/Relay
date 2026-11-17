@@ -1,0 +1,12 @@
+{
+  "results": {
+    "1234123": {
+      "name": { "localized": { "en_US": "Devtestco" }, "preferredLocale": { "country": "US", "language": "en" } },
+      "localizedName": "Devtestco",
+      "vanityName": "devtestcocompany",
+      "id": 1234123
+    }
+  },
+  "statuses": { "1234123": 200 },
+  "errors": {}
+}

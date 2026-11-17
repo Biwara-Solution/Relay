@@ -1,0 +1,4 @@
+{
+  "data": { "status": "FAILED", "fail_reason": "Some Reason With Spaces" },
+  "error": { "code": "ok", "message": "", "log_id": "s8" }
+}

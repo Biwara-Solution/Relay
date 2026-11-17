@@ -1,0 +1,9 @@
+{
+  "value": {
+    "video": "urn:li:video:VID4",
+    "uploadToken": "t",
+    "uploadInstructions": [
+      { "uploadUrl": "__BASE__/dms-parts/0", "firstByte": 0, "lastByte": 4194303 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "paging": {
+    "start": 0,
+    "count": 50,
+    "links": [
+      {
+        "type": "application/json",
+        "rel": "next",
+        "href": "/rest/organizationAcls?count=50&q=roleAssignee&role=ADMINISTRATOR&start=50&state=APPROVED"
+      }
+    ]
+  },
+  "elements": [
+    { "state": "APPROVED", "role": "ADMINISTRATOR", "organization": "urn:li:organization:111" },
+    { "state": "APPROVED", "role": "ADMINISTRATOR", "organizationTarget": "urn:li:organization:222" },
+    { "state": "APPROVED", "role": "ADMINISTRATOR", "organization": "urn:li:organizationBrand:333" }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "youtube#channelListResponse",
+  "etag": "e3",
+  "pageInfo": { "totalResults": 0, "resultsPerPage": 5 }
+}

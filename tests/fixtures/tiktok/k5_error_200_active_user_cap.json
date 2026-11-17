@@ -1,0 +1,4 @@
+{
+  "data": {},
+  "error": { "code": "reached_active_user_cap", "message": "The client reached its daily quota of active publishing users.", "log_id": "l3" }
+}

@@ -1,0 +1,1 @@
+{ "jobStatus": { "jobId": "job1", "did": "did:plc:alice123", "state": "JOB_STATE_PROCESSING", "progress": 40 } }

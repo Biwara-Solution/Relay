@@ -1,0 +1,4 @@
+{
+  "uri": "at://did:plc:alice123/app.bsky.feed.post/3kroot",
+  "value": { "$type": "app.bsky.feed.post", "text": "Hello", "createdAt": "2026-11-15T10:00:00.000Z" }
+}

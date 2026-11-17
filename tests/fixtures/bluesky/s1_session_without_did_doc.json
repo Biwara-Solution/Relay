@@ -1,0 +1,6 @@
+{
+  "did": "did:plc:alice123",
+  "handle": "alice.bsky.social",
+  "accessJwt": "access-token-two",
+  "refreshJwt": "refresh-token-two"
+}

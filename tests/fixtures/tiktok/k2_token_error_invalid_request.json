@@ -1,0 +1,5 @@
+{
+  "error": "invalid_request",
+  "error_description": "Redirect_uri is not matched with the uri when requesting code.",
+  "log_id": "202206221854370101130062072500FFA2"
+}

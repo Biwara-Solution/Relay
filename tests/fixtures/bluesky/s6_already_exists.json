@@ -1,0 +1,13 @@
+{
+  "jobId": "job1",
+  "did": "did:plc:alice123",
+  "state": "JOB_STATE_FAILED",
+  "error": "already_exists",
+  "message": "already_exists",
+  "blob": {
+    "$type": "blob",
+    "ref": { "$link": "bafkreivideo0123456789" },
+    "mimeType": "video/mp4",
+    "size": 5000
+  }
+}

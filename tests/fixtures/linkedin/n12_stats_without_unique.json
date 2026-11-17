@@ -1,0 +1,17 @@
+{
+  "paging": { "count": 10, "start": 0, "links": [] },
+  "elements": [
+    {
+      "organizationalEntity": "urn:li:organization:2414183",
+      "share": "urn:li:share:7000000000000000001",
+      "totalShareStatistics": {
+        "clickCount": 1,
+        "commentCount": 0,
+        "engagement": 0.2,
+        "impressionCount": 5,
+        "likeCount": 0,
+        "shareCount": 0
+      }
+    }
+  ]
+}

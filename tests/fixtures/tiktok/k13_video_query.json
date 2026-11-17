@@ -1,0 +1,4 @@
+{
+  "data": { "videos": [ { "id": "7123456789012345678", "view_count": 1200, "like_count": 85, "comment_count": 0, "share_count": 7 } ] },
+  "error": { "code": "ok", "message": "", "log_id": "m1" }
+}

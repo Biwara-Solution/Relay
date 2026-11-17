@@ -1,0 +1,17 @@
+{
+  "elements": [
+    {
+      "role": "ADMINISTRATOR",
+      "organization": "urn:li:organization:1234123",
+      "roleAssignee": "urn:li:person:abCdEf",
+      "state": "APPROVED"
+    },
+    {
+      "role": "ADMINISTRATOR",
+      "organization": "urn:li:organization:5555",
+      "roleAssignee": "urn:li:person:abCdEf",
+      "state": "APPROVED"
+    }
+  ],
+  "paging": { "count": 50, "start": 0, "links": [] }
+}

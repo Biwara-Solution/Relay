@@ -1,0 +1,9 @@
+{
+  "access_token": "act.ACCESS-two-secret",
+  "expires_in": 86400,
+  "refresh_token": "rft.REFRESH-two-secret",
+  "refresh_expires_in": 31536000,
+  "open_id": "open-1",
+  "scope": "user.info.basic,video.publish,video.list",
+  "token_type": "Bearer"
+}

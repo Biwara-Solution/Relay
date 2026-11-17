@@ -1,0 +1,8 @@
+{
+  "id": "urn:li:share:7000000000000000001",
+  "lifecycleState": "PUBLISHED",
+  "author": "urn:li:organization:2414183",
+  "visibility": "PUBLIC",
+  "content": { "media": { "id": "urn:li:document:C5F10AQGKQg_6y2a4sQ", "title": "Five slides" } },
+  "commentary": "test strings!"
+}

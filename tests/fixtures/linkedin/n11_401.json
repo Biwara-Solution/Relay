@@ -1,0 +1,1 @@
+{ "message": "Empty oauth2 access token", "status": 401, "code": "EMPTY_ACCESS_TOKEN" }

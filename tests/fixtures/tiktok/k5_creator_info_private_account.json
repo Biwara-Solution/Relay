@@ -1,0 +1,12 @@
+{
+  "data": {
+    "creator_username": "private.one",
+    "creator_nickname": "Private One",
+    "privacy_level_options": ["FOLLOWER_OF_CREATOR", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"],
+    "comment_disabled": true,
+    "duet_disabled": true,
+    "stitch_disabled": true,
+    "max_video_post_duration_sec": 60
+  },
+  "error": { "code": "ok", "message": "", "log_id": "202210112248442CB9319E1FB30C1073F4" }
+}

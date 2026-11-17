@@ -1,0 +1,4 @@
+{
+  "data": {},
+  "error": { "code": "scope_not_authorized", "message": "The user did not authorize the scope required for completing this request.", "log_id": "m4" }
+}

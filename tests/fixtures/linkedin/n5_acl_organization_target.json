@@ -1,0 +1,11 @@
+{
+  "paging": { "start": 0, "count": 50, "links": [] },
+  "elements": [
+    {
+      "state": "APPROVED",
+      "role": "ADMINISTRATOR",
+      "roleAssignee": "urn:li:person:A839rocZ",
+      "organizationTarget": "urn:li:organization:2414183"
+    }
+  ]
+}

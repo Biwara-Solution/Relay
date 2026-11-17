@@ -1,0 +1,8 @@
+{
+  "lifecycleState": "PUBLISHED",
+  "visibility": "PUBLIC",
+  "author": "urn:li:person:abc123",
+  "id": "urn:li:share:7000000000000000001",
+  "commentary": "Hello",
+  "lifecycleStateInfo": { "isEditedByAuthor": false }
+}

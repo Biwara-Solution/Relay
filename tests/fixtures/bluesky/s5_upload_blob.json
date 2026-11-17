@@ -1,0 +1,8 @@
+{
+  "blob": {
+    "$type": "blob",
+    "ref": { "$link": "bafkreiabcdefghijklmnop" },
+    "mimeType": "image/png",
+    "size": 1234
+  }
+}

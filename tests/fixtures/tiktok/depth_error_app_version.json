@@ -1,0 +1,4 @@
+{
+  "data": {},
+  "error": { "code": "app_version_check_failed", "message": "The TikTok app version is too old for the upload flow.", "log_id": "d3" }
+}

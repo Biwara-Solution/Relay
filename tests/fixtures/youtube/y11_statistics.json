@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "vid-1",
+      "statistics": {
+        "viewCount": "1234",
+        "likeCount": "56",
+        "dislikeCount": "0",
+        "favoriteCount": "0",
+        "commentCount": "7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "did": "did:plc:alice123",
+  "handle": "alice.bsky.social",
+  "emailConfirmed": true,
+  "didDoc": {
+    "id": "did:plc:alice123",
+    "service": [
+      { "id": "#atproto_pds", "type": "AtprotoPersonalDataServer", "serviceEndpoint": "https://pds.example.com" }
+    ]
+  }
+}

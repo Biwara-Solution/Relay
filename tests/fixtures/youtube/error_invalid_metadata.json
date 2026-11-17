@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": 400,
+    "message": "Invalid video metadata",
+    "errors": [ { "message": "Invalid video metadata", "domain": "youtube.video", "reason": "invalidVideoMetadata" } ]
+  }
+}

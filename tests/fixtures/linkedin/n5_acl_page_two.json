@@ -1,0 +1,7 @@
+{
+  "paging": { "start": 50, "count": 50, "links": [] },
+  "elements": [
+    { "state": "APPROVED", "role": "ADMINISTRATOR", "organization": "urn:li:organization:222" },
+    { "state": "APPROVED", "role": "ADMINISTRATOR", "organization": "urn:li:organization:444" }
+  ]
+}

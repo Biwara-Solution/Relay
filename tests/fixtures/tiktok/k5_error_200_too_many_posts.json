@@ -1,0 +1,4 @@
+{
+  "data": {},
+  "error": { "code": "spam_risk_too_many_posts", "message": "The user has reached the daily post cap.", "log_id": "l1" }
+}

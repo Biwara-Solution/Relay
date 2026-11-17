@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "name": "ascii",
+   "text": "Hello, world",
+   "chars": 12,
+   "utf16": 12,
+   "bytes": 12,
+   "graphemes": 12
+  },
+  {
+   "name": "empty",
+   "text": "",
+   "chars": 0,
+   "utf16": 0,
+   "bytes": 0,
+   "graphemes": 0
+  },
+  {
+   "name": "combining",
+   "text": "e\u0301",
+   "chars": 2,
+   "utf16": 2,
+   "bytes": 3,
+   "graphemes": 1
+  },
+  {
+   "name": "emoji",
+   "text": "\ud83d\ude00",
+   "chars": 1,
+   "utf16": 2,
+   "bytes": 4,
+   "graphemes": 1
+  },
+  {
+   "name": "family",
+   "text": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+   "chars": 7,
+   "utf16": 11,
+   "bytes": 25,
+   "graphemes": 1
+  },
+  {
+   "name": "flag",
+   "text": "\ud83c\uddee\ud83c\udde9",
+   "chars": 2,
+   "utf16": 4,
+   "bytes": 8,
+   "graphemes": 1
+  },
+  {
+   "name": "skin",
+   "text": "\ud83d\udc4d\ud83c\udffd",
+   "chars": 2,
+   "utf16": 4,
+   "bytes": 8,
+   "graphemes": 1
+  },
+  {
+   "name": "keycap",
+   "text": "1\ufe0f\u20e3",
+   "chars": 3,
+   "utf16": 3,
+   "bytes": 7,
+   "graphemes": 1
+  },
+  {
+   "name": "crlf",
+   "text": "a\r\nb",
+   "chars": 4,
+   "utf16": 4,
+   "bytes": 4,
+   "graphemes": 3
+  },
+  {
+   "name": "hangul_jamo",
+   "text": "\u1112\u1161\u11ab",
+   "chars": 3,
+   "utf16": 3,
+   "bytes": 9,
+   "graphemes": 1
+  },
+  {
+   "name": "thai",
+   "text": "\u0e01\u0e47",
+   "chars": 2,
+   "utf16": 2,
+   "bytes": 6,
+   "graphemes": 1
+  },
+  {
+   "name": "cjk",
+   "text": "\u65e5\u672c\u8a9e",
+   "chars": 3,
+   "utf16": 3,
+   "bytes": 9,
+   "graphemes": 3
+  },
+  {
+   "name": "bahasa_flag",
+   "text": "Selamat pagi \ud83c\uddee\ud83c\udde9",
+   "chars": 15,
+   "utf16": 17,
+   "bytes": 21,
+   "graphemes": 14
+  },
+  {
+   "name": "combining_300",
+   "text": "a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301a\u0301",
+   "chars": 600,
+   "utf16": 600,
+   "bytes": 900,
+   "graphemes": 300
+  }
+ ]
+}
