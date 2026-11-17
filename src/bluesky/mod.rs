@@ -7,6 +7,7 @@ pub mod metrics;
 pub mod publish;
 pub mod read;
 pub mod reply;
+pub mod repost;
 pub mod rules;
 pub mod session;
 pub mod video;
