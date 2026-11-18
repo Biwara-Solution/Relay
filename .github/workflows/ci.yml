@@ -1,0 +1,120 @@
+name: ci
+
+# What every push and pull request to main or development must pass. It runs the same commands as
+# a developer does locally (see README.md). It never runs the live tests (they need real accounts
+# and are opt-in), never fuzzes, and builds no content or screenshots.
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    name: fmt, clippy, tests, docs, release build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # rustup reads rust-toolchain.toml (channel 1.99.1, rustfmt and clippy) and installs it.
+      - name: Install the pinned toolchain
+        run: rustup show
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Tests
+        run: cargo test --locked
+
+      - name: Documentation
+        run: cargo doc --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+      - name: Release build
+        run: cargo build --locked --release
+
+      - name: Examples
+        run: cargo build --examples --locked
+
+  supply-chain:
+    name: audit and deny
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+
+      - name: Cache the audit tools
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin
+          key: tools-${{ runner.os }}-audit-deny-v1
+
+      - name: Install cargo-audit and cargo-deny
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: cargo install --locked cargo-audit cargo-deny
+
+      # `unmaintained` warnings are shown, a vulnerability or a yanked crate fails.
+      - name: Audit
+        run: cargo audit
+
+      # deny.toml: no sqlx, redis, openssl, native-tls, axum as a normal dependency; crates.io only;
+      # licences checked; private crates ignored; RUSTSEC-2026-0543 ignored with its reason.
+      - name: Deny
+        run: cargo deny --locked check advisories bans licenses sources
+
+  semver:
+    name: semver checks (informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The crate is 0.1.0 and several changes since main are deliberately breaking (see
+    # CHANGELOG.md), so this job reports and does not fail the run. It becomes blocking when a
+    # release is tagged and the baseline is that tag.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: rustup show
+
+      - name: Cache the tool
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin
+          key: tools-${{ runner.os }}-semver-v1
+
+      - name: Install cargo-semver-checks
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: cargo install --locked cargo-semver-checks
+
+      - name: Semver checks against main
+        run: cargo semver-checks --baseline-rev origin/main
