@@ -111,6 +111,14 @@ pub fn classify(phase: Phase, seen: Seen) -> ErrorClass {
     match seen {
         Seen::ConnectFailed => Retryable,
         Seen::TransportLost | Seen::MalformedSuccess => unsure(phase),
+        // A server error while the post is being created does not say whether it was created, so
+        // no hint of the platform can turn it into "refused" (or "expired" or "limited"). `501`
+        // is the exception: the server does not implement the call at all, so nothing was done.
+        Seen::Status { status, .. }
+            if phase == Phase::Commit && (500..=599).contains(&status) && status != 501 =>
+        {
+            OutcomeUnknown
+        }
         Seen::Status { status, hint } => match hint {
             Hint::AuthExpired => AuthExpired,
             Hint::RateLimited => RateLimited,
