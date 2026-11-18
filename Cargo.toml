@@ -26,7 +26,8 @@ hex = "=0.4.3"
 # Only the png and jpeg codecs: no default features, no rayon, no other format.
 image = { version = "=0.25.10", default-features = false, features = ["jpeg", "png"] }
 # Deterministic Flate for the PDF pages of the LinkedIn carousel. 0.8.x on purpose: png depends on
-# miniz_oxide ^0.8, so the carousel PDF and the PNG decoder share one version.
+# miniz_oxide ^0.8, so the carousel PDF and png share that copy. The lock also holds miniz_oxide
+# 0.9.1, pulled in by flate2 (a png dependency); no Relay code calls it.
 miniz_oxide = "=0.8.9"
 # ICC profile to sRGB transform for the image conversion. 0.8.x on purpose: the image crate depends
 # on moxcms ^0.8, so this is the single copy in the lock.
