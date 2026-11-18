@@ -11,8 +11,9 @@
 //! The delivery core keeps only the AT-URI of a published post, so the `cid` of each referenced
 //! post is **read, never assumed**: `com.atproto.repo.getRecord` answers `uri` and `cid` for a
 //! record (lexicon read 15 Nov 2026; `cid` is optional in the answer, so a missing one refuses
-//! the reply). The read has no side effect. When it fails, **nothing is written**: the failure is
-//! a local refusal (no HTTP status in the error), which the provider maps to "not sent".
+//! the reply). The read has no side effect. When it fails, **nothing is written**: a missing
+//! record or an unusable answer is a local refusal (no HTTP status in the error), and a read that
+//! the platform fails keeps its own class (`Retryable`, `RateLimited`, `AuthExpired`).
 //!
 //! The write is [`super::publish::create_post`]: one `createRecord`, never repeated.
 //!
@@ -51,9 +52,11 @@ fn unreadable(code: &str, message: &str) -> SdkError {
 
 /// Reads the `cid` of the post at `at_uri` (a `getRecord`) and returns its strong reference.
 ///
-/// Every failure is a local refusal: the address is not a post of this account
-/// (`bad_record_id`, `account_mismatch`), the record is gone (`parent_not_found`), the answer is
-/// unusable (`parent_cid_missing`) or the read failed (`parent_read_failed`).
+/// A local refusal says why no reference can be made: the address is not a post of this account
+/// (`bad_record_id`, `account_mismatch`), the record is gone (`parent_not_found`) or the answer is
+/// unusable (`parent_cid_missing`, `parent_read_failed` for another record). A read that fails
+/// (a `5xx`, a `429`, a `401`) returns its own error with its real class. Either way nothing is
+/// written.
 pub async fn strong_ref(
     http: &Http,
     session: &BlueskyCredential,
@@ -95,10 +98,10 @@ pub async fn strong_ref(
             "parent_not_found",
             "the post to reply to does not exist (any more)",
         )),
-        Err(_) => Err(unreadable(
-            "parent_read_failed",
-            "the post to reply to could not be read",
-        )),
+        // The read failed for a reason of its own (the server, a limit, the credential): the
+        // error keeps its class, status and code so the caller can retry or reconnect. It is a
+        // Read-phase error, so nothing was written.
+        Err(error) => Err(error),
     }
 }
 

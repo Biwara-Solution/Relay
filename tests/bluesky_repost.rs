@@ -10,13 +10,13 @@ mod support;
 mod common;
 
 use relay::bluesky::repost::{REPOST_COLLECTION, create};
-use relay::error::{ErrorClass, SdkError};
+use relay::error::{ErrorClass, Phase, SdkError};
 use serde_json::json;
 use wiremock::matchers::{method, path, query_param};
 use wiremock::{Mock, MockServer};
 
 use common::{DID, answer, body_json, credential, requests_to};
-use support::fast_http;
+use support::{Turn, fast_http, scripted_server};
 
 const GET_RECORD: &str = "com.atproto.repo.getRecord";
 const CREATE_RECORD: &str = "com.atproto.repo.createRecord";
@@ -165,4 +165,89 @@ async fn an_answer_that_is_not_an_address_is_malformed() {
         .await
         .expect_err("malformed");
     assert_eq!(error.code, "record_malformed");
+}
+
+#[tokio::test]
+async fn a_failed_read_of_the_post_keeps_its_real_class_and_writes_nothing() {
+    let cases = [
+        (
+            500,
+            r#"{"error":"InternalServerError"}"#,
+            ErrorClass::Retryable,
+        ),
+        (
+            429,
+            r#"{"error":"RateLimitExceeded"}"#,
+            ErrorClass::RateLimited,
+        ),
+        (
+            401,
+            r#"{"error":"AuthenticationRequired"}"#,
+            ErrorClass::AuthExpired,
+        ),
+    ];
+    for (status, body, class) in cases {
+        let server = MockServer::start().await;
+        Mock::given(method("GET"))
+            .and(path(format!("/xrpc/{GET_RECORD}")))
+            .respond_with(answer(status, body))
+            .mount(&server)
+            .await;
+        mount_create(&server, 200, CREATED).await;
+        let session = credential(&server.uri(), 3600, 86_400);
+
+        let error = create(&fast_http(), &session, &uri("3kpost"))
+            .await
+            .expect_err("the read fails");
+        assert_eq!(error.class, class, "{status}: {error}");
+        assert_eq!(error.status, Some(status), "{status}: {error}");
+        assert_eq!(error.phase, Phase::Read, "{status}: {error}");
+        assert!(error.nothing_created(), "{status}: {error}");
+        assert!(
+            requests_to(&server, CREATE_RECORD).await.is_empty(),
+            "{status}: a failed read writes nothing"
+        );
+    }
+}
+
+#[tokio::test]
+async fn a_lost_answer_to_the_write_is_unknown_and_the_write_is_sent_once() {
+    let record = json!({ "uri": uri("3kpost"), "cid": "bafypost", "value": {} }).to_string();
+    let (addr, log) = scripted_server(vec![
+        Turn::Reply {
+            status: 200,
+            body: record,
+        },
+        Turn::DropAfterRequest,
+    ]);
+    let session = credential(&format!("http://{addr}"), 3600, 86_400);
+
+    let error = create(&fast_http(), &session, &uri("3kpost"))
+        .await
+        .expect_err("the answer is lost");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown, "{error}");
+    assert!(!error.nothing_created(), "{error}");
+    let log = log.lock().expect("log lock");
+    let writes = log
+        .iter()
+        .filter(|line| line.contains("createRecord"))
+        .count();
+    assert_eq!(writes, 1, "the write is never repeated: {log:?}");
+}
+
+#[tokio::test]
+#[ignore = "bug (l): a repost is not idempotent; fixed in Tier 4"]
+async fn a_post_that_is_already_reposted_is_not_reposted_again() {
+    let server = MockServer::start().await;
+    mount_record(&server, "3kpost", "bafypost").await;
+    mount_create(&server, 200, CREATED).await;
+    let session = credential(&server.uri(), 3600, 86_400);
+
+    let _first = create(&fast_http(), &session, &uri("3kpost")).await;
+    let _second = create(&fast_http(), &session, &uri("3kpost")).await;
+    assert_eq!(
+        requests_to(&server, CREATE_RECORD).await.len(),
+        1,
+        "the second call finds the repost and writes nothing"
+    );
 }
