@@ -31,8 +31,16 @@ fn plan(size: u64) -> ChunkPlan {
     ChunkPlan::new(size, DEFAULT_CHUNK).expect("plan")
 }
 
-async fn serving(route: &str, status: u16, body: Value) -> MockServer {
+/// The upload address of a fake: on the fake's own origin, the only host a test can trust.
+fn local_upload(server: &MockServer) -> String {
+    format!("{}/up/inbox?upload_id=SECRET-UP-9", server.uri())
+}
+
+async fn serving(route: &str, status: u16, mut body: Value) -> MockServer {
     let server = MockServer::start().await;
+    if body["data"]["upload_url"] == UPLOAD_URL {
+        body["data"]["upload_url"] = Value::String(local_upload(&server));
+    }
     Mock::given(method("POST"))
         .and(path(route))
         .respond_with(json_response(status, body))
@@ -672,7 +680,7 @@ async fn q_k19_inbox_video_body_has_no_post_info() {
     .await
     .expect("inbox init");
     assert_eq!(response.publish_id, "v_inbox_file~v2.555000111");
-    assert_eq!(response.upload_url.expose(), UPLOAD_URL);
+    assert_eq!(response.upload_url.expose(), &local_upload(&server));
     assert!(
         !format!("{response:?}").contains("SECRET-UP-9"),
         "the upload URL is a secret"

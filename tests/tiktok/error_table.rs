@@ -7,7 +7,8 @@ use relay::tiktok::errors::{hint_for, read_error, token_hint};
 fn every_documented_code_has_its_hint() {
     for (code, hint) in [
         ("access_token_invalid", Hint::AuthExpired),
-        ("scope_not_authorized", Hint::AuthExpired),
+        // the member did not grant the scope: a refusal, not an expired token
+        ("scope_not_authorized", Hint::Refused),
         ("rate_limit_exceeded", Hint::RateLimited),
         ("spam_risk_too_many_posts", Hint::RateLimited),
         ("spam_risk_user_banned_from_posting", Hint::Refused),

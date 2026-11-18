@@ -19,6 +19,7 @@ mod post_metrics;
 mod publish_status;
 mod rule_checks;
 mod strict_host;
+mod upload_url_trust;
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 

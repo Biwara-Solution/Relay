@@ -67,5 +67,5 @@ pub async fn init_video(
         .json(&body)
         .send(read_error)
         .await?;
-    read_init_answer(&answer)
+    read_init_answer(&answer, endpoints)
 }

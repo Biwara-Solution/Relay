@@ -28,8 +28,8 @@ pub const UNAUDITED_CODE: &str = "unaudited_client_can_only_post_to_private_acco
 /// hint, and the status decides.
 pub fn hint_for(code: &str) -> Hint {
     match code {
-        // 401, creator info, init and status pages.
-        "access_token_invalid" | "scope_not_authorized" => Hint::AuthExpired,
+        // 401, creator info, init and status pages: the token is no good.
+        "access_token_invalid" => Hint::AuthExpired,
         // 429, and the daily cap of one creator.
         // `spam_risk_too_many_pending_share` is the cap of 5 pending shares in 24 hours of the
         // inbox flow (K16, K19): a limit, so a person may try again later.
@@ -45,6 +45,9 @@ pub fn hint_for(code: &str) -> Hint {
         // The inbox flow needs TikTok 31.8 or later on the creator's phone (K16).
         | "app_version_check_failed"
         | "invalid_param"
+        // The member did not grant the scope the call needs: reconnecting the same token does not
+        // help, so it is a refusal and does not flag the account as expired.
+        | "scope_not_authorized"
         | "invalid_publish_id"
         | "token_not_authorized_for_specified_publish_id" => Hint::Refused,
         _ => Hint::None,

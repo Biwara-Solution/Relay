@@ -28,7 +28,7 @@ use bytes::Bytes;
 use reqwest::Method;
 
 use crate::error::{ErrorClass, Phase, SdkError};
-use crate::http::{ApiError, Http};
+use crate::http::{ApiError, Http, untrusted_upload_url};
 use crate::media::{ChunkReader, MediaSource};
 use crate::secret::Secret;
 
@@ -206,6 +206,28 @@ async fn send_chunk(
     }
 }
 
+/// True for an address the video may be sent to: https, or http on a loopback address (a local
+/// test host), and no user or password. Where the address came from is checked by `init`, which
+/// knows the endpoints; this is the check that holds for any caller of [`upload_chunks`].
+fn upload_target_is_acceptable(address: &str) -> bool {
+    let Ok(url) = url::Url::parse(address) else {
+        return false;
+    };
+    if !url.username().is_empty() || url.password().is_some() {
+        return false;
+    }
+    match url.scheme() {
+        "https" => url.host().is_some(),
+        "http" => match url.host() {
+            Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
+            Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+            Some(url::Host::Domain(name)) => name.eq_ignore_ascii_case("localhost"),
+            None => false,
+        },
+        _ => false,
+    }
+}
+
 /// Uploads `source` to `upload_url` in the chunks of `plan`, one after the other, holding one chunk
 /// in memory at a time. Returns when TikTok answered `201` to the final chunk.
 ///
@@ -218,6 +240,9 @@ pub async fn upload_chunks(
     plan: &ChunkPlan,
     mime: &str,
 ) -> Result<(), SdkError> {
+    if !upload_target_is_acceptable(upload_url.expose()) {
+        return Err(untrusted_upload_url(PLATFORM, Phase::Upload));
+    }
     if plan.video_size != source.size() || plan.total_chunk_count == 0 {
         return Err(SdkError::refused(
             PLATFORM,

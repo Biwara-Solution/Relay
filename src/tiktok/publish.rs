@@ -22,7 +22,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::error::{Phase, SdkError};
-use crate::http::{Answer, Http};
+use crate::http::{Answer, Http, is_trusted_upload_url, untrusted_upload_url};
 use crate::secret::Secret;
 
 use super::errors::{PLATFORM, checked, read_error};
@@ -126,20 +126,30 @@ pub async fn init_video(
         .json(&body)
         .send(read_error)
         .await?;
-    read_init_answer(&answer)
+    read_init_answer(&answer, endpoints)
 }
 
-/// Reads the answer of a video `init` (direct or inbox): the publish id and the upload URL.
-pub(super) fn read_init_answer(answer: &Answer) -> Result<InitResponse, SdkError> {
+/// Reads the answer of a video `init` (direct or inbox): the publish id and the upload URL. The
+/// upload URL receives the video, so it must be on TikTok's own hosts (or, in a test, on the
+/// configured origin); anything else is refused before a byte is sent.
+pub(super) fn read_init_answer(
+    answer: &Answer,
+    endpoints: &TikTokEndpoints,
+) -> Result<InitResponse, SdkError> {
     let value = checked(answer)?;
     let data = value.get("data").unwrap_or(&Value::Null);
     let publish_id = data.get("publish_id").and_then(Value::as_str);
     let upload_url = data.get("upload_url").and_then(Value::as_str);
     match (publish_id, upload_url) {
-        (Some(id), Some(url)) if !id.is_empty() && !url.is_empty() => Ok(InitResponse {
-            publish_id: id.to_string(),
-            upload_url: Secret::new(url.to_string()),
-        }),
+        (Some(id), Some(url)) if !id.is_empty() && !url.is_empty() => {
+            if !is_trusted_upload_url(url, &endpoints.api_base) {
+                return Err(untrusted_upload_url(PLATFORM, answer.phase));
+            }
+            Ok(InitResponse {
+                publish_id: id.to_string(),
+                upload_url: Secret::new(url.to_string()),
+            })
+        }
         _ => Err(answer.malformed(
             "init_answer_malformed",
             "the init answer has no publish id or upload URL",
