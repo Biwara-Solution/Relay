@@ -47,6 +47,7 @@ unicode-segmentation = "=1.13.3"
 url = "=2.5.8"
 
 [dev-dependencies]
+tokio = { version = "=1.54.1", features = ["test-util"] }
 axum = { version = "=0.8.9", features = ["macros"] }
 lopdf = { version = "=0.46.0", default-features = false }
 tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "fmt", "json"] }

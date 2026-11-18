@@ -4,7 +4,10 @@ use relay::error::ErrorClass;
 use relay::linkedin::publish::{MediaRef, PostContent, PostRequest, post_body};
 use wiremock::ResponseTemplate;
 
-use crate::common::{ORG, PERSON, POST, api_at, body_json, fake, happy, header, matching, seen};
+use crate::common::{
+    ORG, PERSON, POST, api_at, body_json, error_answer, fake, happy, header, matching, seen,
+};
+use crate::support::{Turn, scripted_server};
 
 fn text_post(commentary: &str) -> PostRequest {
     PostRequest {
@@ -240,4 +243,87 @@ async fn a_refused_post_sends_nothing() {
         .expect_err("refused");
     assert_eq!(error.code, "invalid_author");
     assert!(seen(&server).await.is_empty());
+}
+
+async fn create_with(status: u16, body: &str) -> (relay::error::SdkError, usize) {
+    let body = body.to_string();
+    let server =
+        fake(move |request| is_post(request).then(|| error_answer(status, body.clone()))).await;
+    let error = api_at(&server.uri())
+        .create_post(&text_post("Hello"))
+        .await
+        .expect_err("the create is refused");
+    let creates = matching(&seen(&server).await, "POST", "/rest/posts").len();
+    (error, creates)
+}
+
+#[tokio::test]
+async fn a_401_on_create_is_an_expired_credential_and_nothing_was_created() {
+    let (error, creates) = create_with(
+        401,
+        r#"{"status":401,"code":"REVOKED_ACCESS_TOKEN","message":"The token has been revoked"}"#,
+    )
+    .await;
+    assert_eq!(error.class, ErrorClass::AuthExpired, "{error}");
+    assert_eq!(error.status, Some(401));
+    assert!(error.nothing_created(), "{error}");
+    assert_eq!(creates, 1, "a create is sent once");
+}
+
+#[tokio::test]
+async fn a_409_on_create_does_not_say_whether_the_post_exists() {
+    let (error, creates) = create_with(409, r#"{"status":409,"message":"conflict"}"#).await;
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown, "{error}");
+    assert!(!error.nothing_created(), "{error}");
+    assert_eq!(creates, 1);
+}
+
+#[tokio::test]
+async fn a_duplicate_post_is_refused_not_retried_and_not_unknown() {
+    // The body shape of LinkedIn's duplicate answer is UNCONFIRMED until the live run (Tier 5);
+    // what is pinned here is the class of a 422: refused, nothing created, sent once.
+    let (error, creates) = create_with(
+        422,
+        r#"{"status":422,"message":"Content is a duplicate of urn:li:share:7000000000000000009"}"#,
+    )
+    .await;
+    assert_eq!(error.class, ErrorClass::RuleRefused, "{error}");
+    assert_eq!(error.status, Some(422));
+    assert!(error.nothing_created(), "{error}");
+    assert_eq!(creates, 1);
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_create_that_times_out_is_unknown_and_sent_once() {
+    // The host reads the request and never answers. The clock is paused, so the 60 s timeout of the
+    // call fires as soon as the runtime is idle.
+    let (addr, log) = scripted_server(vec![Turn::Hang {
+        real: std::time::Duration::from_secs(5),
+    }]);
+    let error = api_at(&format!("http://{addr}"))
+        .create_post(&text_post("Hello"))
+        .await
+        .expect_err("the call times out");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown, "{error}");
+    assert!(!error.nothing_created(), "{error}");
+    // With the clock paused the timeout can fire before the host has logged the request, so give
+    // the host thread a moment of real time. A repeat would need a second connection and the host
+    // serves only one.
+    std::thread::sleep(std::time::Duration::from_millis(300));
+    assert!(
+        log.lock().expect("log lock").len() <= 1,
+        "a create is sent at most once"
+    );
+}
+
+#[tokio::test]
+async fn a_lost_answer_to_a_create_is_unknown_and_sent_once() {
+    let (addr, log) = scripted_server(vec![Turn::DropAfterRequest]);
+    let error = api_at(&format!("http://{addr}"))
+        .create_post(&text_post("Hello"))
+        .await
+        .expect_err("the answer is lost");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown, "{error}");
+    assert!(!error.nothing_created(), "{error}");
+    assert_eq!(log.lock().expect("log lock").len(), 1);
 }
