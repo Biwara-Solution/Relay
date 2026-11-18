@@ -11,6 +11,7 @@ mod oauth_core;
 mod pkce;
 mod redaction;
 mod rules_core;
+mod secret;
 mod text_fixtures;
 mod token_manager;
 mod upload_url;

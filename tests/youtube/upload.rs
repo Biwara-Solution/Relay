@@ -468,6 +468,72 @@ async fn q_y6_a_stream_that_does_not_match_its_size_never_sends_the_last_chunk()
 }
 
 #[tokio::test]
+async fn q_y7_a_source_that_fails_after_an_open_outcome_leaves_the_outcome_open() {
+    // The second chunk is cut off after half of it landed, so the upload resumes in the middle of
+    // it and has to read the rest from the source. The source fails there: the video may exist,
+    // so the outcome stays open and the code says why the source was not read.
+    let w = world().await;
+    w.fake
+        .script(|s| drop(s.chunk_faults.insert(1, reset(CHUNK / 2))));
+    let broken = ScriptedSource::new(
+        4 * CHUNK,
+        vec![
+            Step::Data(vec![1; (2 * CHUNK) as usize]),
+            Step::Fail("disk"),
+        ],
+    );
+    let error =
+        w.yt.upload_video(&token(), &request(), &broken, &w.sink(), CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "media_unreadable");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown);
+    assert_eq!(error.phase, Phase::Commit);
+    assert!(!error.nothing_created());
+    assert_eq!(
+        w.fake.chunks().len(),
+        2,
+        "nothing was sent after the failure"
+    );
+}
+
+#[tokio::test]
+async fn q_y7_a_source_that_ends_early_after_an_open_outcome_is_unknown_too() {
+    let w = world().await;
+    w.fake
+        .script(|s| drop(s.chunk_faults.insert(1, reset(CHUNK / 2))));
+    // Declared 4 chunks; the stream ends 100 bytes after the second one.
+    let short = ScriptedSource::new(
+        4 * CHUNK,
+        vec![Step::Data(vec![1; (2 * CHUNK + 100) as usize])],
+    );
+    let error =
+        w.yt.upload_video(&token(), &request(), &short, &w.sink(), CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "media_length_mismatch");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown);
+    assert_eq!(error.phase, Phase::Commit);
+    assert!(!error.nothing_created());
+    assert_eq!(w.fake.chunks().len(), 2);
+}
+
+#[tokio::test]
+async fn q_y5_a_non_success_answer_below_400_to_the_session_request_sends_nothing() {
+    // A 304 is not an error status for the HTTP layer and not a success for the upload: it is an
+    // unexpected answer, and no byte leaves.
+    let w = world().await;
+    w.fake.script(|s| s.init_reply = Some((304, String::new())));
+    let sink = w.sink();
+    let error = w.upload(2 * CHUNK, &sink).await.unwrap_err();
+    assert_eq!(error.status, Some(304));
+    assert!(error.nothing_created());
+    assert!(w.fake.chunks().is_empty(), "no byte may leave");
+    assert!(sink.sessions.lock().expect("sessions lock").is_empty());
+    assert!(!w.log().contains(&"sink".to_string()));
+}
+
+#[tokio::test]
 async fn q_y7_connection_reset_status_query_then_resume() {
     // The chunk landed, the answer did not: the status query says so and the upload goes on.
     let w = world().await;
