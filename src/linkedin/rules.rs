@@ -94,7 +94,7 @@ pub fn carousel_rules() -> PlatformRules {
     }
 }
 
-/// Checks a post against [`rules`]. A video whose length is not known passes: the service does not
+/// Checks a post against [`rules()`]. A video whose length is not known passes: the service does not
 /// always probe it, and LinkedIn itself refuses a video of the wrong length when it processes it
 /// (`PROCESSING_FAILED`), before anything is posted.
 pub fn check_post(caption: &str, media: &[MediaFacts]) -> Result<(), RuleViolation> {

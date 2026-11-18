@@ -8,7 +8,7 @@
 //! - reads the answer through a bounded reader (1 MiB; a larger success answer is
 //!   `MalformedSuccess`),
 //! - turns every status of 400 or more into an [`SdkError`] through the platform's [`ErrorReader`]
-//!   and [`classify`],
+//!   and [`classify`](crate::classify),
 //! - repeats a request only in the `Read` and `Upload` phases, only when its body can be replayed,
 //!   at most 3 times in all, 500 ms doubling, honouring `Retry-After` up to 30 seconds. A
 //!   `Commit`-phase request is never repeated here.
