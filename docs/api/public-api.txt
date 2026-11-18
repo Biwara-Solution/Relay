@@ -118,9 +118,13 @@ pub fn relay::bluesky::errors::error_reader(u16, &[u8]) -> relay::http::ApiError
 pub fn relay::bluesky::errors::service_error_reader(u16, &[u8]) -> relay::http::ApiError
 pub fn relay::bluesky::errors::sign_in_error_reader(u16, &[u8]) -> relay::http::ApiError
 pub mod relay::bluesky::facets
-pub enum relay::bluesky::facets::FacetFeature
+#[non_exhaustive] pub enum relay::bluesky::facets::FacetFeature
 pub relay::bluesky::facets::FacetFeature::Link
 pub relay::bluesky::facets::FacetFeature::Link::uri: alloc::string::String
+pub relay::bluesky::facets::FacetFeature::Mention
+pub relay::bluesky::facets::FacetFeature::Mention::did: alloc::string::String
+pub relay::bluesky::facets::FacetFeature::Tag
+pub relay::bluesky::facets::FacetFeature::Tag::tag: alloc::string::String
 impl core::clone::Clone for relay::bluesky::facets::FacetFeature
 pub fn relay::bluesky::facets::FacetFeature::clone(&self) -> relay::bluesky::facets::FacetFeature
 impl core::cmp::Eq for relay::bluesky::facets::FacetFeature
@@ -269,7 +273,59 @@ impl<T> tracing::instrument::Instrument for relay::bluesky::facets::Facet
 impl<T> tracing::instrument::WithSubscriber for relay::bluesky::facets::Facet
 impl<T> typenum::type_operators::Same for relay::bluesky::facets::Facet
 pub type relay::bluesky::facets::Facet::Output = T
+#[non_exhaustive] pub struct relay::bluesky::facets::MentionCandidate
+pub relay::bluesky::facets::MentionCandidate::handle: alloc::string::String
+pub relay::bluesky::facets::MentionCandidate::index: relay::bluesky::facets::ByteSlice
+impl core::clone::Clone for relay::bluesky::facets::MentionCandidate
+pub fn relay::bluesky::facets::MentionCandidate::clone(&self) -> relay::bluesky::facets::MentionCandidate
+impl core::cmp::Eq for relay::bluesky::facets::MentionCandidate
+impl core::cmp::PartialEq for relay::bluesky::facets::MentionCandidate
+pub fn relay::bluesky::facets::MentionCandidate::eq(&self, &relay::bluesky::facets::MentionCandidate) -> bool
+impl core::fmt::Debug for relay::bluesky::facets::MentionCandidate
+pub fn relay::bluesky::facets::MentionCandidate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::bluesky::facets::MentionCandidate
+impl core::marker::Freeze for relay::bluesky::facets::MentionCandidate
+impl core::marker::Send for relay::bluesky::facets::MentionCandidate
+impl core::marker::Sync for relay::bluesky::facets::MentionCandidate
+impl core::marker::Unpin for relay::bluesky::facets::MentionCandidate
+impl core::marker::UnsafeUnpin for relay::bluesky::facets::MentionCandidate
+impl core::panic::unwind_safe::RefUnwindSafe for relay::bluesky::facets::MentionCandidate
+impl core::panic::unwind_safe::UnwindSafe for relay::bluesky::facets::MentionCandidate
+impl<T, U> core::convert::Into<U> for relay::bluesky::facets::MentionCandidate where U: core::convert::From<T>
+pub fn relay::bluesky::facets::MentionCandidate::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::bluesky::facets::MentionCandidate where U: core::convert::Into<T>
+pub type relay::bluesky::facets::MentionCandidate::Error = core::convert::Infallible
+pub fn relay::bluesky::facets::MentionCandidate::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::bluesky::facets::MentionCandidate where U: core::convert::TryFrom<T>
+pub type relay::bluesky::facets::MentionCandidate::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::bluesky::facets::MentionCandidate::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::bluesky::facets::MentionCandidate where T: core::clone::Clone
+pub type relay::bluesky::facets::MentionCandidate::Owned = T
+pub fn relay::bluesky::facets::MentionCandidate::clone_into(&self, &mut T)
+pub fn relay::bluesky::facets::MentionCandidate::to_owned(&self) -> T
+impl<T> core::any::Any for relay::bluesky::facets::MentionCandidate where T: 'static + ?core::marker::Sized
+pub fn relay::bluesky::facets::MentionCandidate::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::bluesky::facets::MentionCandidate where T: ?core::marker::Sized
+pub fn relay::bluesky::facets::MentionCandidate::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::bluesky::facets::MentionCandidate where T: ?core::marker::Sized
+pub fn relay::bluesky::facets::MentionCandidate::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::bluesky::facets::MentionCandidate where T: core::clone::Clone
+pub unsafe fn relay::bluesky::facets::MentionCandidate::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::bluesky::facets::MentionCandidate
+pub fn relay::bluesky::facets::MentionCandidate::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::bluesky::facets::MentionCandidate
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::bluesky::facets::MentionCandidate where T: ?core::marker::Sized
+pub fn relay::bluesky::facets::MentionCandidate::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::bluesky::facets::MentionCandidate::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::bluesky::facets::MentionCandidate
+impl<T> tracing::instrument::WithSubscriber for relay::bluesky::facets::MentionCandidate
+impl<T> typenum::type_operators::Same for relay::bluesky::facets::MentionCandidate
+pub type relay::bluesky::facets::MentionCandidate::Output = T
 pub fn relay::bluesky::facets::link_facets(&str) -> alloc::vec::Vec<relay::bluesky::facets::Facet>
+pub fn relay::bluesky::facets::mention_candidates(&str) -> alloc::vec::Vec<relay::bluesky::facets::MentionCandidate>
+pub async fn relay::bluesky::facets::mention_facets(&relay::http::Http, &str, &str) -> core::result::Result<alloc::vec::Vec<relay::bluesky::facets::Facet>, relay::error::SdkError>
+pub fn relay::bluesky::facets::tag_facets(&str) -> alloc::vec::Vec<relay::bluesky::facets::Facet>
+pub fn relay::bluesky::facets::text_facets(&str) -> alloc::vec::Vec<relay::bluesky::facets::Facet>
 pub mod relay::bluesky::metrics
 pub const relay::bluesky::metrics::PUBLIC_APPVIEW: &str
 pub async fn relay::bluesky::metrics::fetch_post_metrics(&relay::http::Http, &str, &str) -> core::result::Result<relay::metrics::MetricsReading, relay::error::SdkError>
@@ -434,6 +490,7 @@ impl relay::bluesky::publish::PostRecord
 pub fn relay::bluesky::publish::PostRecord::new(&str) -> relay::bluesky::publish::PostRecord
 pub fn relay::bluesky::publish::PostRecord::to_json(&self, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> serde_json::value::Value
 pub fn relay::bluesky::publish::PostRecord::with_embed(self, relay::bluesky::publish::Embed) -> relay::bluesky::publish::PostRecord
+pub fn relay::bluesky::publish::PostRecord::with_mentions(self, alloc::vec::Vec<relay::bluesky::facets::Facet>) -> relay::bluesky::publish::PostRecord
 impl core::clone::Clone for relay::bluesky::publish::PostRecord
 pub fn relay::bluesky::publish::PostRecord::clone(&self) -> relay::bluesky::publish::PostRecord
 impl core::cmp::Eq for relay::bluesky::publish::PostRecord
@@ -688,8 +745,59 @@ pub type relay::bluesky::reply::StrongRef::Output = T
 pub async fn relay::bluesky::reply::create(&relay::http::Http, &relay::token::BlueskyCredential, &str, &str, &str) -> core::result::Result<relay::bluesky::publish::CreatedPost, relay::error::SdkError>
 pub async fn relay::bluesky::reply::strong_ref(&relay::http::Http, &relay::token::BlueskyCredential, &str) -> core::result::Result<relay::bluesky::reply::StrongRef, relay::error::SdkError>
 pub mod relay::bluesky::repost
+#[non_exhaustive] pub enum relay::bluesky::repost::RepostOutcome
+pub relay::bluesky::repost::RepostOutcome::AlreadyReposted(relay::bluesky::publish::CreatedPost)
+pub relay::bluesky::repost::RepostOutcome::Created(relay::bluesky::publish::CreatedPost)
+impl relay::bluesky::repost::RepostOutcome
+pub fn relay::bluesky::repost::RepostOutcome::record(&self) -> &relay::bluesky::publish::CreatedPost
+impl core::clone::Clone for relay::bluesky::repost::RepostOutcome
+pub fn relay::bluesky::repost::RepostOutcome::clone(&self) -> relay::bluesky::repost::RepostOutcome
+impl core::cmp::Eq for relay::bluesky::repost::RepostOutcome
+impl core::cmp::PartialEq for relay::bluesky::repost::RepostOutcome
+pub fn relay::bluesky::repost::RepostOutcome::eq(&self, &relay::bluesky::repost::RepostOutcome) -> bool
+impl core::fmt::Debug for relay::bluesky::repost::RepostOutcome
+pub fn relay::bluesky::repost::RepostOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::bluesky::repost::RepostOutcome
+impl core::marker::Freeze for relay::bluesky::repost::RepostOutcome
+impl core::marker::Send for relay::bluesky::repost::RepostOutcome
+impl core::marker::Sync for relay::bluesky::repost::RepostOutcome
+impl core::marker::Unpin for relay::bluesky::repost::RepostOutcome
+impl core::marker::UnsafeUnpin for relay::bluesky::repost::RepostOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for relay::bluesky::repost::RepostOutcome
+impl core::panic::unwind_safe::UnwindSafe for relay::bluesky::repost::RepostOutcome
+impl<T, U> core::convert::Into<U> for relay::bluesky::repost::RepostOutcome where U: core::convert::From<T>
+pub fn relay::bluesky::repost::RepostOutcome::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::bluesky::repost::RepostOutcome where U: core::convert::Into<T>
+pub type relay::bluesky::repost::RepostOutcome::Error = core::convert::Infallible
+pub fn relay::bluesky::repost::RepostOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::bluesky::repost::RepostOutcome where U: core::convert::TryFrom<T>
+pub type relay::bluesky::repost::RepostOutcome::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::bluesky::repost::RepostOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::bluesky::repost::RepostOutcome where T: core::clone::Clone
+pub type relay::bluesky::repost::RepostOutcome::Owned = T
+pub fn relay::bluesky::repost::RepostOutcome::clone_into(&self, &mut T)
+pub fn relay::bluesky::repost::RepostOutcome::to_owned(&self) -> T
+impl<T> core::any::Any for relay::bluesky::repost::RepostOutcome where T: 'static + ?core::marker::Sized
+pub fn relay::bluesky::repost::RepostOutcome::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::bluesky::repost::RepostOutcome where T: ?core::marker::Sized
+pub fn relay::bluesky::repost::RepostOutcome::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::bluesky::repost::RepostOutcome where T: ?core::marker::Sized
+pub fn relay::bluesky::repost::RepostOutcome::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::bluesky::repost::RepostOutcome where T: core::clone::Clone
+pub unsafe fn relay::bluesky::repost::RepostOutcome::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::bluesky::repost::RepostOutcome
+pub fn relay::bluesky::repost::RepostOutcome::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::bluesky::repost::RepostOutcome
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::bluesky::repost::RepostOutcome where T: ?core::marker::Sized
+pub fn relay::bluesky::repost::RepostOutcome::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::bluesky::repost::RepostOutcome::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::bluesky::repost::RepostOutcome
+impl<T> tracing::instrument::WithSubscriber for relay::bluesky::repost::RepostOutcome
+impl<T> typenum::type_operators::Same for relay::bluesky::repost::RepostOutcome
+pub type relay::bluesky::repost::RepostOutcome::Output = T
+pub const relay::bluesky::repost::MAX_LIST_PAGES: u32
 pub const relay::bluesky::repost::REPOST_COLLECTION: &str
-pub async fn relay::bluesky::repost::create(&relay::http::Http, &relay::token::BlueskyCredential, &str) -> core::result::Result<relay::bluesky::publish::CreatedPost, relay::error::SdkError>
+pub async fn relay::bluesky::repost::create(&relay::http::Http, &relay::token::BlueskyCredential, &str) -> core::result::Result<relay::bluesky::repost::RepostOutcome, relay::error::SdkError>
 pub mod relay::bluesky::rules
 pub const relay::bluesky::rules::MAX_ALT_CHARS: usize
 pub const relay::bluesky::rules::MAX_GRAPHEMES: usize
@@ -1770,6 +1878,7 @@ impl<T> tracing::instrument::Instrument for relay::imaging::sniff::SourceKind
 impl<T> tracing::instrument::WithSubscriber for relay::imaging::sniff::SourceKind
 impl<T> typenum::type_operators::Same for relay::imaging::sniff::SourceKind
 pub type relay::imaging::sniff::SourceKind::Output = T
+pub fn relay::imaging::sniff::carries_metadata(&[u8], relay::imaging::sniff::SourceKind) -> bool
 pub fn relay::imaging::sniff::header_size(&[u8], relay::imaging::sniff::SourceKind) -> core::option::Option<(u32, u32)>
 pub fn relay::imaging::sniff::needs_conversion(relay::imaging::sniff::SourceKind, u64, &relay::imaging::policy::ImagePolicy) -> core::result::Result<bool, relay::imaging::ConvertError>
 pub fn relay::imaging::sniff::sniff(&[u8]) -> relay::imaging::sniff::SourceKind
@@ -1990,6 +2099,7 @@ pub type relay::imaging::policy::ImagePolicy::Output = T
 #[non_exhaustive] pub struct relay::imaging::Prepared
 pub relay::imaging::Prepared::byte_size: u64
 pub relay::imaging::Prepared::bytes: core::option::Option<bytes::bytes::Bytes>
+pub relay::imaging::Prepared::carries_metadata: bool
 pub relay::imaging::Prepared::converted: bool
 pub relay::imaging::Prepared::height: u32
 pub relay::imaging::Prepared::mime: &'static str
@@ -2050,7 +2160,9 @@ pub const relay::imaging::MAX_SIDE: u32
 pub const relay::imaging::MAX_SOURCE_BYTES: u64
 pub const relay::imaging::MIN_QUALITY: u8
 pub const relay::imaging::START_QUALITY: u8
+pub fn relay::imaging::carries_metadata(&[u8], relay::imaging::sniff::SourceKind) -> bool
 pub fn relay::imaging::convert(&[u8], core::option::Option<&str>, &relay::imaging::policy::ImagePolicy, bool) -> core::result::Result<relay::imaging::Prepared, relay::imaging::ConvertError>
+pub fn relay::imaging::convert_clean(&[u8], core::option::Option<&str>, &relay::imaging::policy::ImagePolicy, bool) -> core::result::Result<relay::imaging::Prepared, relay::imaging::ConvertError>
 pub fn relay::imaging::fit_quality(core::option::Option<u64>, impl core::ops::function::FnMut(u8) -> core::result::Result<alloc::vec::Vec<u8>, relay::imaging::ConvertError>) -> core::result::Result<(alloc::vec::Vec<u8>, u8), relay::imaging::ConvertError>
 pub fn relay::imaging::flatten_on_background(&image::images::buffer::RgbaImage) -> image::images::buffer::RgbImage
 pub fn relay::imaging::header_size(&[u8], relay::imaging::sniff::SourceKind) -> core::option::Option<(u32, u32)>
@@ -3599,9 +3711,12 @@ impl<T> tracing::instrument::Instrument for relay::oauth::TokenGrant
 impl<T> tracing::instrument::WithSubscriber for relay::oauth::TokenGrant
 impl<T> typenum::type_operators::Same for relay::oauth::TokenGrant
 pub type relay::oauth::TokenGrant::Output = T
+pub const relay::oauth::ASSUMED_ACCESS_LIFETIME_SECONDS: u64
 pub fn relay::oauth::authorize_url(&relay::oauth::OAuthSpec, &relay::oauth::OAuthApp, &str, &[&str], &str, core::option::Option<&relay::oauth::Pkce>) -> core::result::Result<alloc::string::String, relay::error::SdkError>
 pub async fn relay::oauth::exchange_code(&relay::http::Http, &relay::oauth::OAuthSpec, &relay::oauth::OAuthApp, &str, &str, core::option::Option<&relay::oauth::Pkce>) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
+pub fn relay::oauth::generate_state() -> alloc::string::String
 pub async fn relay::oauth::refresh(&relay::http::Http, &relay::oauth::OAuthSpec, &relay::oauth::OAuthApp, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
+pub fn relay::oauth::verify_state(&str, &str) -> bool
 pub mod relay::rules
 pub enum relay::rules::CaptionUnit
 pub relay::rules::CaptionUnit::Bytes
@@ -4915,6 +5030,157 @@ impl<T> tracing::instrument::Instrument for relay::tiktok::upload::ChunkPlan
 impl<T> tracing::instrument::WithSubscriber for relay::tiktok::upload::ChunkPlan
 impl<T> typenum::type_operators::Same for relay::tiktok::upload::ChunkPlan
 pub type relay::tiktok::upload::ChunkPlan::Output = T
+pub struct relay::tiktok::upload::SinkError
+pub relay::tiktok::upload::SinkError::code: alloc::string::String
+impl relay::tiktok::upload::SinkError
+pub fn relay::tiktok::upload::SinkError::new(&str) -> relay::tiktok::upload::SinkError
+impl core::clone::Clone for relay::tiktok::upload::SinkError
+pub fn relay::tiktok::upload::SinkError::clone(&self) -> relay::tiktok::upload::SinkError
+impl core::cmp::Eq for relay::tiktok::upload::SinkError
+impl core::cmp::PartialEq for relay::tiktok::upload::SinkError
+pub fn relay::tiktok::upload::SinkError::eq(&self, &relay::tiktok::upload::SinkError) -> bool
+impl core::fmt::Debug for relay::tiktok::upload::SinkError
+pub fn relay::tiktok::upload::SinkError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::tiktok::upload::SinkError
+impl core::marker::Freeze for relay::tiktok::upload::SinkError
+impl core::marker::Send for relay::tiktok::upload::SinkError
+impl core::marker::Sync for relay::tiktok::upload::SinkError
+impl core::marker::Unpin for relay::tiktok::upload::SinkError
+impl core::marker::UnsafeUnpin for relay::tiktok::upload::SinkError
+impl core::panic::unwind_safe::RefUnwindSafe for relay::tiktok::upload::SinkError
+impl core::panic::unwind_safe::UnwindSafe for relay::tiktok::upload::SinkError
+impl<T, U> core::convert::Into<U> for relay::tiktok::upload::SinkError where U: core::convert::From<T>
+pub fn relay::tiktok::upload::SinkError::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::tiktok::upload::SinkError where U: core::convert::Into<T>
+pub type relay::tiktok::upload::SinkError::Error = core::convert::Infallible
+pub fn relay::tiktok::upload::SinkError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::tiktok::upload::SinkError where U: core::convert::TryFrom<T>
+pub type relay::tiktok::upload::SinkError::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::tiktok::upload::SinkError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::tiktok::upload::SinkError where T: core::clone::Clone
+pub type relay::tiktok::upload::SinkError::Owned = T
+pub fn relay::tiktok::upload::SinkError::clone_into(&self, &mut T)
+pub fn relay::tiktok::upload::SinkError::to_owned(&self) -> T
+impl<T> core::any::Any for relay::tiktok::upload::SinkError where T: 'static + ?core::marker::Sized
+pub fn relay::tiktok::upload::SinkError::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::tiktok::upload::SinkError where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::SinkError::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::tiktok::upload::SinkError where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::SinkError::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::tiktok::upload::SinkError where T: core::clone::Clone
+pub unsafe fn relay::tiktok::upload::SinkError::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::tiktok::upload::SinkError
+pub fn relay::tiktok::upload::SinkError::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::tiktok::upload::SinkError
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::tiktok::upload::SinkError where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::SinkError::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::tiktok::upload::SinkError::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::tiktok::upload::SinkError
+impl<T> tracing::instrument::WithSubscriber for relay::tiktok::upload::SinkError
+impl<T> typenum::type_operators::Same for relay::tiktok::upload::SinkError
+pub type relay::tiktok::upload::SinkError::Output = T
+pub struct relay::tiktok::upload::UploadFailure
+pub relay::tiktok::upload::UploadFailure::error: relay::error::SdkError
+pub relay::tiktok::upload::UploadFailure::publish_id: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::tiktok::upload::UploadFailure
+pub fn relay::tiktok::upload::UploadFailure::clone(&self) -> relay::tiktok::upload::UploadFailure
+impl core::cmp::Eq for relay::tiktok::upload::UploadFailure
+impl core::cmp::PartialEq for relay::tiktok::upload::UploadFailure
+pub fn relay::tiktok::upload::UploadFailure::eq(&self, &relay::tiktok::upload::UploadFailure) -> bool
+impl core::error::Error for relay::tiktok::upload::UploadFailure
+impl core::fmt::Debug for relay::tiktok::upload::UploadFailure
+pub fn relay::tiktok::upload::UploadFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for relay::tiktok::upload::UploadFailure
+pub fn relay::tiktok::upload::UploadFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::tiktok::upload::UploadFailure
+impl core::marker::Freeze for relay::tiktok::upload::UploadFailure
+impl core::marker::Send for relay::tiktok::upload::UploadFailure
+impl core::marker::Sync for relay::tiktok::upload::UploadFailure
+impl core::marker::Unpin for relay::tiktok::upload::UploadFailure
+impl core::marker::UnsafeUnpin for relay::tiktok::upload::UploadFailure
+impl core::panic::unwind_safe::RefUnwindSafe for relay::tiktok::upload::UploadFailure
+impl core::panic::unwind_safe::UnwindSafe for relay::tiktok::upload::UploadFailure
+impl<T, U> core::convert::Into<U> for relay::tiktok::upload::UploadFailure where U: core::convert::From<T>
+pub fn relay::tiktok::upload::UploadFailure::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::tiktok::upload::UploadFailure where U: core::convert::Into<T>
+pub type relay::tiktok::upload::UploadFailure::Error = core::convert::Infallible
+pub fn relay::tiktok::upload::UploadFailure::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::tiktok::upload::UploadFailure where U: core::convert::TryFrom<T>
+pub type relay::tiktok::upload::UploadFailure::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::tiktok::upload::UploadFailure::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::tiktok::upload::UploadFailure where T: core::clone::Clone
+pub type relay::tiktok::upload::UploadFailure::Owned = T
+pub fn relay::tiktok::upload::UploadFailure::clone_into(&self, &mut T)
+pub fn relay::tiktok::upload::UploadFailure::to_owned(&self) -> T
+impl<T> alloc::string::ToString for relay::tiktok::upload::UploadFailure where T: core::fmt::Display + ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadFailure::to_string(&self) -> alloc::string::String
+impl<T> core::any::Any for relay::tiktok::upload::UploadFailure where T: 'static + ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadFailure::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::tiktok::upload::UploadFailure where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadFailure::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::tiktok::upload::UploadFailure where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadFailure::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::tiktok::upload::UploadFailure where T: core::clone::Clone
+pub unsafe fn relay::tiktok::upload::UploadFailure::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::tiktok::upload::UploadFailure
+pub fn relay::tiktok::upload::UploadFailure::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::tiktok::upload::UploadFailure
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::tiktok::upload::UploadFailure where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadFailure::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::tiktok::upload::UploadFailure::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::tiktok::upload::UploadFailure
+impl<T> tracing::instrument::WithSubscriber for relay::tiktok::upload::UploadFailure
+impl<T> typenum::type_operators::Same for relay::tiktok::upload::UploadFailure
+pub type relay::tiktok::upload::UploadFailure::Output = T
+pub struct relay::tiktok::upload::UploadTask
+pub relay::tiktok::upload::UploadTask::publish_id: alloc::string::String
+pub relay::tiktok::upload::UploadTask::upload_url: relay::secret::Secret<alloc::string::String>
+pub relay::tiktok::upload::UploadTask::video_size: u64
+impl core::clone::Clone for relay::tiktok::upload::UploadTask
+pub fn relay::tiktok::upload::UploadTask::clone(&self) -> relay::tiktok::upload::UploadTask
+impl core::cmp::Eq for relay::tiktok::upload::UploadTask
+impl core::cmp::PartialEq for relay::tiktok::upload::UploadTask
+pub fn relay::tiktok::upload::UploadTask::eq(&self, &relay::tiktok::upload::UploadTask) -> bool
+impl core::fmt::Debug for relay::tiktok::upload::UploadTask
+pub fn relay::tiktok::upload::UploadTask::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::tiktok::upload::UploadTask
+impl core::marker::Freeze for relay::tiktok::upload::UploadTask
+impl core::marker::Send for relay::tiktok::upload::UploadTask
+impl core::marker::Sync for relay::tiktok::upload::UploadTask
+impl core::marker::Unpin for relay::tiktok::upload::UploadTask
+impl core::marker::UnsafeUnpin for relay::tiktok::upload::UploadTask
+impl core::panic::unwind_safe::RefUnwindSafe for relay::tiktok::upload::UploadTask
+impl core::panic::unwind_safe::UnwindSafe for relay::tiktok::upload::UploadTask
+impl<T, U> core::convert::Into<U> for relay::tiktok::upload::UploadTask where U: core::convert::From<T>
+pub fn relay::tiktok::upload::UploadTask::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::tiktok::upload::UploadTask where U: core::convert::Into<T>
+pub type relay::tiktok::upload::UploadTask::Error = core::convert::Infallible
+pub fn relay::tiktok::upload::UploadTask::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::tiktok::upload::UploadTask where U: core::convert::TryFrom<T>
+pub type relay::tiktok::upload::UploadTask::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::tiktok::upload::UploadTask::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::tiktok::upload::UploadTask where T: core::clone::Clone
+pub type relay::tiktok::upload::UploadTask::Owned = T
+pub fn relay::tiktok::upload::UploadTask::clone_into(&self, &mut T)
+pub fn relay::tiktok::upload::UploadTask::to_owned(&self) -> T
+impl<T> core::any::Any for relay::tiktok::upload::UploadTask where T: 'static + ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadTask::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::tiktok::upload::UploadTask where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadTask::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::tiktok::upload::UploadTask where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadTask::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::tiktok::upload::UploadTask where T: core::clone::Clone
+pub unsafe fn relay::tiktok::upload::UploadTask::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::tiktok::upload::UploadTask
+pub fn relay::tiktok::upload::UploadTask::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::tiktok::upload::UploadTask
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::tiktok::upload::UploadTask where T: ?core::marker::Sized
+pub fn relay::tiktok::upload::UploadTask::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::tiktok::upload::UploadTask::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::tiktok::upload::UploadTask
+impl<T> tracing::instrument::WithSubscriber for relay::tiktok::upload::UploadTask
+impl<T> typenum::type_operators::Same for relay::tiktok::upload::UploadTask
+pub type relay::tiktok::upload::UploadTask::Output = T
 pub const relay::tiktok::upload::CHUNK_TIMEOUT: core::time::Duration
 pub const relay::tiktok::upload::DEFAULT_CHUNK: u64
 pub const relay::tiktok::upload::MAX_CHUNK: u64
@@ -4923,7 +5189,10 @@ pub const relay::tiktok::upload::MAX_CHUNK_REPEATS: u32
 pub const relay::tiktok::upload::MAX_FINAL: u64
 pub const relay::tiktok::upload::MAX_VIDEO: u64
 pub const relay::tiktok::upload::MIN_CHUNK: u64
+pub trait relay::tiktok::upload::UploadTaskSink: core::marker::Send + core::marker::Sync
+pub fn relay::tiktok::upload::UploadTaskSink::task_started<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::tiktok::upload::UploadTask) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), relay::tiktok::upload::SinkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 pub async fn relay::tiktok::upload::upload_chunks(&relay::http::Http, &relay::secret::Secret<alloc::string::String>, &dyn relay::media::MediaSource, &relay::tiktok::upload::ChunkPlan, &str) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::tiktok::upload::upload_video(&relay::http::Http, &relay::tiktok::oauth::TikTokEndpoints, &relay::secret::Secret<alloc::string::String>, &relay::tiktok::publish::InitRequest<'_>, &dyn relay::media::MediaSource, &str, &dyn relay::tiktok::upload::UploadTaskSink) -> core::result::Result<alloc::string::String, relay::tiktok::upload::UploadFailure>
 pub mod relay::token
 #[non_exhaustive] pub enum relay::token::Claim
 pub relay::token::Claim::Lost
@@ -5456,6 +5725,7 @@ impl<T> typenum::type_operators::Same for relay::token::StoredCredential
 pub type relay::token::StoredCredential::Output = T
 pub struct relay::token::TokenManager
 impl relay::token::TokenManager
+pub async fn relay::token::TokenManager::force_refresh(&self, &relay::token::AccountKey, &dyn relay::token::Refresher, i64) -> core::result::Result<relay::token::StoredCredential, relay::token::TokenError>
 pub async fn relay::token::TokenManager::fresh(&self, &relay::token::AccountKey, &dyn relay::token::Refresher) -> core::result::Result<relay::token::StoredCredential, relay::token::TokenError>
 pub fn relay::token::TokenManager::new(alloc::sync::Arc<dyn relay::token::TokenStore>, alloc::sync::Arc<dyn relay::clock::Clock>, relay::token::ManagerConfig) -> relay::token::TokenManager
 impl core::clone::Clone for relay::token::TokenManager
@@ -5567,7 +5837,7 @@ pub fn relay::token::TokenStore::load<'life0, 'life1, 'async_trait>(&'life0 self
 pub fn relay::token::TokenStore::note_failure<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<u32, relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
 pub fn relay::token::TokenStore::release<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey, &'life2 relay::token::ClaimToken) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
 pub fn relay::token::TokenStore::replace<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey, &'life2 relay::token::ClaimToken, i64, &'life3 relay::token::Credential, &'life4 relay::token::TokenMeta) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
-pub fn relay::token::TokenStore::require_reauth<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn relay::token::TokenStore::require_reauth<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey, &'life2 str, i64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
 pub mod relay::youtube
 pub mod relay::youtube::comment
 pub struct relay::youtube::comment::CommentId(pub alloc::string::String)
@@ -5618,6 +5888,7 @@ impl<T> typenum::type_operators::Same for relay::youtube::comment::CommentId
 pub type relay::youtube::comment::CommentId::Output = T
 pub const relay::youtube::comment::COMMENT_MAX_CHARS: usize
 pub mod relay::youtube::errors
+pub fn relay::youtube::errors::quota_resets_in(chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> core::time::Duration
 pub fn relay::youtube::errors::read_error(u16, &[u8]) -> relay::http::ApiError
 pub fn relay::youtube::errors::thumbnail_error(u16, &[u8]) -> relay::http::ApiError
 pub mod relay::youtube::metrics
@@ -6614,6 +6885,7 @@ impl relay::youtube::YouTube
 pub async fn relay::youtube::YouTube::insert_comment(&self, &relay::secret::Secret<alloc::string::String>, &str, &str, &str) -> core::result::Result<relay::youtube::comment::CommentId, relay::error::SdkError>
 impl relay::youtube::YouTube
 pub async fn relay::youtube::YouTube::query_upload(&self, &relay::secret::Secret<alloc::string::String>, &relay::youtube::upload::UploadSession) -> core::result::Result<relay::youtube::upload::UploadProgress, relay::error::SdkError>
+pub async fn relay::youtube::YouTube::resume_upload(&self, &relay::secret::Secret<alloc::string::String>, &relay::youtube::upload::UploadSession, &dyn relay::media::MediaSource, u64) -> core::result::Result<relay::youtube::upload::UploadOutcome, relay::error::SdkError>
 pub async fn relay::youtube::YouTube::upload_video(&self, &relay::secret::Secret<alloc::string::String>, &relay::youtube::upload::UploadRequest, &dyn relay::media::MediaSource, &dyn relay::youtube::upload::UploadSessionSink, u64) -> core::result::Result<relay::youtube::upload::UploadOutcome, relay::error::SdkError>
 impl relay::youtube::YouTube
 pub async fn relay::youtube::YouTube::set_thumbnail(&self, &relay::secret::Secret<alloc::string::String>, &str, &dyn relay::media::MediaSource, &str) -> core::result::Result<(), relay::error::SdkError>

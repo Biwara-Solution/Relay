@@ -1,11 +1,10 @@
-# cargo semver-checks 0.51.0, baseline cbb48cd (the first commit of the crate), current development.
-# Result: 2 major checks fail, as intended: enum_marked_non_exhaustive and
-# struct_marked_non_exhaustive. The crate is 0.1.0 with one consumer, so the change is accepted.
+# cargo semver-checks 0.51.0, baseline cbb48cd (main), current development.
+# Result: 3 kinds of check fail, all deliberate breaking changes listed in CHANGELOG.md.
 # Regenerate: cargo semver-checks --baseline-rev <rev>
 
      Cloning cbb48cd
-       Built [  39.412s] (current)
-       Built [  36.871s] (baseline)
+       Built [  47.861s] (current)
+       Built [   2.814s] (baseline)
 
 --- failure enum_marked_non_exhaustive: enum marked #[non_exhaustive] ---
 
@@ -15,36 +14,37 @@ A public enum has been marked #[non_exhaustive]. Pattern-matching on it outside 
        impl: https://github.com/obi1kenobi/cargo-semver-checks/tree/v0.51.0/src/lints/enum_marked_non_exhaustive.ron
 
 Failed in:
-  enum RecordReading in src/bluesky/read.rs:45
+  enum Seen in src/error.rs:90
+  enum Seen in src/error.rs:90
+  enum LengthKind in src/media.rs:30
+  enum LengthKind in src/media.rs:30
+  enum Claim in src/token.rs:85
+  enum TokenError in src/token.rs:159
+  enum ErrorClass in src/error.rs:15
+  enum ErrorClass in src/error.rs:15
+  enum PostState in src/linkedin/read.rs:23
   enum StoreError in src/token.rs:93
-  enum Phase in src/error.rs:53
-  enum Phase in src/error.rs:53
-  enum Seen in src/error.rs:90
-  enum Seen in src/error.rs:90
+  enum UploadOutcome in src/youtube/upload.rs:107
+  enum UploadOutcome in src/youtube/upload.rs:107
+  enum ConvertError in src/imaging/mod.rs:101
+  enum PlanError in src/tiktok/upload.rs:57
   enum PdfError in src/linkedin/carousel.rs:98
+  enum UploadProgress in src/youtube/upload.rs:118
+  enum UploadProgress in src/youtube/upload.rs:118
+  enum FacetFeature in src/bluesky/facets.rs:36
+  enum VideoReady in src/linkedin/upload.rs:68
+  enum RecordReading in src/bluesky/read.rs:45
+  enum MediaError in src/media.rs:55
+  enum MediaError in src/media.rs:55
   enum PublishStatus in src/tiktok/status.rs:27
   enum VideoStatus in src/youtube/read.rs:33
   enum VideoStatus in src/youtube/read.rs:33
-  enum VideoReady in src/linkedin/upload.rs:68
-  enum ErrorClass in src/error.rs:15
-  enum ErrorClass in src/error.rs:15
   enum MetricsReading in src/metrics.rs:18
   enum MetricsReading in src/metrics.rs:18
-  enum LengthKind in src/media.rs:30
-  enum LengthKind in src/media.rs:30
-  enum UploadOutcome in src/youtube/upload.rs:107
-  enum UploadOutcome in src/youtube/upload.rs:107
-  enum MediaError in src/media.rs:55
-  enum MediaError in src/media.rs:55
-  enum PlanError in src/tiktok/upload.rs:53
-  enum Claim in src/token.rs:85
-  enum ConvertError in src/imaging/mod.rs:95
-  enum TokenError in src/token.rs:152
   enum Hint in src/error.rs:80
   enum Hint in src/error.rs:80
-  enum UploadProgress in src/youtube/upload.rs:118
-  enum UploadProgress in src/youtube/upload.rs:118
-  enum PostState in src/linkedin/read.rs:23
+  enum Phase in src/error.rs:53
+  enum Phase in src/error.rs:53
 
 --- failure struct_marked_non_exhaustive: struct marked #[non_exhaustive] ---
 
@@ -54,12 +54,22 @@ A public struct has been marked #[non_exhaustive], which will prevent it from be
        impl: https://github.com/obi1kenobi/cargo-semver-checks/tree/v0.51.0/src/lints/struct_marked_non_exhaustive.ron
 
 Failed in:
-  struct InitResponse in src/tiktok/publish.rs:45
   struct SessionInfo in src/bluesky/session.rs:207
-  struct CreatedPost in src/bluesky/publish.rs:125
-  struct GrantedScopes in src/tiktok/oauth.rs:106
   struct Person in src/linkedin/identity.rs:26
-  struct Prepared in src/imaging/mod.rs:76
+  struct GrantedScopes in src/tiktok/oauth.rs:106
+  struct Prepared in src/imaging/mod.rs:79
+  struct InitResponse in src/tiktok/publish.rs:45
+  struct CreatedPost in src/bluesky/publish.rs:142
 
-     Summary semver requires new major version: 2 major and 0 minor checks failed
-    Finished [  80.413s] relay
+--- failure trait_method_parameter_count_changed: pub trait method parameter count changed ---
+
+Description:
+A trait method now takes a different number of parameters.
+        ref: https://doc.rust-lang.org/cargo/reference/semver.html#trait-item-signature
+       impl: https://github.com/obi1kenobi/cargo-semver-checks/tree/v0.51.0/src/lints/trait_method_parameter_count_changed.ron
+
+Failed in:
+  TokenStore::require_reauth now takes 3 instead of 2 parameters, in file src/token.rs:140
+
+     Summary semver requires new major version: 3 major and 0 minor checks failed
+    Finished [  54.939s] relay

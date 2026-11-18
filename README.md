@@ -26,24 +26,65 @@ and Relay returns typed results and `relay::SdkError`s that say what a failure p
 
 ## Use it
 
+Pin Relay to a commit (or to a tag, once one exists), never to a branch:
+
 ```toml
 [dependencies]
-relay = { git = "https://github.com/Biwara-Solution/Relay.git" }
+relay = { git = "https://github.com/Biwara-Solution/Relay.git", rev = "<commit sha>" }
+# once a release is tagged:
+# relay = { git = "https://github.com/Biwara-Solution/Relay.git", tag = "v0.1.0" }
 ```
+
+Relay needs the same `chrono` version as its public API (`DateTime<Utc>` in `Clock`, the token
+records and the upload sessions), and a Tokio runtime (it uses `tokio::time`).
+
+**TLS root certificates.** Relay uses `reqwest` with `rustls` and the platform certificate verifier,
+so it trusts the certificates of the operating system. On a minimal Linux image or container install
+the CA bundle (`ca-certificates` on Debian and Ubuntu); without it every HTTPS call fails with a
+transport error that looks like a lost connection.
+
+One example per platform is in `examples/` (`cargo run --example youtube`, `tiktok`, `linkedin`,
+`bluesky`). They build the requests offline by default; their online path needs a real token and
+`RELAY_EXAMPLE_ONLINE=1`.
 
 ## Develop
 
 ```bash
-cargo fmt --all
-cargo clippy --all-targets -- -D warnings
-cargo test
+cargo fmt --all --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
+cargo build --locked --release
 ```
+
+CI (`.github/workflows/ci.yml`) runs exactly these, plus `cargo audit`, `cargo deny` (`deny.toml`) and
+an informational `cargo semver-checks`. It never runs the live tests or the fuzz targets.
 
 Every test talks to a local fake of the platform; nothing reaches a real service. All external crates
 are pinned to exact versions (`Cargo.toml`), and `tests/boundary.rs` fails if the manifest ever names a
-service, database, Redis, web-framework or cloud crate as a normal dependency.
+service, database, Redis, web-framework or cloud crate as a normal dependency. The tests that read the
+process memory (`*_memory.rs`, `imaging_caps.rs`) use `/proc` and run on Linux only.
 
 The Rust toolchain is pinned in `rust-toolchain.toml`.
+
+### Live tests (opt-in)
+
+The live tests run the clients against the real services with a throwaway account on each. They are
+behind the feature `live`, ignored by default, and need `RELAY_LIVE=1` and credentials in the
+environment:
+
+```bash
+RELAY_LIVE=1 RELAY_LIVE_BLUESKY_HANDLE=... RELAY_LIVE_BLUESKY_APP_PASSWORD=... \
+  cargo test --features live --test live bluesky -- --ignored --nocapture --test-threads=1
+```
+
+See [docs/live-tests.md](docs/live-tests.md) for every variable, what each test posts and deletes,
+and the fixture recorder.
+
+### Fuzzing and API checks
+
+`fuzz/` holds five bounded `cargo-fuzz` targets for a developer PC ([fuzz/README.md](fuzz/README.md)).
+`docs/api/` holds the public API snapshot and the last `cargo semver-checks` result.
 
 ## Notes
 
