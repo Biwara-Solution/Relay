@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 
 use super::blob::BlobRef;
 use super::errors::{PLATFORM, error_reader};
-use super::facets::{Facet, link_facets};
+use super::facets::{Facet, text_facets};
 use super::reply::ReplyRef;
 use super::session::{validate_service, xrpc};
 use crate::error::{Phase, SdkError};
@@ -59,14 +59,31 @@ pub struct PostRecord {
 }
 
 impl PostRecord {
-    /// A post with `text`; the link facets are made from the text.
+    /// A post with `text`; the link and hashtag facets are made from the text. Mentions need a
+    /// request to resolve their handles: add them with [`PostRecord::with_mentions`].
     pub fn new(text: &str) -> PostRecord {
         PostRecord {
             text: text.to_string(),
-            facets: link_facets(text),
+            facets: text_facets(text),
             embed: None,
             reply: None,
         }
+    }
+
+    /// Adds mention facets (from [`super::facets::mention_facets`]). A facet that overlaps one the
+    /// post already has is left out; the facets stay in text order.
+    pub fn with_mentions(mut self, mentions: Vec<Facet>) -> PostRecord {
+        for mention in mentions {
+            let overlaps = self.facets.iter().any(|facet| {
+                mention.index.byte_start < facet.index.byte_end
+                    && facet.index.byte_start < mention.index.byte_end
+            });
+            if !overlaps {
+                self.facets.push(mention);
+            }
+        }
+        self.facets.sort_by_key(|facet| facet.index.byte_start);
+        self
     }
 
     pub fn with_embed(mut self, embed: Embed) -> PostRecord {
