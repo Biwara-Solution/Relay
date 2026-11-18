@@ -117,7 +117,10 @@ impl YouTube {
         redirect_uri: &str,
         code: &str,
     ) -> Result<TokenGrant, SdkError> {
-        oauth::exchange_code(&self.http, &self.spec(), app, redirect_uri, code, None).await
+        let grant =
+            oauth::exchange_code(&self.http, &self.spec(), app, redirect_uri, code, None).await?;
+        require_upload_scope(&grant.scope)?;
+        Ok(grant)
     }
 
     /// The channel(s) of the member who holds `access` (Y4). A member without a channel is
@@ -164,4 +167,24 @@ impl YouTube {
             })
             .collect())
     }
+}
+
+/// Google's consent screen lets the member untick a scope. A grant without the permission to
+/// upload (the upload scope, or the broader force-ssl scope that includes it) cannot post, so it
+/// is refused now, with a code the caller can show, instead of failing at the first upload. A
+/// grant that lists no scope at all is accepted: the platform did not say.
+fn require_upload_scope(granted: &[String]) -> Result<(), SdkError> {
+    if granted.is_empty()
+        || granted
+            .iter()
+            .any(|scope| scope == SCOPE_UPLOAD || scope == SCOPE_FORCE_SSL)
+    {
+        return Ok(());
+    }
+    Err(SdkError::refused(
+        PLATFORM,
+        Phase::Read,
+        "scope_missing",
+        "the member did not grant the permission to upload videos",
+    ))
 }
