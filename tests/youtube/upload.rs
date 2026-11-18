@@ -960,3 +960,98 @@ async fn q_y7_query_upload_reads_the_session_without_sending_bytes() {
     assert!(w.fake.statuses().iter().all(|s| s.body_len == 0));
     assert_eq!(w.fake.chunks().len(), 2);
 }
+
+#[tokio::test]
+async fn q_y7_a_saved_session_is_resumed_from_what_youtube_holds() {
+    let w = world().await;
+    let size = 4 * CHUNK;
+    // The first run stores chunk 0 and ends when chunk 1 is refused.
+    w.fake.script(|s| {
+        s.chunk_faults
+            .insert(1, reply(400, "error_invalid_metadata.json"));
+    });
+    let sink = w.sink();
+    w.upload(size, &sink).await.unwrap_err();
+    let session = sink.sessions.lock().expect("sessions lock")[0].clone();
+
+    // A new process with the saved session: the fault is gone, the session continues.
+    w.fake.script(|s| s.chunk_faults.clear());
+    let media = GeneratedSource::new(size, "video/mp4");
+    let outcome =
+        w.yt.resume_upload(&token(), &session, &media, CHUNK)
+            .await
+            .expect("resumed");
+    assert_eq!(outcome, done());
+    let ranges = w.fake.ranges();
+    assert_eq!(
+        &ranges[ranges.len() - 3..],
+        [
+            (CHUNK, 2 * CHUNK - 1),
+            (2 * CHUNK, 3 * CHUNK - 1),
+            (3 * CHUNK, size - 1)
+        ],
+        "the resume sends only what YouTube does not hold"
+    );
+    assert_eq!(w.fake.inits().len(), 1, "no second session is started");
+    assert_eq!(sink.sessions.lock().expect("sessions lock").len(), 1);
+    clean(&w);
+}
+
+#[tokio::test]
+async fn q_y7_resuming_a_finished_or_vanished_session_sends_no_byte() {
+    let w = world().await;
+    let size = 3 * CHUNK;
+    let session = session_of(&w, size);
+    let media = GeneratedSource::new(size, "video/mp4");
+
+    // The upload had in fact finished: the answer is the video.
+    w.fake.script(|s| {
+        s.all_status = Some(StatusFault::Reply {
+            status: 200,
+            body: fixture("y5_video_created.json"),
+        });
+    });
+    assert_eq!(
+        w.yt.resume_upload(&token(), &session, &media, CHUNK)
+            .await
+            .expect("finished"),
+        done()
+    );
+
+    // The session is gone: unknown, never a new session.
+    w.fake.script(|s| {
+        s.all_status = Some(StatusFault::Reply {
+            status: 404,
+            body: "{}".to_string(),
+        });
+    });
+    let error =
+        w.yt.resume_upload(&token(), &session, &media, CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "session_expired");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown);
+    assert!(!error.nothing_created());
+    assert!(w.fake.chunks().is_empty(), "no byte was sent");
+    assert!(w.fake.inits().is_empty(), "no new session was started");
+}
+
+#[tokio::test]
+async fn q_y7_resuming_with_another_file_or_a_bad_chunk_size_asks_nothing() {
+    let w = world().await;
+    let session = session_of(&w, 3 * CHUNK);
+    let other = GeneratedSource::new(2 * CHUNK, "video/mp4");
+    let error =
+        w.yt.resume_upload(&token(), &session, &other, CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "media_length_mismatch");
+    assert!(error.nothing_created());
+    let same = GeneratedSource::new(3 * CHUNK, "video/mp4");
+    let error =
+        w.yt.resume_upload(&token(), &session, &same, CHUNK + 1)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "bad_chunk_size");
+    assert!(w.fake.statuses().is_empty(), "no request was made");
+}

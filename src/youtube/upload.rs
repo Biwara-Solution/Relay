@@ -244,6 +244,31 @@ async fn reader_at(media: &dyn MediaSource, offset: u64) -> Result<ChunkReader, 
     Ok(reader)
 }
 
+/// Where a transfer begins: at the first byte of a new session, or at the byte YouTube holds up to
+/// when a saved session is resumed (then bytes of this upload are already at YouTube, so a failure
+/// leaves the outcome open from the first chunk on).
+#[derive(Clone, Copy)]
+struct Start {
+    offset: u64,
+    resumed: bool,
+}
+
+impl Start {
+    fn fresh() -> Start {
+        Start {
+            offset: 0,
+            resumed: false,
+        }
+    }
+
+    fn resumed(offset: u64) -> Start {
+        Start {
+            offset,
+            resumed: true,
+        }
+    }
+}
+
 /// The bytes still to send, read once and kept only for the chunk in flight.
 struct Transfer<'a> {
     media: &'a dyn MediaSource,
@@ -349,8 +374,69 @@ impl YouTube {
                 &[],
             ));
         }
-        self.send_chunks(access, &session, media, reader, chunk)
+        self.send_chunks(access, &session, media, reader, chunk, Start::fresh())
             .await
+    }
+
+    /// Continues an upload from a saved session after a crash or a restart: asks YouTube how many
+    /// bytes it holds (Y7), then sends the rest of `media` from there. `media` must be the same
+    /// file the session was started for. A finished upload answers `Done`; a session that no
+    /// longer exists is `OutcomeUnknown` `session_expired` and no new session is started (Y8).
+    pub async fn resume_upload(
+        &self,
+        access: &Secret<String>,
+        session: &UploadSession,
+        media: &dyn MediaSource,
+        chunk: u64,
+    ) -> Result<UploadOutcome, SdkError> {
+        if chunk == 0 || !chunk.is_multiple_of(CHUNK_ALIGN) {
+            return Err(SdkError::refused(
+                PLATFORM,
+                Phase::Upload,
+                "bad_chunk_size",
+                "a chunk must be a multiple of 256 KiB",
+            ));
+        }
+        if media.size() != session.size {
+            return Err(SdkError::refused(
+                PLATFORM,
+                Phase::Upload,
+                "media_length_mismatch",
+                "the media is not the size the upload session was started for",
+            ));
+        }
+        match self.query_upload(access, session).await? {
+            UploadProgress::Complete { video_id } => Ok(UploadOutcome::Done { video_id }),
+            UploadProgress::Expired => Err(SdkError::new(
+                PLATFORM,
+                Phase::Commit,
+                ErrorClass::OutcomeUnknown,
+                "session_expired",
+                "the upload session no longer exists",
+                &[],
+            )),
+            UploadProgress::Incomplete { received } if received >= session.size => {
+                Ok(UploadOutcome::Stored {
+                    session: session.clone(),
+                })
+            }
+            UploadProgress::Incomplete { received } => {
+                // Bytes of this upload are already at YouTube: whatever goes wrong now leaves the
+                // outcome open, so the transfer starts in the "ambiguous" state.
+                let reader = ChunkReader::open(media)
+                    .await
+                    .map_err(|error| SdkError::from_media(PLATFORM, Phase::Commit, &error))?;
+                self.send_chunks(
+                    access,
+                    session,
+                    media,
+                    reader,
+                    chunk,
+                    Start::resumed(received),
+                )
+                .await
+            }
+        }
     }
 
     /// Starts a resumable session (Y5). Nothing exists on YouTube yet, so the `Upload` phase
@@ -431,6 +517,7 @@ impl YouTube {
         media: &dyn MediaSource,
         reader: ChunkReader,
         chunk: u64,
+        start: Start,
     ) -> Result<UploadOutcome, SdkError> {
         let total = session.size;
         let mut transfer = Transfer {
@@ -438,9 +525,9 @@ impl YouTube {
             reader,
             held: None,
             eof_checked: false,
-            ambiguous: false,
+            ambiguous: start.resumed,
         };
-        let mut offset = 0u64;
+        let mut offset = start.offset;
         let mut failed_resumes = 0u32;
         loop {
             let len = chunk.min(total - offset);
