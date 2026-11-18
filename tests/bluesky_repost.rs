@@ -9,7 +9,7 @@ mod support;
 #[path = "bluesky/common.rs"]
 mod common;
 
-use relay::bluesky::repost::{REPOST_COLLECTION, create};
+use relay::bluesky::repost::{REPOST_COLLECTION, RepostOutcome, create};
 use relay::error::{ErrorClass, Phase, SdkError};
 use serde_json::json;
 use wiremock::matchers::{method, path, query_param};
@@ -20,6 +20,32 @@ use support::{Turn, fast_http, scripted_server};
 
 const GET_RECORD: &str = "com.atproto.repo.getRecord";
 const CREATE_RECORD: &str = "com.atproto.repo.createRecord";
+const LIST_RECORDS: &str = "com.atproto.repo.listRecords";
+
+/// The account has no repost yet.
+async fn mount_no_reposts(server: &MockServer) {
+    Mock::given(method("GET"))
+        .and(path(format!("/xrpc/{LIST_RECORDS}")))
+        .respond_with(answer(200, r#"{"records":[]}"#))
+        .mount(server)
+        .await;
+}
+
+fn repost_record(rkey: &str, subject: &str, cid: &str) -> serde_json::Value {
+    json!({
+        "uri": format!("at://{DID}/app.bsky.feed.repost/{rkey}"),
+        "cid": cid,
+        "value": { "$type": REPOST_COLLECTION, "subject": { "uri": subject, "cid": "bafyx" },
+                   "createdAt": "2026-11-17T10:00:00.000Z" }
+    })
+}
+
+fn created_of(outcome: RepostOutcome) -> relay::bluesky::publish::CreatedPost {
+    match outcome {
+        RepostOutcome::Created(record) => record,
+        other => panic!("a new repost was expected: {other:?}"),
+    }
+}
 
 fn uri(rkey: &str) -> String {
     format!("at://{DID}/app.bsky.feed.post/{rkey}")
@@ -52,12 +78,15 @@ const CREATED: &str =
 async fn the_repost_record_is_a_strong_reference_to_the_post() {
     let server = MockServer::start().await;
     mount_record(&server, "3kpost", "bafypost-from-the-read").await;
+    mount_no_reposts(&server).await;
     mount_create(&server, 200, CREATED).await;
     let session = credential(&server.uri(), 3600, 86_400);
 
-    let created = create(&fast_http(), &session, &uri("3kpost"))
-        .await
-        .expect("created");
+    let created = created_of(
+        create(&fast_http(), &session, &uri("3kpost"))
+            .await
+            .expect("created"),
+    );
     assert_eq!(
         created.uri,
         "at://did:plc:alice123/app.bsky.feed.repost/3krepost1"
@@ -143,6 +172,7 @@ async fn a_post_of_another_account_is_refused_before_any_request() {
 async fn a_failed_write_is_sent_once_and_never_repeated() {
     let server = MockServer::start().await;
     mount_record(&server, "3kpost", "bafypost").await;
+    mount_no_reposts(&server).await;
     mount_create(&server, 500, r#"{"error":"InternalServerError"}"#).await;
     let session = credential(&server.uri(), 3600, 86_400);
 
@@ -158,6 +188,7 @@ async fn a_failed_write_is_sent_once_and_never_repeated() {
 async fn an_answer_that_is_not_an_address_is_malformed() {
     let server = MockServer::start().await;
     mount_record(&server, "3kpost", "bafypost").await;
+    mount_no_reposts(&server).await;
     mount_create(&server, 200, r#"{"uri":"not-an-address","cid":"bafy"}"#).await;
     let session = credential(&server.uri(), 3600, 86_400);
 
@@ -218,6 +249,10 @@ async fn a_lost_answer_to_the_write_is_unknown_and_the_write_is_sent_once() {
             status: 200,
             body: record,
         },
+        Turn::Reply {
+            status: 200,
+            body: r#"{"records":[]}"#.to_string(),
+        },
         Turn::DropAfterRequest,
     ]);
     let session = credential(&format!("http://{addr}"), 3600, 86_400);
@@ -236,18 +271,193 @@ async fn a_lost_answer_to_the_write_is_unknown_and_the_write_is_sent_once() {
 }
 
 #[tokio::test]
-#[ignore = "bug (l): a repost is not idempotent; fixed in Tier 4"]
 async fn a_post_that_is_already_reposted_is_not_reposted_again() {
     let server = MockServer::start().await;
     mount_record(&server, "3kpost", "bafypost").await;
+    Mock::given(method("GET"))
+        .and(path(format!("/xrpc/{LIST_RECORDS}")))
+        .respond_with(answer(
+            200,
+            &json!({ "records": [
+                repost_record("3kother", &uri("3kelse"), "bafyother"),
+                repost_record("3kmine", &uri("3kpost"), "bafymine"),
+            ] })
+            .to_string(),
+        ))
+        .mount(&server)
+        .await;
     mount_create(&server, 200, CREATED).await;
     let session = credential(&server.uri(), 3600, 86_400);
 
-    let _first = create(&fast_http(), &session, &uri("3kpost")).await;
-    let _second = create(&fast_http(), &session, &uri("3kpost")).await;
+    let outcome = create(&fast_http(), &session, &uri("3kpost"))
+        .await
+        .expect("found");
+    let RepostOutcome::AlreadyReposted(existing) = &outcome else {
+        panic!("the existing repost was expected: {outcome:?}");
+    };
     assert_eq!(
-        requests_to(&server, CREATE_RECORD).await.len(),
-        1,
-        "the second call finds the repost and writes nothing"
+        existing.uri,
+        format!("at://{DID}/app.bsky.feed.repost/3kmine")
+    );
+    assert_eq!(existing.cid, "bafymine");
+    assert_eq!(outcome.record().cid, "bafymine");
+    assert!(
+        requests_to(&server, CREATE_RECORD).await.is_empty(),
+        "nothing is written"
+    );
+    // the listing asks for this account's reposts only
+    let listed = requests_to(&server, LIST_RECORDS).await;
+    assert_eq!(listed.len(), 1);
+    assert_eq!(
+        common::query_value(&listed[0], "repo").as_deref(),
+        Some(DID)
+    );
+    assert_eq!(
+        common::query_value(&listed[0], "collection").as_deref(),
+        Some(REPOST_COLLECTION)
+    );
+}
+
+#[tokio::test]
+async fn a_repost_of_another_post_does_not_block_a_new_one() {
+    let server = MockServer::start().await;
+    mount_record(&server, "3kpost", "bafypost").await;
+    Mock::given(method("GET"))
+        .and(path(format!("/xrpc/{LIST_RECORDS}")))
+        .respond_with(answer(
+            200,
+            &json!({ "records": [repost_record("3kother", &uri("3kelse"), "bafyother")] })
+                .to_string(),
+        ))
+        .mount(&server)
+        .await;
+    mount_create(&server, 200, CREATED).await;
+    let session = credential(&server.uri(), 3600, 86_400);
+    let outcome = create(&fast_http(), &session, &uri("3kpost"))
+        .await
+        .expect("created");
+    assert!(matches!(outcome, RepostOutcome::Created(_)));
+    assert_eq!(requests_to(&server, CREATE_RECORD).await.len(), 1);
+}
+
+#[tokio::test]
+async fn the_listing_follows_the_cursor_to_the_next_page() {
+    let server = MockServer::start().await;
+    mount_record(&server, "3kpost", "bafypost").await;
+    // page 2 (more specific, mounted first) holds the repost; page 1 points to it
+    Mock::given(method("GET"))
+        .and(path(format!("/xrpc/{LIST_RECORDS}")))
+        .and(query_param("cursor", "page-2"))
+        .respond_with(answer(
+            200,
+            &json!({ "records": [repost_record("3kmine", &uri("3kpost"), "bafymine")] })
+                .to_string(),
+        ))
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path(format!("/xrpc/{LIST_RECORDS}")))
+        .and(wiremock::matchers::query_param_is_missing("cursor"))
+        .respond_with(answer(
+            200,
+            &json!({ "records": [repost_record("3kother", &uri("3kelse"), "bafyother")], "cursor": "page-2" })
+                .to_string(),
+        ))
+        .mount(&server)
+        .await;
+    mount_create(&server, 200, CREATED).await;
+    let session = credential(&server.uri(), 3600, 86_400);
+    let outcome = create(&fast_http(), &session, &uri("3kpost"))
+        .await
+        .expect("found");
+    assert!(matches!(outcome, RepostOutcome::AlreadyReposted(_)));
+    assert_eq!(requests_to(&server, LIST_RECORDS).await.len(), 2);
+    assert!(requests_to(&server, CREATE_RECORD).await.is_empty());
+}
+
+#[tokio::test]
+async fn a_failed_listing_keeps_its_class_and_nothing_is_written() {
+    let cases = [
+        (
+            503,
+            r#"{"error":"InternalServerError"}"#,
+            ErrorClass::Retryable,
+        ),
+        (
+            429,
+            r#"{"error":"RateLimitExceeded"}"#,
+            ErrorClass::RateLimited,
+        ),
+        (
+            401,
+            r#"{"error":"AuthenticationRequired"}"#,
+            ErrorClass::AuthExpired,
+        ),
+    ];
+    for (status, body, class) in cases {
+        let server = MockServer::start().await;
+        mount_record(&server, "3kpost", "bafypost").await;
+        Mock::given(method("GET"))
+            .and(path(format!("/xrpc/{LIST_RECORDS}")))
+            .respond_with(answer(status, body))
+            .mount(&server)
+            .await;
+        mount_create(&server, 200, CREATED).await;
+        let session = credential(&server.uri(), 3600, 86_400);
+        let error = create(&fast_http(), &session, &uri("3kpost"))
+            .await
+            .expect_err("listing fails");
+        assert_eq!(error.class, class, "{status}: {error}");
+        assert_eq!(error.phase, Phase::Read, "{status}");
+        assert!(error.nothing_created(), "{status}");
+        assert!(
+            requests_to(&server, CREATE_RECORD).await.is_empty(),
+            "{status}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn calling_again_after_a_lost_answer_finds_the_repost_that_landed() {
+    // First call: the write reaches Bluesky, the answer is lost. Unknown.
+    let record = json!({ "uri": uri("3kpost"), "cid": "bafypost", "value": {} }).to_string();
+    let (addr, _log) = scripted_server(vec![
+        Turn::Reply {
+            status: 200,
+            body: record,
+        },
+        Turn::Reply {
+            status: 200,
+            body: r#"{"records":[]}"#.to_string(),
+        },
+        Turn::DropAfterRequest,
+    ]);
+    let lost = credential(&format!("http://{addr}"), 3600, 86_400);
+    let error = create(&fast_http(), &lost, &uri("3kpost"))
+        .await
+        .expect_err("lost");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown);
+
+    // Second call: the listing now shows the repost, so it is found, not written again.
+    let server = MockServer::start().await;
+    mount_record(&server, "3kpost", "bafypost").await;
+    Mock::given(method("GET"))
+        .and(path(format!("/xrpc/{LIST_RECORDS}")))
+        .respond_with(answer(
+            200,
+            &json!({ "records": [repost_record("3kmine", &uri("3kpost"), "bafymine")] })
+                .to_string(),
+        ))
+        .mount(&server)
+        .await;
+    mount_create(&server, 200, CREATED).await;
+    let session = credential(&server.uri(), 3600, 86_400);
+    let outcome = create(&fast_http(), &session, &uri("3kpost"))
+        .await
+        .expect("found");
+    assert!(matches!(outcome, RepostOutcome::AlreadyReposted(_)));
+    assert!(
+        requests_to(&server, CREATE_RECORD).await.is_empty(),
+        "no duplicate write"
     );
 }
