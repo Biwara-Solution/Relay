@@ -1,0 +1,53 @@
+[package]
+name = "relay-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+# Fuzz targets for Relay. They run on the owner's PC only (`cargo +nightly fuzz run <target>`), are
+# bounded in time, and are not part of the crate's tests or of CI. See `fuzz/README.md`.
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+relay = { path = ".." }
+image = { version = "0.25", default-features = false }
+
+# Not part of Relay's own workspace: it has its own lock file and toolchain (nightly).
+[workspace]
+
+[[bin]]
+name = "facets"
+path = "fuzz_targets/facets.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "image_decode"
+path = "fuzz_targets/image_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "image_icc"
+path = "fuzz_targets/image_icc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "error_json"
+path = "fuzz_targets/error_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "redaction"
+path = "fuzz_targets/redaction.rs"
+test = false
+doc = false
+bench = false
