@@ -5,6 +5,25 @@
 //! supplies a `reqwest` client (through [`http::Http`]), a [`media::MediaSource`] and a
 //! [`token::TokenStore`]; the crate returns typed results and [`error::SdkError`]s that say what a
 //! failure proves about the post.
+//!
+//! # The public surface
+//!
+//! Every module below is public API and follows semver once the crate is released.
+//!
+//! - **Entry points**: [`youtube`], [`tiktok`], [`linkedin`] and [`bluesky`], one module per
+//!   platform. Their sub-modules (`oauth`, `upload`, `publish`, `read`, `metrics`, `rules`, ...)
+//!   are public so that each call can be reached by its own path.
+//! - **Shared building blocks**: [`http`], [`oauth`], [`token`], [`media`], [`rules`], [`metrics`],
+//!   [`imaging`], [`clock`], [`secret`] and [`error`]. The most used names are re-exported at the
+//!   crate root.
+//!
+//! The enums that report an error, a status or an outcome, and the structs Relay builds as results,
+//! are `#[non_exhaustive]`: a later release may add a variant or a field, so a `match` over them
+//! needs a wildcard arm. Structs the caller builds as input (requests, options, configuration) stay
+//! open so they can be written as plain struct expressions.
+//!
+//! The `chrono` types in signatures (`DateTime<Utc>` in [`clock::Clock`] and the token and upload
+//! records) are part of this surface: a caller needs the same `chrono` version.
 
 pub mod bluesky;
 pub mod clock;
