@@ -230,3 +230,52 @@ fn q_s4_graphemes_and_bytes() {
     // an empty post is refused
     assert_eq!(check_post("  ", &[]).expect_err("empty").name, "empty");
 }
+
+#[test]
+fn q_s4_an_emoji_or_cjk_glued_to_a_link_is_not_part_of_it() {
+    // A URI is ASCII (RFC 3986) and the lexicon's `uri` format refuses anything else, so a link
+    // ends at the first character that is not ASCII. The offsets stay in bytes.
+    let cases = [
+        (
+            "see https://example.com/x\u{1F389} done",
+            "https://example.com/x",
+        ),
+        (
+            "\u{6587}\u{7AE0}https://example.com/a\u{65E5}\u{672C}\u{8A9E}\u{3067}\u{3059}",
+            "https://example.com/a",
+        ),
+        (
+            "\u{30EA}\u{30F3}\u{30AF}\u{FF1A}https://example.com/p\u{3002}\u{6B21}",
+            "https://example.com/p",
+        ),
+        (
+            "https://example.com/q?a=1&b=2\u{FF01}",
+            "https://example.com/q?a=1&b=2",
+        ),
+        (
+            "\u{1F389}\u{1F389}https://example.com/\u{1F389}",
+            "https://example.com/",
+        ),
+        (
+            "https://example.com\u{65E5}\u{672C}\u{8A9E}",
+            "https://example.com",
+        ),
+    ];
+    for (text, want) in cases {
+        let found = uris(&link_facets(text));
+        assert_eq!(found.len(), 1, "{text}");
+        let (start, end, uri) = &found[0];
+        assert_eq!(uri, want, "{text}");
+        assert!(uri.is_ascii(), "{text}");
+        assert_eq!(slice(text, *start, *end), want, "{text}");
+    }
+}
+
+#[test]
+fn q_s4_cjk_before_a_link_shifts_the_offsets_by_three_bytes_each() {
+    let text = "\u{65E5}\u{672C}\u{8A9E} https://example.com/x";
+    let found = uris(&link_facets(text));
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].0, 3 * 3 + 1);
+    assert_eq!(slice(text, found[0].0, found[0].1), "https://example.com/x");
+}

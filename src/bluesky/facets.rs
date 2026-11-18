@@ -50,7 +50,9 @@ fn host_is_plausible(host: &str) -> bool {
 }
 
 /// Where the link that starts at `start` ends: a host, an optional port, and, when a `/`, `?` or
-/// `#` follows, everything up to the next white space.
+/// `#` follows, everything up to the next white space or the first character that is not ASCII.
+/// A URI is ASCII (RFC 3986) and the lexicon's `uri` format refuses anything else, so an emoji or a
+/// CJK character glued to the end of a link is text, not part of it.
 fn scan_end(text: &str, start: usize, scheme_len: usize) -> usize {
     let host_start = start + scheme_len;
     let host_len = text[host_start..]
@@ -69,7 +71,7 @@ fn scan_end(text: &str, start: usize, scheme_len: usize) -> usize {
     }
     if text[end..].starts_with(['/', '?', '#']) {
         end += text[end..]
-            .find(char::is_whitespace)
+            .find(|c: char| c.is_whitespace() || !c.is_ascii())
             .unwrap_or(text.len() - end);
     }
     end
