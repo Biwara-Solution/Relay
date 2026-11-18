@@ -8,6 +8,10 @@ publish = false
 description = "Relay: reusable platform clients (YouTube, TikTok, LinkedIn, Bluesky) with typed results and honest error classes."
 repository = "https://github.com/Biwara-Solution/Relay"
 
+[features]
+# Opt-in live tests against the real platforms (tests/live). Off by default, never used in CI.
+live = []
+
 [lints.rust]
 unsafe_code = "forbid"
 
