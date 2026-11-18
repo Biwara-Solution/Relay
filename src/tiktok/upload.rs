@@ -49,6 +49,7 @@ pub const CHUNK_TIMEOUT: Duration = Duration::from_secs(300);
 
 /// A video size no plan can carry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum PlanError {
     #[error("the video size is zero or above 4 GB, or does not fit in 1000 chunks")]
     Size,

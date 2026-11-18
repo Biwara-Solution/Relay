@@ -23,6 +23,7 @@ use super::oauth::TikTokEndpoints;
 
 /// What TikTok reports for a publish id.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum PublishStatus {
     /// `PROCESSING_UPLOAD` or `PROCESSING_DOWNLOAD`.
     Processing,

@@ -121,6 +121,7 @@ impl PostRecord {
 
 /// The AT-URI and CID of a created post.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[non_exhaustive]
 pub struct CreatedPost {
     pub uri: String,
     pub cid: String,

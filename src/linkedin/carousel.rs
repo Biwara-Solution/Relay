@@ -94,6 +94,7 @@ impl Default for CarouselLimits {
 
 /// Why no PDF was made. Nothing has been sent when one of these is raised. `page` counts from 1.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum PdfError {
     #[error("a carousel needs at least {min} pages, got {count}")]
     TooFewPages { count: usize, min: usize },

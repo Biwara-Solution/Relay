@@ -72,6 +72,7 @@ pub const MAX_ALLOC: u64 = 192 * 1024 * 1024;
 
 /// What a conversion produced, or what a passthrough measured.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Prepared {
     /// `Some` for a conversion kept in memory (C5); `None` for a passthrough and for hash-only
     /// use.
@@ -90,6 +91,7 @@ pub struct Prepared {
 
 /// Why an image could not be prepared. Everything here happens before any platform request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum ConvertError {
     #[error("source too big")]
     SourceTooBig,

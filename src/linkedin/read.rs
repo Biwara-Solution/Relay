@@ -19,6 +19,7 @@ use crate::error::{Phase, SdkError};
 
 /// What a post's lifecycle says.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum PostState {
     Published,
     /// `PUBLISH_REQUESTED` or `PROCESSING`.

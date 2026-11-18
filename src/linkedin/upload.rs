@@ -64,6 +64,7 @@ impl Default for VideoWait {
 
 /// What the wait for a video found.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum VideoReady {
     /// LinkedIn says `AVAILABLE`.
     Available,

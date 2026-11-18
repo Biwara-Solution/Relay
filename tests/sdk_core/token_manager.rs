@@ -314,6 +314,7 @@ async fn a_stale_revision_never_overwrites_a_newer_one() {
     {
         relay::token::Claim::Won(token) => token,
         relay::token::Claim::Lost => panic!("the first claim wins"),
+        other => panic!("an unexpected claim: {other:?}"),
     };
     assert!(
         store

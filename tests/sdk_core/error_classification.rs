@@ -121,6 +121,8 @@ fn nothing_created_is_true_exactly_when_the_platform_provably_holds_no_post() {
                 ErrorClass::RuleRefused | ErrorClass::AuthExpired | ErrorClass::RateLimited => true,
                 ErrorClass::Retryable => phase != Phase::Commit || *seen == Seen::ConnectFailed,
                 ErrorClass::OutcomeUnknown => false,
+                // The enum may grow: a new class needs an expectation here.
+                other => panic!("a class this test has no expectation for: {other:?}"),
             };
             assert_eq!(error.nothing_created(), expected, "{phase} {seen:?}");
         }

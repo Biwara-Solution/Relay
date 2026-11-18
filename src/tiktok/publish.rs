@@ -41,6 +41,7 @@ pub struct InitRequest<'a> {
 
 /// What `init` answered.
 #[derive(Debug, Clone)]
+#[non_exhaustive]
 pub struct InitResponse {
     /// The record of the post at TikTok; status reads use it.
     pub publish_id: String,

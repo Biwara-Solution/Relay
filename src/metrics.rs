@@ -14,6 +14,7 @@ pub struct PostMetrics {
 
 /// What `fetch_post_metrics` found.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum MetricsReading {
     /// The platform answered with numbers (some may be `None`).
     Metrics(PostMetrics),

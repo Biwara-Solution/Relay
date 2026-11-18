@@ -103,6 +103,7 @@ pub trait UploadSessionSink: Send + Sync {
 
 /// How an upload call ended without an error.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum UploadOutcome {
     /// YouTube answered with the video.
     Done { video_id: String },
@@ -113,6 +114,7 @@ pub enum UploadOutcome {
 
 /// What YouTube says about a session.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum UploadProgress {
     /// The bytes before `received` are stored.
     Incomplete { received: u64 },

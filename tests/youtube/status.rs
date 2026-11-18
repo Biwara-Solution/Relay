@@ -18,6 +18,8 @@ fn render(status: &VideoStatus) -> String {
         VideoStatus::Processing { privacy: p } => format!("processing:{}", privacy(p)),
         VideoStatus::Published { privacy: p } => format!("published:{}", privacy(p)),
         VideoStatus::Failed { code } => format!("failed:{code}"),
+        // The enum may grow: a new state needs a line here.
+        other => panic!("a state this test does not render: {other:?}"),
     }
 }
 

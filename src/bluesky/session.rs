@@ -203,6 +203,7 @@ pub async fn refresh_session(
 
 /// What `com.atproto.server.getSession` says about the signed-in account.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct SessionInfo {
     pub did: String,
     pub handle: String,

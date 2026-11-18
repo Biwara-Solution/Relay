@@ -81,6 +81,7 @@ pub struct ClaimToken(pub String);
 
 /// The result of asking to refresh a revision.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Claim {
     Won(ClaimToken),
     Lost,
@@ -88,6 +89,7 @@ pub enum Claim {
 
 /// Why a store call failed. The two key errors are not a reason to ask the member to reconnect.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum StoreError {
     #[error("the credential store is unavailable")]
     Unavailable,
@@ -146,6 +148,7 @@ pub trait Refresher: Send + Sync {
 
 /// Why [`TokenManager::fresh`] could not return a usable credential.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum TokenError {
     /// The account has no credential.
     #[error("the account has no stored credential")]

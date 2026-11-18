@@ -11,6 +11,7 @@ use crate::media::MediaError;
 
 /// How a failure is to be treated by the caller.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum ErrorClass {
     /// Nothing is known to be wrong with the request itself; trying again may work.
     Retryable,
@@ -48,6 +49,7 @@ impl fmt::Display for ErrorClass {
 /// a resumable upload once the session exists, TikTok's chunks after init, LinkedIn's
 /// `POST /rest/posts`, Bluesky `createRecord`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Phase {
     Read,
     Upload,
@@ -74,6 +76,7 @@ impl fmt::Display for Phase {
 /// What the platform module read out of an answer's body (its own error-code table); `None` when
 /// it has no opinion.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Hint {
     None,
     AuthExpired,
@@ -83,6 +86,7 @@ pub enum Hint {
 
 /// What happened to a request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Seen {
     /// Not one request byte left the machine.
     ConnectFailed,
