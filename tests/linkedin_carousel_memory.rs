@@ -1,5 +1,6 @@
 //! Memory while a carousel of 20 pages of 2 MiB is turned into a PDF. This binary holds a single
 //! test so that nothing else moves the process high-water mark (`VmHWM`).
+#![cfg(target_os = "linux")]
 
 mod support;
 

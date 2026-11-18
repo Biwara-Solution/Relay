@@ -1,5 +1,6 @@
 //! Memory stays flat while 512 MiB go through the TikTok upload as 10 MiB chunks. This binary holds
 //! a single test so that nothing else moves the process high-water mark (`VmHWM`).
+#![cfg(target_os = "linux")]
 
 mod support;
 

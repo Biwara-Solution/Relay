@@ -1,6 +1,7 @@
 //! Memory stays bounded while pictures are converted: a decompression bomb costs nothing, and a
 //! 1080 x 1350 and a 4000 x 4000 PNG convert inside a fixed budget. This binary holds a single
 //! test so that nothing else moves the process high-water mark.
+#![cfg(target_os = "linux")]
 
 #[path = "imaging_support/png.rs"]
 mod pics;
