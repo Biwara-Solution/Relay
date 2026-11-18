@@ -35,7 +35,7 @@ use super::blob::BlobRef;
 use super::errors::{PLATFORM, error_reader, service_error_reader};
 use super::rules::MAX_VIDEO_BYTES;
 use super::session::{get_session, validate_service, xrpc};
-use crate::error::{Phase, SdkError};
+use crate::error::{ErrorClass, Phase, SdkError};
 use crate::http::{ApiError, Http};
 use crate::media::{MediaError, MediaSource};
 use crate::secret::Secret;
@@ -59,7 +59,7 @@ impl Default for VideoOptions {
         VideoOptions {
             video_service: VIDEO_SERVICE.to_string(),
             poll_interval: Duration::from_secs(5),
-            max_polls: 12,
+            max_polls: 60,
         }
     }
 }
@@ -323,8 +323,13 @@ async fn poll(http: &Http, options: &VideoOptions, job_id: &str) -> Result<BlobR
             tokio::time::sleep(options.poll_interval).await;
         }
     }
-    Err(refused(
+    // Still processing is not a refusal: nothing is wrong, the caller waits and asks again.
+    Err(SdkError::new(
+        PLATFORM,
+        Phase::Upload,
+        ErrorClass::Retryable,
         "video_processing_timeout",
         "Bluesky is still processing the video",
+        &[],
     ))
 }

@@ -384,7 +384,9 @@ async fn q_s6_twelve_polls_without_a_blob_is_a_timeout() {
     .await
     .expect_err("timeout");
     assert_eq!(error.code, "video_processing_timeout");
-    assert_eq!(error.class, ErrorClass::RuleRefused);
+    // still processing is "ask again later", not a refusal
+    assert_eq!(error.class, ErrorClass::Retryable);
+    assert!(error.nothing_created());
     assert_eq!(requests_at(&server, JOB).await.len(), 12);
     assert_eq!(count(&server, CREATE_RECORD).await, 0);
 }
