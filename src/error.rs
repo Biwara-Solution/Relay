@@ -351,22 +351,53 @@ const SECRET_NAMES: [&str; 14] = [
 /// `Basic `, the value of `client_secret`, `access_token`, `refresh_token`, `password` and their
 /// kin, and every URL path and query (a URL is reduced to its scheme and host).
 pub fn redact(body: &str, secrets: &[&str]) -> String {
-    let mut text = body.to_string();
-    let mut ordered: Vec<&str> = secrets.iter().copied().filter(|s| !s.is_empty()).collect();
-    ordered.sort_by_key(|s| std::cmp::Reverse(s.len()));
-    for secret in ordered {
-        text = text.replace(secret, REDACTED);
+    // Every secret, and its form-encoded spelling, is replaced in ONE pass over the original text,
+    // longest first at each position. Replacing them one after another on the text already
+    // redacted lets a secret match inside the marker of an earlier replacement (a secret of `d`
+    // matches the `d` of `[redacted]`), and the text then grows without bound.
+    let mut needles: Vec<String> = Vec::new();
+    for secret in secrets.iter().copied().filter(|s| !s.is_empty()) {
+        needles.push(secret.to_string());
         let encoded: String = url::form_urlencoded::byte_serialize(secret.as_bytes()).collect();
         if encoded != secret {
-            text = text.replace(&encoded, REDACTED);
+            needles.push(encoded);
         }
     }
+    needles.sort_by_key(|needle| std::cmp::Reverse(needle.len()));
+    needles.dedup();
+    let mut text = replace_secrets(body, &needles);
     text = bounded(text);
     text = redact_after(&text, "bearer ");
     text = redact_after(&text, "basic ");
     text = redact_urls(&text);
     text = redact_assignments(&text);
     text.chars().take(MESSAGE_LIMIT).collect()
+}
+
+/// `text` with every `needles` match (longest first) replaced by the marker, in one pass: the
+/// result is at most `REDACTED.len()` times the length of `text`, whatever the needles are.
+fn replace_secrets(text: &str, needles: &[String]) -> String {
+    if needles.is_empty() {
+        return text.to_string();
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut at = 0;
+    while at < text.len() {
+        let rest = &text[at..];
+        if let Some(needle) = needles
+            .iter()
+            .find(|needle| rest.starts_with(needle.as_str()))
+        {
+            out.push_str(REDACTED);
+            at += needle.len();
+        } else if let Some(c) = rest.chars().next() {
+            out.push(c);
+            at += c.len_utf8();
+        } else {
+            break;
+        }
+    }
+    out
 }
 
 /// How much text the passes after the replacement of the supplied secrets look at. The stored
