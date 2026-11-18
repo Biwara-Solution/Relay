@@ -123,3 +123,105 @@ fn jpeg_size(source: &[u8]) -> Option<(u32, u32)> {
     }
     None
 }
+
+/// True when the file carries metadata that can identify a person or a place: EXIF (which holds
+/// the GPS position of a photo) or XMP or Photoshop resources in a JPEG, `eXIf` and text chunks in
+/// a PNG, `EXIF` and `XMP ` chunks in a WebP. Only the structure is read; nothing is decoded.
+/// The colour profile and the orientation are not counted: they change how the picture looks.
+pub fn carries_metadata(source: &[u8], kind: SourceKind) -> bool {
+    match kind {
+        SourceKind::Jpeg => jpeg_has_metadata(source),
+        SourceKind::Png => png_has_metadata(source),
+        SourceKind::Webp => webp_has_metadata(source),
+        SourceKind::Other => false,
+    }
+}
+
+fn jpeg_has_metadata(source: &[u8]) -> bool {
+    let mut at = 2usize;
+    while at + 4 <= source.len() {
+        if source[at] != 0xFF {
+            return false;
+        }
+        match source[at + 1] {
+            0xFF => {
+                at += 1;
+                continue;
+            }
+            0x01 | 0xD0..=0xD8 => {
+                at += 2;
+                continue;
+            }
+            // EOI, or the scan: the segments of the header are over
+            0xD9 | 0xDA => return false,
+            marker => {
+                let length = usize::from(u16::from_be_bytes([source[at + 2], source[at + 3]]));
+                if length < 2 {
+                    return false;
+                }
+                let body = source
+                    .get(at + 4..(at + 2 + length).min(source.len()))
+                    .unwrap_or(&[]);
+                let marked = match marker {
+                    0xE1 => {
+                        body.starts_with(b"Exif\0\0")
+                            || body.starts_with(b"http://ns.adobe.com/xap/1.0/\0")
+                    }
+                    0xED => body.starts_with(b"Photoshop 3.0\0"),
+                    _ => false,
+                };
+                if marked {
+                    return true;
+                }
+                at += 2 + length;
+            }
+        }
+    }
+    false
+}
+
+fn png_has_metadata(source: &[u8]) -> bool {
+    let mut at = 8usize;
+    while at + 8 <= source.len() {
+        let length =
+            u32::from_be_bytes([source[at], source[at + 1], source[at + 2], source[at + 3]])
+                as usize;
+        let kind = &source[at + 4..at + 8];
+        if matches!(kind, b"eXIf" | b"tEXt" | b"zTXt" | b"iTXt") {
+            return true;
+        }
+        if kind == b"IEND" {
+            return false;
+        }
+        at = match at.checked_add(12).and_then(|next| next.checked_add(length)) {
+            Some(next) => next,
+            None => return false,
+        };
+    }
+    false
+}
+
+fn webp_has_metadata(source: &[u8]) -> bool {
+    let mut at = 12usize;
+    while at + 8 <= source.len() {
+        let kind = &source[at..at + 4];
+        if kind == b"EXIF" || kind == b"XMP " {
+            return true;
+        }
+        let length = u32::from_le_bytes([
+            source[at + 4],
+            source[at + 5],
+            source[at + 6],
+            source[at + 7],
+        ]) as usize;
+        // chunks are padded to an even length
+        at = match at
+            .checked_add(8)
+            .and_then(|next| next.checked_add(length + (length & 1)))
+        {
+            Some(next) => next,
+            None => return false,
+        };
+    }
+    false
+}
