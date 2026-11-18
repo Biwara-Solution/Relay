@@ -134,8 +134,15 @@ pub trait TokenStore: Send + Sync {
     /// Counts one more consecutive transient failure and returns the count.
     async fn note_failure(&self, account: &AccountKey, code: &str) -> Result<u32, StoreError>;
 
-    /// The platform refused the grant for good: the member must reconnect.
-    async fn require_reauth(&self, account: &AccountKey, code: &str) -> Result<(), StoreError>;
+    /// The platform refused the grant for good: the member must reconnect. `expected_revision` is
+    /// the revision the refusal was seen on: when the stored revision is newer (another worker has
+    /// refreshed since), the store must leave the account alone and return `Ok`.
+    async fn require_reauth(
+        &self,
+        account: &AccountKey,
+        code: &str,
+        expected_revision: i64,
+    ) -> Result<(), StoreError>;
 }
 
 /// Renews a credential at its platform. One implementation per platform.
@@ -193,7 +200,9 @@ pub struct ManagerConfig {
     pub lease: Duration,
     /// How often a waiting caller looks at the store.
     pub poll: Duration,
-    /// The longest a refresh request may take.
+    /// A backstop for the whole refresh. It must be longer than the refresher's own request
+    /// timeout (30 s by default in [`HttpConfig`](crate::http::HttpConfig)): cutting a refresh off
+    /// while the platform is answering can lose a rotated refresh token.
     pub refresh_timeout: Duration,
 }
 
@@ -203,13 +212,16 @@ impl Default for ManagerConfig {
             skew: Duration::from_secs(300),
             lease: Duration::from_secs(60),
             poll: Duration::from_millis(250),
-            refresh_timeout: Duration::from_secs(15),
+            refresh_timeout: Duration::from_secs(45),
         }
     }
 }
 
 /// How many times a waiting caller waits out a lease before it gives up.
 const MAX_LOST_ROUNDS: u32 = 3;
+
+/// How many times a refreshed credential is written before it is given up.
+const SAVE_ATTEMPTS: u32 = 3;
 
 /// Hands out credentials that are valid, refreshing them once however many callers ask.
 #[derive(Clone)]
@@ -251,6 +263,31 @@ impl TokenManager {
         account: &AccountKey,
         refresher: &dyn Refresher,
     ) -> Result<StoredCredential, TokenError> {
+        self.obtain(account, refresher, None).await
+    }
+
+    /// Refreshes the credential although it looks valid: the platform just refused the access
+    /// token of `rejected_revision` (a `401`). When the stored revision is already newer, another
+    /// caller has refreshed since and that credential is returned without a second refresh. A
+    /// credential that cannot be refreshed is `ReauthRequired`, and the rejected token is never
+    /// handed back.
+    pub async fn force_refresh(
+        &self,
+        account: &AccountKey,
+        refresher: &dyn Refresher,
+        rejected_revision: i64,
+    ) -> Result<StoredCredential, TokenError> {
+        self.obtain(account, refresher, Some(rejected_revision))
+            .await
+    }
+
+    async fn obtain(
+        &self,
+        account: &AccountKey,
+        refresher: &dyn Refresher,
+        rejected_revision: Option<i64>,
+    ) -> Result<StoredCredential, TokenError> {
+        let force = rejected_revision.is_some();
         let mut lost_rounds = 0;
         loop {
             let stored = self
@@ -259,11 +296,14 @@ impl TokenManager {
                 .await?
                 .ok_or(TokenError::NotFound)?;
             let now = self.clock.now();
-            if self.valid_beyond_skew(&stored.meta, now) {
-                return Ok(stored);
+            match rejected_revision {
+                Some(rejected) if stored.revision > rejected => return Ok(stored),
+                Some(_) => {}
+                None if self.valid_beyond_skew(&stored.meta, now) => return Ok(stored),
+                None => {}
             }
             if !stored.meta.refreshable {
-                return if self.unexpired(&stored.meta, now) {
+                return if !force && self.unexpired(&stored.meta, now) {
                     Ok(stored)
                 } else {
                     Err(TokenError::ReauthRequired)
@@ -276,7 +316,7 @@ impl TokenManager {
             {
                 Claim::Won(claim) => {
                     return self
-                        .refresh_as_holder(account, refresher, stored, claim)
+                        .refresh_as_holder(account, refresher, stored, claim, force)
                         .await;
                 }
                 Claim::Lost => {
@@ -337,6 +377,7 @@ impl TokenManager {
         refresher: &dyn Refresher,
         stored: StoredCredential,
         claim: ClaimToken,
+        force: bool,
     ) -> Result<StoredCredential, TokenError> {
         let outcome = tokio::time::timeout(
             self.config.refresh_timeout,
@@ -361,31 +402,77 @@ impl TokenManager {
                 if meta.refresh_expires_at.is_none() {
                     meta.refresh_expires_at = stored.meta.refresh_expires_at;
                 }
-                match self
-                    .store
-                    .replace(account, &claim, stored.revision, &next, &meta)
+                self.save(account, claim, stored.revision, &next, &meta)
+                    .await?;
+                Ok(StoredCredential {
+                    credential: next,
+                    meta,
+                    revision: stored.revision + 1,
+                })
+            }
+            Err(error) => {
+                self.refresh_failed(account, stored, claim, error, force)
                     .await
-                {
-                    Ok(true) => Ok(StoredCredential {
-                        credential: next,
-                        meta,
-                        revision: stored.revision + 1,
-                    }),
-                    Ok(false) => {
-                        tracing::error!(
-                            "a refreshed token could not be saved because the claim or the revision changed"
-                        );
-                        Err(TokenError::ClaimLost)
+            }
+        }
+    }
+
+    /// Writes a refreshed credential. The platform has already spent the old refresh token, so the
+    /// new one must not be dropped for a store hiccup: a failed write is tried again, and a write
+    /// refused because the claim lapsed takes the claim again while the revision is still ours.
+    async fn save(
+        &self,
+        account: &AccountKey,
+        mut claim: ClaimToken,
+        revision: i64,
+        next: &Credential,
+        meta: &TokenMeta,
+    ) -> Result<(), TokenError> {
+        for attempt in 1..=SAVE_ATTEMPTS {
+            let last = attempt == SAVE_ATTEMPTS;
+            match self
+                .store
+                .replace(account, &claim, revision, next, meta)
+                .await
+            {
+                Ok(true) => return Ok(()),
+                Ok(false) => {
+                    tracing::error!(
+                        attempt,
+                        "a refreshed token was not saved because the claim or the revision changed"
+                    );
+                    // Still our revision: the claim lapsed while the refresh was in flight. Take it
+                    // again. A newer revision means someone else wrote: nothing to retry.
+                    let ours = matches!(
+                        self.store.load(account).await,
+                        Ok(Some(current)) if current.revision == revision
+                    );
+                    if last || !ours {
+                        return Err(TokenError::ClaimLost);
                     }
-                    Err(error) => {
-                        tracing::error!("a refreshed token could not be saved: the store failed");
-                        let _ = self.store.release(account, &claim).await;
-                        Err(error.into())
+                    match self
+                        .store
+                        .claim_refresh(account, revision, self.config.lease)
+                        .await
+                    {
+                        Ok(Claim::Won(again)) => claim = again,
+                        _ => return Err(TokenError::ClaimLost),
                     }
                 }
+                Err(error) => {
+                    tracing::error!(
+                        attempt,
+                        "a refreshed token could not be saved: the store failed"
+                    );
+                    if last {
+                        let _ = self.store.release(account, &claim).await;
+                        return Err(error.into());
+                    }
+                    tokio::time::sleep(self.config.poll).await;
+                }
             }
-            Err(error) => self.refresh_failed(account, stored, claim, error).await,
         }
+        Err(TokenError::ClaimLost)
     }
 
     async fn refresh_failed(
@@ -394,9 +481,14 @@ impl TokenManager {
         stored: StoredCredential,
         claim: ClaimToken,
         error: SdkError,
+        force: bool,
     ) -> Result<StoredCredential, TokenError> {
         if error.class == ErrorClass::AuthExpired {
-            if let Err(store_error) = self.store.require_reauth(account, &error.code).await {
+            if let Err(store_error) = self
+                .store
+                .require_reauth(account, &error.code, stored.revision)
+                .await
+            {
                 let _ = self.store.release(account, &claim).await;
                 return Err(store_error.into());
             }
@@ -410,7 +502,8 @@ impl TokenManager {
         if let Err(store_error) = self.store.note_failure(account, &error.code).await {
             tracing::warn!(error = %store_error, "a refresh failure could not be counted");
         }
-        if self.unexpired(&stored.meta, self.clock.now()) {
+        // A token the platform just refused is never handed back as if it were fine.
+        if !force && self.unexpired(&stored.meta, self.clock.now()) {
             return Ok(stored);
         }
         Err(TokenError::RefreshFailed { code: error.code })
