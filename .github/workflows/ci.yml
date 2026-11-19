@@ -23,7 +23,7 @@ env:
 jobs:
   checks:
     name: fmt, clippy, tests, docs, release build
-    runs-on: ubuntu-latest
+    runs-on: biwara-ci
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -65,7 +65,7 @@ jobs:
 
   supply-chain:
     name: audit and deny
-    runs-on: ubuntu-latest
+    runs-on: biwara-ci
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
 
   semver:
     name: semver checks (informational)
-    runs-on: ubuntu-latest
+    runs-on: biwara-ci
     timeout-minutes: 30
     # The crate is 0.1.0 and several changes since main are deliberately breaking (see
     # CHANGELOG.md), so this job reports and does not fail the run. It becomes blocking when a
