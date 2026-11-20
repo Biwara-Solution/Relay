@@ -24,5 +24,6 @@ mod findings;
 mod linkedin;
 #[path = "recorder.rs"]
 mod recorder;
+mod threads;
 mod tiktok;
 mod youtube;

@@ -1,0 +1,216 @@
+# Instagram, Threads and WhatsApp in Relay: findings and design
+
+Status: research and proposal, nothing implemented. Facts were read from Meta's and Zernio's public
+documentation on 2026-11-20. Each fact names its source; anything that was not read is listed in
+"Not verified" and must be confirmed before code depends on it.
+
+## 1. How the aggregators do it
+
+Zernio (zernio.com) is a hosted service in front of the **official** Meta APIs. It does not use any
+private endpoint.
+
+- Account connection is the platform's own OAuth: `GET /v1/connect/{platform}` returns an `authUrl`
+  (for WhatsApp, the Meta Embedded Signup dialog `facebook.com/v21.0/dialog/oauth`), the user
+  approves, Zernio stores the token. WhatsApp runs as a Meta Tech Provider on the official WhatsApp
+  Business Platform. Meta errors are passed through in `platformError`.
+  (https://zernio.com/llms.txt, https://docs.zernio.com/platforms/whatsapp)
+- Almost everything else Zernio sells is **service logic around** the API, not API access:
+  scheduling and queues, an `Idempotency-Key` plus content-hash duplicate check (409
+  `duplicate_content` within 24 h), media hosting (`/v1/media/presign` returns a public URL),
+  per-account daily and hourly publish caps of its own, signed and retried webhooks, a unified inbox,
+  analytics sync, billing. (https://docs.zernio.com/posts/create-post, https://docs.zernio.com/webhooks)
+- Its public shapes are small: a post is `platforms[{platform, accountId, platformSpecificData}]`
+  with `mediaItems[{type,url}]`; Threads uses `threadItems` (each item a reply in the thread);
+  Instagram uses `contentType` (documented: `story`); WhatsApp starts a conversation with a template
+  (`POST /v1/inbox/conversations`).
+
+**What this means for Relay.** Relay is a stateless leaf crate (no database, no queue, no scheduler).
+So Relay copies Zernio's *API knowledge* (flows, limits, error handling, the idempotency lesson) and
+leaves the *service parts* to the caller. Reverse engineering here means reading Meta's official
+documentation. The private Instagram and WhatsApp Web endpoints that some libraries use are out:
+WhatsApp's own platform page says "Using unauthorized third-party tools is prohibited", and they get
+accounts banned.
+
+## 2. Instagram (official Instagram Platform)
+
+Sources: https://developers.facebook.com/documentation/instagram-platform/overview and the
+content-publishing and reference pages beneath it.
+
+Three setups exist. The docs call **Unified Login** recommended for new integrations; Instagram Login
+and Facebook Login are for existing integrations.
+
+| Setup | Host | Token | Scopes |
+|---|---|---|---|
+| Instagram Login | `graph.instagram.com` | Instagram user token | `instagram_business_*` |
+| Unified Login | `graph.facebook.com` | Business Integration System User token | `instagram_*` |
+| Facebook Login | `graph.facebook.com` | Page or user token (the pages disagree) | `instagram_*` + `pages_read_engagement` |
+
+**Auth (Instagram Login)**: authorize at `https://www.instagram.com/oauth/authorize`
+(`client_id`, `redirect_uri`, `response_type=code`, `scope`, `state`); code valid 1 h, single use.
+`POST https://api.instagram.com/oauth/access_token` gives a 1 h token. `GET
+graph.instagram.com/access_token?grant_type=ig_exchange_token` gives a 60-day token. Refresh with
+`grant_type=ig_refresh_token` once the token is at least 24 h old and not expired; each refresh adds
+60 days; an expired token cannot be refreshed. There is no separate refresh token: the access token
+refreshes itself.
+
+**Publish**: `POST /{ig-id}/media` creates a container (`image_url`, or `media_type=VIDEO|REELS|STORIES`
+with `video_url`, `caption` up to 2200 chars, `alt_text`, `share_to_feed`, `collaborators`,
+`cover_url`, `user_tags`), `GET /{container}?fields=status_code` polls
+(`IN_PROGRESS`, `FINISHED`, `ERROR`, `EXPIRED`, `PUBLISHED`; once a minute for at most 5 minutes),
+`POST /{ig-id}/media_publish?creation_id=` publishes and returns the media id. A carousel is children
+containers (`is_carousel_item=true`) plus a parent (`media_type=CAROUSEL`, `children=`); reels cannot
+be children. Containers expire after 24 h.
+
+**Media must be at a public URL** that Meta fetches. JPEG only for images (8 MB, aspect 4:5 to
+1.91:1). Reels: MOV/MP4, H264/HEVC, 3 s to 15 min, 300 MB. Resumable upload exists but the page says
+"Only for apps that have implemented Facebook Login for Business".
+
+**Limits**: the daily publishing cap is documented as 50 on three pages and the live
+`content_publishing_limit` field (`quota_total`), and as 100 on one page. Read the quota at runtime
+(`GET /{ig-id}/content_publishing_limit`); do not hard-code it. 400 containers per 24 h. Calls per
+24 h = 4800 x impressions.
+
+**Errors** (https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/error-codes):
+retry: `2207003`, `2207001`, `2207032`, `2207008`, `2207027` (media not ready, wait for FINISHED);
+new container: `2207020` (expired), `2207005`, `2207053`; refuse: `2207042` (daily limit),
+`2207050` (account restricted), `2207051` (spam), `2207009`, `2207004`, `2207010`, `2207026`,
+`2207052`, `2207040`, `2207028`. Auth: a reused or bad code gives OAuthException 400; Unified Login
+says "stop retrying and ask your client to connect again". Partial success on publish
+(`config_issue`, `caption_add_on_attachment_status`) means the media **is** published.
+
+**Metrics**: `GET /{media-id}/insights?metric=...&period=...` (`views`, `reach`, `likes`, `comments`,
+`saved`, `shares`, `total_interactions`, `reposts`; story metrics only for 24 h; stories under 5
+viewers return error 10).
+
+**Access**: Standard Access works for accounts with a role on the app. Everything else needs App
+Review plus Business Verification. Test accounts must be public. Reviewers need a screen recording
+per permission.
+
+## 3. Threads
+
+Sources: https://developers.facebook.com/documentation/threads/overview, `.../posts`,
+`.../get-started/long-lived-tokens`, `.../insights`, the changelog.
+
+- Host `graph.threads.com` (the docs also allow `graph.threads.net`), version `v1.0`.
+  Authorize at `https://threads.com/oauth/authorize` with the **Threads** app id (not the Meta app id).
+  Scope `threads_basic` is required; publishing needs `threads_content_publish`.
+- Tokens: `POST graph.threads.com/oauth/access_token` (1 h), `GET /access_token?grant_type=th_exchange_token`
+  (60 days), `GET /refresh_access_token?grant_type=th_refresh_token` (at least 24 h old, not expired;
+  +60 days). Permission grants last 90 days; for private profiles the user must re-grant.
+- Publish: `POST /{user}/threads` (`media_type` TEXT, IMAGE, VIDEO or CAROUSEL; `text` up to 500
+  characters, counted in UTF-8 bytes for emoji; `image_url`, `video_url`) then `POST
+  /{user}/threads_publish` with `creation_id`. The docs advise about 30 s between the two. Status:
+  `GET /{container}?fields=status,error_message` (`IN_PROGRESS`, `FINISHED`, `PUBLISHED`, `ERROR`,
+  `EXPIRED`). Carousel 2 to 20 children. Also `reply_to_id`, `reply_control`, `quote_post_id`,
+  `link_attachment`, `topic_tag`, `poll_attachment`, `alt_text`, `auto_publish_text` (text posts skip
+  the publish step), `is_ghost_post`, text attachments up to 10,000 characters. More than 5 links
+  fails at container creation (`THREADS_API__LINK_LIMIT_EXCEEDED`, since 2025-12-22).
+  `POST /{id}/repost`, `DELETE /{id}`.
+- Limits: 250 published posts, 1,000 replies, 100 deletions per rolling 24 h; read them with
+  `GET /{user}/threads_publishing_limit`.
+- Insights: `GET /{media}/insights` (`views`, `likes`, `replies`, `reposts`, `quotes`, `shares`) and
+  `GET /{user}/threads_insights`; needs `threads_manage_insights`.
+- Access: testers (Roles > Threads Tester) can use any permission. Everyone else needs App Review
+  and a published app. Before Advanced Access, posting works only for testers.
+- Media: JPEG or PNG 8 MB; video MOV/MP4 up to 300 s and 1 GB. Media must be at a public URL.
+
+## 4. WhatsApp (Business Platform, Cloud API)
+
+This is **messaging, not publishing**, so it does not fit the post-and-read shape of the other
+clients. Sources: https://developers.facebook.com/documentation/business-messaging/whatsapp/ pages
+`access-tokens`, `messages/send-messages`, `webhooks/overview`, `support/error-codes`, `pricing`.
+
+- Send: `POST https://graph.facebook.com/v27.0/{phone-number-id}/messages` with
+  `{messaging_product:"whatsapp", recipient_type, to, type, <type>:{...}}`. Response gives the
+  `wamid`. A 200 only means accepted; delivery arrives later by webhook. Message TTL 30 days.
+- Auth: a System User token (long-lived, scopes `business_management`,
+  `whatsapp_business_management`, `whatsapp_business_messaging`) for your own number, or a Business
+  Integration System User token from Embedded Signup for onboarded customers. The system user needs
+  access to both the WhatsApp account and the Messaging account or calls return error 200.
+- 24-hour service window: free-form messages only inside it; outside it only approved templates.
+  Opt-in is required. Pricing is per delivered message (since 2025-07-01).
+- Webhooks: `messages` field carries inbound messages and delivery statuses; retried with
+  decreasing frequency for up to 7 days, so **duplicates happen** and the consumer must dedupe
+  (key suggestion: wamid plus status).
+- Limits: 80 messages/s per number by default, pair limit 1 message per 6 s to one user (error
+  131056), 250 templates per account. Back-off advice: retry after 4^X seconds.
+- Errors: re-auth `190`, `0`, `200`, `3`, `10`; retry `130429`, `131056`, `80007`, `4`, `2`, `131016`,
+  `133004`, `131000`, `2494100`, `131057`; refuse `131047` (window closed, send a template),
+  `131049`, `131050`, `130403`, `131026`, `131048`, `131064`, `132007`, `132015`, `132016`, `368`,
+  `130497`, `131031`, `131051`; fix the request `100`, `131008`, `131009`, `132000`, `132001`,
+  `132012`, `131052`, `131053`, `133010`. Meta's page says to key handling on `code`, not titles.
+
+## 5. What is different from the four existing clients
+
+1. **Media is fetched by Meta from a public URL** (Instagram, Threads). Relay's `MediaSource` streams
+   bytes to the platform. Needed: a caller-supplied hosting step, for example a trait
+   `PublicMediaUrl { fn url_for(&self, media) -> Result<Url, MediaError> }`, with no hosting in
+   Relay. The container is created with that URL and Meta's fetch failures (`2207052`,
+   `FAILED_DOWNLOADING_VIDEO`) are refusals that depend on the file or the URL.
+2. **Container, poll, publish** is a three-call flow. Container creation is `Prepare` (nothing
+   posted). `media_publish` and `threads_publish` are the `Commit` phase: a timeout there is
+   `OutcomeUnknown`. Reconciliation is possible because the container's status becomes `PUBLISHED`;
+   ask Meta before re-publishing the same container.
+3. **Self-refreshing tokens**: Instagram and Threads refresh the access token with itself, no refresh
+   token. `TokenManager` already has a refresher hook and a revision compare-and-swap; the refresher
+   for these two sends the current access token. Refresh must not run before the token is 24 h old.
+4. **Quotas are readable**: `content_publishing_limit` and `threads_publishing_limit`. Relay should
+   expose them as a read call and map the daily-limit errors to `RuleRefused` with a `retry_after`
+   (like YouTube's midnight-Pacific rule, but a rolling 24 h window).
+5. **WhatsApp has a webhook and a window**: needs a webhook verifier (the challenge handshake and
+   the signature check), an event parser, and a pure `service_window_open(last_user_message, now)`
+   helper. Relay stays stateless, so the caller stores the last inbound time.
+6. **Error envelope**: Meta's `{error:{message,type,code,error_subcode,fbtrace_id}}`; Instagram
+   publishing codes live in `error_subcode`. One shared reader for all three.
+
+## 6. Proposed layout (follows the existing modules)
+
+```
+src/threads/    mod.rs oauth.rs publish.rs status.rs metrics.rs errors.rs rules.rs
+src/instagram/  mod.rs oauth.rs publish.rs status.rs metrics.rs errors.rs rules.rs
+src/whatsapp/   mod.rs send.rs template.rs webhook.rs errors.rs rules.rs
+src/meta.rs     shared: Graph error reader, container-status reading, publishing-limit read
+```
+
+Each gets: typed requests and results, `#[non_exhaustive]` outcome enums, error classification into
+`ErrorClass` with `Phase`, wiremock fakes (a strict fake of the container state machine, as done for
+TikTok's upload host), fixtures, an example, entries in `docs/api/`, and an opt-in live test in
+`tests/live/`.
+
+**Suggested order**: Threads first (text posts need no media hosting; it exercises tokens, containers,
+limits and the commit-phase handling). Then Instagram (adds the public-URL trait, reels, carousels).
+Then WhatsApp (different shape: send, template send, webhook verify and parse).
+
+## 7. Decisions needed from the owner
+
+1. **Instagram login model.** Recommendation: **Instagram Login** (`graph.instagram.com`, no
+   Facebook Page, self-refreshing 60-day token, matches Threads). Unified Login is the docs' stated
+   recommendation for new work but needs system-user token management that was not read.
+2. **Media hosting.** Recommendation: Relay takes a public URL from the caller through a trait and
+   hosts nothing.
+3. **WhatsApp scope.** Recommendation: send (text, template, media), mark-as-read, webhook verify and
+   parse, error classification. Leave Embedded Signup, template creation and number purchase to a
+   later phase.
+4. **Meta app and accounts for live tests.** A Meta developer app with Threads and Instagram use
+   cases, Instagram and Threads tester accounts (Instagram test accounts must be public), and a
+   WhatsApp test number. Posting before App Review works only for testers on the app. Live tests
+   follow the existing rule: the owner types every secret.
+5. **Graph version.** The docs show v27.0; make it a configurable field with that default.
+
+## 8. Not verified
+
+Do not code against these until read:
+
+- WhatsApp: the webhook challenge handshake (`hub.verify_token`) and the signature header
+  (`X-Hub-Signature-256`) algorithm, the status payload shape, template create and list endpoints and
+  variable syntax, per-type send bodies (template, image, interactive, reaction, mark-as-read),
+  media upload and size limits, messaging-limit tiers, Embedded Signup.
+- Instagram: the Unified Login token refresh (Business Integration System User API), the comments
+  edge, webhooks, the permissions reference. Conflicts to settle against the live quota field: daily
+  cap 50 versus 100, carousel 10 versus 20 items, Facebook Login token type (Page versus user).
+- Threads: an error-code table and the format of a rate-limit error were not found; polls, text
+  attachments, reply-management and webhooks pages were not read; the scope list on the authorize
+  page omits `threads_delete`, `threads_location_tagging` and `threads_share_to_instagram` that other
+  pages use.
+- Zernio: its Instagram, Threads, connecting-accounts (scopes), error-handling and Node SDK pages were
+  not read, and whose Meta app it uses for Instagram and Threads is not stated.

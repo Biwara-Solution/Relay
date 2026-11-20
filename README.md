@@ -1,6 +1,6 @@
 # Relay
 
-Reusable platform clients for **YouTube, TikTok, LinkedIn and Bluesky**, extracted from the
+Reusable platform clients for **YouTube, TikTok, LinkedIn, Bluesky and Threads**, extracted from the
 Social-Network service so any application can post, read results and manage connections the same way.
 
 Relay is a leaf crate: it knows nothing of a database, a queue or a web framework. The caller supplies
@@ -16,12 +16,13 @@ and Relay returns typed results and `relay::SdkError`s that say what a failure p
 
 | Module | What it does |
 |---|---|
-| `youtube`, `tiktok`, `linkedin`, `bluesky` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules |
+| `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules (Threads takes media by public URL; Instagram and WhatsApp are designed in `docs/design/meta-platforms.md`) |
 | `oauth`, `token` | PKCE sign-in, token refresh with a store you provide |
 | `http` | one HTTP core: retries, redaction of secrets, a stable user agent (`relay/<version>`) |
 | `error` | error classes with a `Phase` and a `Hint`, so a retry never double-posts |
 | `rules` | caption, image and video rules per platform, checked before anything is sent |
 | `imaging` | bounded PNG/JPEG decode and the JPEG conversion some platforms need |
+| `meta` | what the Meta platforms share (the Graph API error answer and its codes) |
 | `media`, `metrics`, `secret`, `clock` | the small shared types |
 
 ## Use it
@@ -44,7 +45,7 @@ the CA bundle (`ca-certificates` on Debian and Ubuntu); without it every HTTPS c
 transport error that looks like a lost connection.
 
 One example per platform is in `examples/` (`cargo run --example youtube`, `tiktok`, `linkedin`,
-`bluesky`). They build the requests offline by default; their online path needs a real token and
+`bluesky`, `threads`). They build the requests offline by default; their online path needs a real token and
 `RELAY_EXAMPLE_ONLINE=1`.
 
 ## Develop

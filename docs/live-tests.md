@@ -1,6 +1,6 @@
 # Live tests
 
-The live tests run the four platform clients against the real services. They are **opt-in** and are
+The live tests run the platform clients against the real services. They are **opt-in** and are
 never run in CI: they sit behind the cargo feature `live`, every test is `#[ignore]`d, and every test
 also needs `RELAY_LIVE=1` and the credentials of its platform in the environment. Without them a
 forced run prints `skipped: ...` and passes, and touches no network.
@@ -16,6 +16,7 @@ read from the repository and nothing is written to it except under `target/`.
 | TikTok | `tiktok_self_only_upload_then_status` | a small MP4, `SELF_ONLY` | TikTok has no delete call: delete the post by hand |
 | LinkedIn | `linkedin_text_post_state_metrics_then_delete` | a short text, PUBLIC for a few seconds (LinkedIn has no private member post) | deletes the post |
 | Bluesky | `bluesky_post_read_metrics_repost_twice_then_delete` | a short text with a hashtag, and a repost twice (the second must find the first) | deletes the post and the repost |
+| Threads | `threads_text_post_container_limits_metrics_publish_twice_then_delete` | a short text with a topic tag, then the same container published a second time (the documentation does not say what happens: the run records it) | deletes every post it made (needs `threads_delete`; delete by hand if the call is refused) |
 
 ## Environment
 
@@ -32,6 +33,7 @@ read from the repository and nothing is written to it except under `target/`.
 | `RELAY_LIVE_BLUESKY_HANDLE` | Bluesky | the handle |
 | `RELAY_LIVE_BLUESKY_APP_PASSWORD` | Bluesky | an app password (never the account password) |
 | `RELAY_LIVE_BLUESKY_SERVICE` | Bluesky | optional, default `https://bsky.social` |
+| `RELAY_LIVE_THREADS_ACCESS_TOKEN` | Threads | a Threads user access token of a throwaway **tester** account with `threads_basic`, `threads_content_publish`, `threads_manage_insights` (and `threads_delete`); a one-hour token is enough |
 
 ## Run one platform
 
