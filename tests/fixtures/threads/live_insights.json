@@ -1,0 +1,64 @@
+{
+  "data": [
+    {
+      "description": "The number of times your post was viewed. This metric is in development ",
+      "id": "LIVE-INSIGHT-ID",
+      "name": "views",
+      "period": "lifetime",
+      "title": "Views",
+      "values": [
+        {
+          "value": 0
+        }
+      ]
+    },
+    {
+      "description": "The number of likes on your post.",
+      "id": "LIVE-INSIGHT-ID",
+      "name": "likes",
+      "period": "lifetime",
+      "title": "Likes",
+      "values": [
+        {
+          "value": 0
+        }
+      ]
+    },
+    {
+      "description": "The number of replies on your post.",
+      "id": "LIVE-INSIGHT-ID",
+      "name": "replies",
+      "period": "lifetime",
+      "title": "Replies",
+      "values": [
+        {
+          "value": 0
+        }
+      ]
+    },
+    {
+      "description": "The number of times your post was reposted.",
+      "id": "LIVE-INSIGHT-ID",
+      "name": "reposts",
+      "period": "lifetime",
+      "title": "Reposts",
+      "values": [
+        {
+          "value": 0
+        }
+      ]
+    },
+    {
+      "description": "The number of times your post was quoted.",
+      "id": "LIVE-INSIGHT-ID",
+      "name": "quotes",
+      "period": "lifetime",
+      "title": "Quotes",
+      "values": [
+        {
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

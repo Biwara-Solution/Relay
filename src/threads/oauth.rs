@@ -44,19 +44,21 @@ pub const SCOPE_READ_REPLIES: &str = "threads_read_replies";
 pub const SCOPE_MANAGE_REPLIES: &str = "threads_manage_replies";
 /// Read the numbers of a post and of the profile.
 pub const SCOPE_MANAGE_INSIGHTS: &str = "threads_manage_insights";
+/// Delete a post. The app's permission list names it (checked in the dashboard on 20 Nov 2026), and\n/// without it a delete is refused with meta_10.
+pub const SCOPE_DELETE: &str = "threads_delete";
 
 /// The scopes asked for at connect, all together (the same rule as YouTube: no option selects a
-/// subset, so no feature needs a second connect). `threads_delete`, which the page about deleting
-/// a post names, is not in the list of values the authorize page documents, so it is not asked for;
-/// a delete may be refused for that permission (`meta_10` or `meta_200`).
-pub const SCOPES: [&str; 5] = [
+/// subset, so no feature needs a second connect). The authorize page of the documentation lists
+/// five values; `threads_delete` is the sixth, which the dashboard offers as an app permission and
+/// which a delete needs.
+pub const SCOPES: [&str; 6] = [
     SCOPE_BASIC,
     SCOPE_CONTENT_PUBLISH,
     SCOPE_READ_REPLIES,
     SCOPE_MANAGE_REPLIES,
     SCOPE_MANAGE_INSIGHTS,
+    SCOPE_DELETE,
 ];
-
 /// A profile found by [`Threads::discover`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiscoveredAccount {

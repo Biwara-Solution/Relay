@@ -9,6 +9,7 @@
 mod support;
 
 mod errors;
+mod live_fixtures;
 mod oauth;
 mod publish;
 mod read;
@@ -99,4 +100,14 @@ pub fn assert_no_secrets(text: &str) {
     for secret in [TOKEN, CLIENT_SECRET, "th-SHORT-token", "th-new-token"] {
         assert!(!text.contains(secret), "{secret} leaked into: {text}");
     }
+}
+
+/// A recorded answer of `tests/fixtures/threads/`.
+pub fn fixture(name: &str) -> Value {
+    let path = format!(
+        "{}/tests/fixtures/threads/{name}",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("fixture {path}: {e}"));
+    serde_json::from_str(&text).unwrap_or_else(|e| panic!("fixture {name}: {e}"))
 }

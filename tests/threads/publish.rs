@@ -774,3 +774,23 @@ async fn delete_that_fails_with_a_server_error_is_unknown_and_not_repeated() {
         .expect_err("unknown");
     assert_eq!(error.class, ErrorClass::OutcomeUnknown);
 }
+
+/// Seen live on 2026-11-20: `threads_publish` called a second time with the same container
+/// answered `Ok` with the same post id. After an unknown outcome the caller publishes the
+/// container again and gets the id.
+#[tokio::test]
+async fn publishing_the_same_container_again_answers_the_same_post_id() {
+    let server = MockServer::start().await;
+    mount(&server, "POST", PUBLISH, json(200, json!({"id":"p1"}))).await;
+    let threads = client(&server);
+    let container = ContainerId("c1".to_string());
+    let first = threads
+        .publish_container(&token(), USER, &container)
+        .await
+        .expect("first");
+    let second = threads
+        .publish_container(&token(), USER, &container)
+        .await
+        .expect("second");
+    assert_eq!(first, second);
+}

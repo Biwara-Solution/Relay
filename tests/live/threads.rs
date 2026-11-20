@@ -118,7 +118,10 @@ async fn threads_text_post_container_limits_metrics_publish_twice_then_delete() 
     );
 
     let mut created = vec![made.post_id.0.clone()];
-    if let Ok(second) = &again {
+    // A second publish of one container has answered the same post id: delete each id once.
+    if let Ok(second) = &again
+        && !created.contains(&second.0)
+    {
         created.push(second.0.clone());
     }
     let mut not_deleted = Vec::new();
@@ -141,7 +144,7 @@ async fn threads_text_post_container_limits_metrics_publish_twice_then_delete() 
     assert!(metrics.is_ok(), "{metrics:?}");
     assert!(
         not_deleted.is_empty(),
-        "a test post was not deleted: delete {not_deleted:?} by hand"
+        "a test post was not deleted: delete {not_deleted:?} by hand (a token without threads_delete cannot delete: generate one that has it)"
     );
 }
 

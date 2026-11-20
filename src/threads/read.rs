@@ -17,8 +17,9 @@
 use reqwest::Method;
 use serde_json::Value;
 
+use super::metrics::is_permission_code;
 use super::{PLATFORM, Threads, errors};
-use crate::error::{Phase, SdkError};
+use crate::error::{ErrorClass, Phase, SdkError};
 use crate::secret::Secret;
 
 /// A post as Threads describes it.
@@ -98,6 +99,10 @@ fn quota_of(used: &Value, used_key: &str, config_key: &str) -> Option<Quota> {
 
 const POST_FIELDS: &str = "id,text,media_type,permalink,timestamp";
 
+const POST_LIMIT_FIELDS: &str = "quota_usage,config";
+const ALL_LIMIT_FIELDS: &str =
+    "quota_usage,config,reply_quota_usage,reply_config,delete_quota_usage,delete_config";
+
 impl Threads {
     /// One post: `GET /{post}`.
     pub async fn get_post(
@@ -162,6 +167,26 @@ impl Threads {
         access: &Secret<String>,
         user_id: &str,
     ) -> Result<PublishingLimit, SdkError> {
+        // The reply and delete figures need `threads_manage_replies` and `threads_delete` (T9), and a
+        // token without them gets the whole call refused (`meta_10`, seen on 2026-11-20 with a token
+        // from the app's token generator). The post figures need only the publishing permission, so
+        // that refusal is answered with a second call for them alone.
+        match self.limit_call(access, user_id, ALL_LIMIT_FIELDS).await {
+            Err(error)
+                if error.class == ErrorClass::RuleRefused && is_permission_code(&error.code) =>
+            {
+                self.limit_call(access, user_id, POST_LIMIT_FIELDS).await
+            }
+            other => other,
+        }
+    }
+
+    async fn limit_call(
+        &self,
+        access: &Secret<String>,
+        user_id: &str,
+        fields: &str,
+    ) -> Result<PublishingLimit, SdkError> {
         let answer = self
             .http
             .request(
@@ -172,10 +197,7 @@ impl Threads {
             )
             .secret(access.expose())
             .query(&[
-                (
-                    "fields",
-                    "quota_usage,config,reply_quota_usage,reply_config,delete_quota_usage,delete_config",
-                ),
+                ("fields", fields),
                 ("access_token", access.expose().as_str()),
             ])
             .send(errors::read_error)

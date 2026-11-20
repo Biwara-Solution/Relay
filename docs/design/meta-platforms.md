@@ -214,3 +214,26 @@ Do not code against these until read:
   pages use.
 - Zernio: its Instagram, Threads, connecting-accounts (scopes), error-handling and Node SDK pages were
   not read, and whose Meta app it uses for Instagram and Threads is not stated.
+
+## 9. Threads: what the live round showed (2026-11-20)
+
+A throwaway tester account, a token from the app's token generator, the opt-in live test
+(`tests/live/threads.rs`). Read by a person; one run.
+
+- **Confirmed:** `discover` (`GET /me`), a text post with a topic tag (container, status, publish), the
+  status of the container after the publish (`PUBLISHED`), reading the post back (`media_type`
+  `TEXT_POST`, `topic_tag`, `permalink`, `timestamp`), and the post's numbers (`views`, `likes`,
+  `replies`, `reposts`, `quotes`, all `0`; the `views` metric is described as "in development").
+- **Meta's error envelope is confirmed for Threads:** a refused call answered HTTP 403 and
+  `{"error":{...,"code":10}}`, read as `meta_10` ("Application does not have permission for this
+  action").
+- **Publishing the same container twice is safe.** `threads_publish` called a second time with one
+  container answered `Ok` with the **same post id**. The SDK now documents that, after an unknown
+  outcome, the caller publishes the container again and gets the id.
+- **A token needs the permission for each field it asks.** The limit call that also asked for the
+  delete figures was refused as a whole with `meta_10`; the token from the generator did not carry
+  `threads_delete`. `publishing_limit` now falls back to the post figures when that happens. The same
+  token could not delete the post (`meta_10`): a delete needs a token that carries `threads_delete`,
+  which the dashboard offers as an app permission (added to the scopes asked at connect).
+- **Not yet seen:** the real answer of `threads_publishing_limit` for the post figures, the error of
+  a reached daily limit, the shape of an expired-token answer, a video and a carousel post, replies.

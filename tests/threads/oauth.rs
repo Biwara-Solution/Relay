@@ -68,7 +68,7 @@ fn t1_the_authorize_url_is_on_threads_com_with_comma_separated_scopes() {
         "https://threads.com/oauth/authorize?response_type=code&client_id=app-1\
          &redirect_uri=https%3A%2F%2Fapp.example%2Fcb\
          &scope=threads_basic%2Cthreads_content_publish%2Cthreads_read_replies\
-         %2Cthreads_manage_replies%2Cthreads_manage_insights\
+         %2Cthreads_manage_replies%2Cthreads_manage_insights%2Cthreads_delete\
          &state=st4te"
     );
 }

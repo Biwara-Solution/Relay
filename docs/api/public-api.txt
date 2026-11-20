@@ -4249,9 +4249,10 @@ impl<T> tracing::instrument::Instrument for relay::threads::oauth::ThreadsRefres
 impl<T> tracing::instrument::WithSubscriber for relay::threads::oauth::ThreadsRefresher
 impl<T> typenum::type_operators::Same for relay::threads::oauth::ThreadsRefresher
 pub type relay::threads::oauth::ThreadsRefresher::Output = T
-pub const relay::threads::oauth::SCOPES: [&str; 5]
+pub const relay::threads::oauth::SCOPES: [&str; 6]
 pub const relay::threads::oauth::SCOPE_BASIC: &str
 pub const relay::threads::oauth::SCOPE_CONTENT_PUBLISH: &str
+pub const relay::threads::oauth::SCOPE_DELETE: &str
 pub const relay::threads::oauth::SCOPE_MANAGE_INSIGHTS: &str
 pub const relay::threads::oauth::SCOPE_MANAGE_REPLIES: &str
 pub const relay::threads::oauth::SCOPE_READ_REPLIES: &str
@@ -5706,9 +5707,10 @@ pub type relay::threads::oauth::ThreadsRefresher::Output = T
 pub const relay::threads::LINK_LIMIT: usize
 pub const relay::threads::MAX_CAROUSEL_ITEMS: usize
 pub const relay::threads::PLATFORM: &str
-pub const relay::threads::SCOPES: [&str; 5]
+pub const relay::threads::SCOPES: [&str; 6]
 pub const relay::threads::SCOPE_BASIC: &str
 pub const relay::threads::SCOPE_CONTENT_PUBLISH: &str
+pub const relay::threads::SCOPE_DELETE: &str
 pub const relay::threads::SCOPE_MANAGE_INSIGHTS: &str
 pub const relay::threads::SCOPE_MANAGE_REPLIES: &str
 pub const relay::threads::SCOPE_READ_REPLIES: &str

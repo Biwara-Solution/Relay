@@ -31,7 +31,7 @@ use crate::clock::Clock;
 use crate::http::Http;
 
 pub use oauth::{
-    DiscoveredAccount, SCOPE_BASIC, SCOPE_CONTENT_PUBLISH, SCOPE_MANAGE_INSIGHTS,
+    DiscoveredAccount, SCOPE_BASIC, SCOPE_CONTENT_PUBLISH, SCOPE_DELETE, SCOPE_MANAGE_INSIGHTS,
     SCOPE_MANAGE_REPLIES, SCOPE_READ_REPLIES, SCOPES, ThreadsRefresher,
 };
 pub use publish::{

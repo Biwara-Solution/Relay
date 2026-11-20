@@ -12,11 +12,10 @@
 //! | `meta_10`, `meta_200`..`meta_299` | a permission is missing (for example `threads_content_publish`) | refused |
 //!
 //! **Not documented** on any page read: the body of the error that `threads_publish` answers when
-//! the 250-posts-a-day limit is reached, and what `threads_publish` answers when it is called a
-//! second time with the same container. Neither is guessed here: the first is read through the
-//! numeric rate-limit codes above, and the second is left to the caller, who asks
-//! [`Threads::container_status`](super::Threads::container_status) before repeating a publish that
-//! ended `OutcomeUnknown`.
+//! the 250-posts-a-day limit is reached. It is read through the numeric rate-limit codes above and
+//! has not been seen yet. What `threads_publish` does when it is called a second time with the same
+//! container is not documented either; the live round of 20 Nov 2026 saw it answer **the same post
+//! id** (see [`publish`](super::publish)).
 //!
 //! The container errors (`FAILED_DOWNLOADING_VIDEO`, `INVALID_ASPEC_RATIO` (sic), `INVALID_DURATION`,
 //! ...) are answers of the status call, not of a request; they are read in

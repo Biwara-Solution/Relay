@@ -61,7 +61,7 @@ pub fn parse_insights(data: &[Value]) -> PostMetrics {
 
 /// True for the codes of a missing permission: `meta_10`, `meta_200`..`meta_299`, with or without a
 /// subcode.
-fn is_permission_code(code: &str) -> bool {
+pub(crate) fn is_permission_code(code: &str) -> bool {
     let Some(rest) = code.strip_prefix("meta_") else {
         return false;
     };

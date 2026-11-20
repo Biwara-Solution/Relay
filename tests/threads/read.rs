@@ -3,7 +3,8 @@
 use relay::error::ErrorClass;
 use relay::metrics::{MetricsReading, PostMetrics};
 use serde_json::json;
-use wiremock::MockServer;
+use wiremock::matchers::{method, path, query_param};
+use wiremock::{Mock, MockServer};
 
 use crate::{TOKEN, USER, client, json, mount, query, token};
 
@@ -296,4 +297,80 @@ async fn t10_an_expired_token_and_a_rate_limit_are_errors() {
             .expect_err("error");
         assert_eq!(error.class, class);
     }
+}
+
+/// Seen live on 2026-11-20: a token without `threads_delete` (and the reply permission) gets the
+/// whole limit call refused with code 10 when the delete figures are asked for.
+#[tokio::test]
+async fn t9_a_refused_full_limit_call_is_answered_with_the_post_figures_alone() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/v1.0/8675309/threads_publishing_limit"))
+        .and(query_param("fields", "quota_usage,config"))
+        .respond_with(json(
+            200,
+            json!({"data":[{"quota_usage":2,"config":{"quota_total":250,"quota_duration":86400}}]}),
+        ))
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/v1.0/8675309/threads_publishing_limit"))
+        .respond_with(json(
+            403,
+            json!({"error":{"message":"Application does not have permission for this action",
+                            "type":"THApiException","code":10}}),
+        ))
+        .mount(&server)
+        .await;
+    let limit = client(&server)
+        .publishing_limit(&token(), USER)
+        .await
+        .expect("the post figures");
+    assert_eq!(limit.posts.used, 2);
+    assert_eq!(limit.posts.remaining(), 248);
+    assert!(limit.replies.is_none());
+    assert!(limit.deletes.is_none());
+    assert_eq!(crate::seen(&server).await.len(), 2);
+}
+
+#[tokio::test]
+async fn t9_a_refusal_of_the_post_figures_too_is_an_error() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        "/v1.0/8675309/threads_publishing_limit",
+        json(
+            403,
+            json!({"error":{"message":"no permission","type":"THApiException","code":10}}),
+        ),
+    )
+    .await;
+    let error = client(&server)
+        .publishing_limit(&token(), USER)
+        .await
+        .expect_err("refused");
+    assert_eq!(error.class, ErrorClass::RuleRefused);
+    assert_eq!(error.code, "meta_10");
+}
+
+#[tokio::test]
+async fn t9_other_errors_are_not_answered_with_a_second_call() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        "/v1.0/8675309/threads_publishing_limit",
+        json(
+            400,
+            json!({"error":{"message":"expired","type":"OAuthException","code":190}}),
+        ),
+    )
+    .await;
+    let error = client(&server)
+        .publishing_limit(&token(), USER)
+        .await
+        .expect_err("expired");
+    assert_eq!(error.class, ErrorClass::AuthExpired);
+    assert_eq!(crate::seen(&server).await.len(), 1);
 }

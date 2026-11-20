@@ -12,6 +12,9 @@ in place; each one is listed here. Nothing is released or tagged yet.
   is passed as a public URL; reading a post, the newest posts, the daily limits
   (`publishing_limit`), the numbers of a post, deleting a post; local checks (`check_post`, `rules`).
   An unknown outcome of the publish carries the container (`PublishFailure::container_id`).
+- `threads::SCOPE_DELETE` is asked at connect (`threads_delete`, needed to delete a post);
+  `publishing_limit` answers the post figures alone when the token may not read the reply or delete figures;
+  the module text records that publishing a container twice answered the same post id.
 - `meta`: the Graph API error reader shared by the Meta platforms.
 - `docs/design/meta-platforms.md`: findings and the design for Instagram and WhatsApp.
 - A live test for Threads (`RELAY_LIVE_THREADS_ACCESS_TOKEN`).

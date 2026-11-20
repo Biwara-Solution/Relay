@@ -21,11 +21,17 @@
 //! # Phases
 //!
 //! Creating a container posts nothing (phase `Upload`: it may be repeated, and an extra container
-//! is harmless). `threads_publish` is the `Commit` phase and is never repeated: a `5xx` or a lost
-//! answer ends `OutcomeUnknown`. **No page read says what `threads_publish` does when it is called
-//! twice with one container**, so Relay never calls it twice by itself. After an unknown outcome
-//! the caller asks [`Threads::container_status`] (`PUBLISHED` means the post exists) and
-//! [`Threads::recent_posts`] (to find its id) before deciding to publish again.
+//! is harmless). `threads_publish` is the `Commit` phase and is never repeated by the HTTP layer: a
+//! `5xx` or a lost answer ends `OutcomeUnknown`.
+//!
+//! **Publishing the same container again is safe.** No documentation page says what
+//! `threads_publish` does when it is called twice with one container. The live round of
+//! 20 Nov 2026 called it a second time and got `Ok` with **the same post id** (so the same post;
+//! one observation on one account, and the documentation may still change). So after an unknown
+//! outcome the caller calls [`Threads::publish_container`] again with the same container: it
+//! answers the post id whether or not the first call had worked. Before that the caller may ask
+//! [`Threads::container_status`] (`PUBLISHED` means the post exists) and [`Threads::recent_posts`].
+//! A container that has expired (24 hours) cannot be published and needs a new post.
 //! [`PublishFailure::container_id`] carries the container for that.
 
 use std::fmt;
