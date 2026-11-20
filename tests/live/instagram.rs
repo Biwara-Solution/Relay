@@ -1,4 +1,4 @@
-//! Instagram live: a **story** (it disappears by itself after 24 hours: Instagram has no call to
+//! Instagram live: a **story** (it disappears by itself after 24 hours: this client has no call to
 //! delete a published media, so a feed post could not be cleaned up), its container status, the media
 //! read back, the limit and the numbers; then the same container is published a second time (the
 //! documentation does not say what happens, so this records it; a second story is harmless).
