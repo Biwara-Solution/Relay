@@ -1,4 +1,4 @@
-//! Threads: connect, publish a text post, read it back, its numbers, then delete it.
+//! Threads: connect, publish a text post and a thread, read replies, numbers, then delete.
 //!
 //! OFFLINE STUB by default: see `common/mod.rs`. Run with `cargo run --example threads`.
 //! Media is fetched by Threads from a public URL: this example posts text only.
@@ -8,7 +8,9 @@ mod common;
 
 use std::sync::Arc;
 
-use relay::threads::{PublishWait, Threads, ThreadsEndpoints, ThreadsPost, check_post};
+use relay::threads::{
+    NoSink, PageRequest, PublishWait, Threads, ThreadsEndpoints, ThreadsPost, check_post,
+};
 use relay::{SdkError, SystemClock};
 
 fn client() -> Threads {
@@ -19,7 +21,7 @@ fn client() -> Threads {
     )
 }
 
-/// Connect (steps 1 and 2), post (3), read back (4), numbers (5) and delete (6).
+/// Connect (steps 1 and 2), post (3), a thread (4), replies (5), numbers (6) and delete (7).
 async fn online_flow() -> Result<(), SdkError> {
     let threads = client();
     let access = common::token();
@@ -48,7 +50,25 @@ async fn online_flow() -> Result<(), SdkError> {
         }
     };
 
-    // 4. Read back, 5. numbers, 6. delete.
+    // 4. A thread: each post replies to the one before. Keep the container id before every publish
+    //    with a `ContainerSink` so that a crash cannot lose it; `NoSink` keeps nothing.
+    let thread = [
+        ThreadsPost::text("Thread, part 1"),
+        ThreadsPost::text("Part 2"),
+    ];
+    match threads
+        .publish_chain(&access, &me.id, &thread, &PublishWait::default(), &NoSink)
+        .await
+    {
+        Ok(posts) => println!("thread of {} posts", posts.len()),
+        Err(failure) => println!("thread stopped: {failure}"),
+    }
+
+    // 5. Replies, 6. read back and numbers, 7. delete.
+    let replies = threads
+        .list_replies(&access, &made.post_id.0, &PageRequest::default())
+        .await?;
+    println!("{} replies", replies.replies.len());
     println!(
         "post: {:?}",
         threads.get_post(&access, &made.post_id.0).await?

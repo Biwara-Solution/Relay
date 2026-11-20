@@ -32,6 +32,8 @@
 //! Nothing here reads a token: an error text never carries one (the HTTP layer redacts what the
 //! call registered as a secret, and Meta does not echo a token in its answer).
 
+pub mod webhook;
+
 use serde_json::Value;
 
 use crate::error::Hint;

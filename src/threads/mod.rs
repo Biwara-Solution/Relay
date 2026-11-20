@@ -17,11 +17,13 @@
 //! **Media is fetched by Threads from a public URL.** The caller hosts the file and passes its
 //! address; Relay uploads nothing.
 
+pub mod chain;
 pub mod errors;
 pub mod metrics;
 pub mod oauth;
 pub mod publish;
 pub mod read;
+pub mod replies;
 pub mod rules;
 
 use std::fmt;
@@ -30,6 +32,8 @@ use std::sync::Arc;
 use crate::clock::Clock;
 use crate::http::Http;
 
+pub use chain::{ChainFailure, ContainerRecord, ContainerSink, NoSink, SinkError};
+pub use metrics::ThreadsAccountMetrics;
 pub use oauth::{
     DiscoveredAccount, SCOPE_BASIC, SCOPE_CONTENT_PUBLISH, SCOPE_DELETE, SCOPE_MANAGE_INSIGHTS,
     SCOPE_MANAGE_REPLIES, SCOPE_READ_REPLIES, SCOPES, ThreadsRefresher,
@@ -39,6 +43,7 @@ pub use publish::{
     ThreadsMedia, ThreadsPost, check_post,
 };
 pub use read::{PublishingLimit, Quota, ThreadsPostInfo};
+pub use replies::{PageRequest, RepliesPage, ThreadsReply};
 pub use rules::{
     LINK_LIMIT, MAX_CAROUSEL_ITEMS, TEXT_MAX_CHARS, TOPIC_TAG_MAX_CHARS, rules, topic_tag_problem,
 };

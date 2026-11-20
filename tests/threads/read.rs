@@ -374,3 +374,112 @@ async fn t9_other_errors_are_not_answered_with_a_second_call() {
     assert_eq!(error.class, ErrorClass::AuthExpired);
     assert_eq!(crate::seen(&server).await.len(), 1);
 }
+
+#[tokio::test]
+async fn t13_the_numbers_of_an_account_come_from_two_calls() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/v1.0/8675309/threads_insights"))
+        .and(query_param("metric", "followers_count"))
+        .respond_with(json(
+            200,
+            json!({"data":[{"name":"followers_count","total_value":{"value":321}}]}),
+        ))
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/v1.0/8675309/threads_insights"))
+        .respond_with(json(
+            200,
+            json!({"data":[
+                {"name":"views","values":[{"value":10,"end_time":"a"},{"value":5,"end_time":"b"}]},
+                {"name":"likes","total_value":{"value":7}},
+                {"name":"replies","total_value":{"value":0}},
+                {"name":"reposts","total_value":{"value":2}},
+                {"name":"quotes","total_value":{"value":1}},
+                {"name":"clicks","link_total_values":[
+                    {"link_url":"https://example.com/a","value":4},
+                    {"link_url":"https://example.com/b","value":1}]}
+            ]}),
+        ))
+        .mount(&server)
+        .await;
+    let metrics = client(&server)
+        .fetch_account_metrics(&token(), USER, Some("2026-11-01"), Some("2026-11-20"))
+        .await
+        .expect("metrics");
+    assert_eq!(metrics.views, Some(15));
+    assert_eq!(metrics.likes, Some(7));
+    assert_eq!(metrics.replies, Some(0));
+    assert_eq!(metrics.reposts, Some(2));
+    assert_eq!(metrics.quotes, Some(1));
+    assert_eq!(metrics.followers, Some(321));
+    assert_eq!(
+        metrics.clicks,
+        vec![
+            ("https://example.com/a".to_string(), 4),
+            ("https://example.com/b".to_string(), 1)
+        ]
+    );
+    let requests = server.received_requests().await.expect("recorded");
+    assert_eq!(requests.len(), 2);
+    let first = query(&requests[0]);
+    assert_eq!(first["since"], "2026-11-01");
+    assert_eq!(first["until"], "2026-11-20");
+    assert_eq!(first["metric"], "views,likes,replies,reposts,quotes,clicks");
+    let second = query(&requests[1]);
+    assert!(
+        !second.contains_key("since"),
+        "followers_count takes no period"
+    );
+}
+
+#[tokio::test]
+async fn t13_a_refused_follower_call_leaves_followers_empty() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/v1.0/8675309/threads_insights"))
+        .and(query_param("metric", "followers_count"))
+        .respond_with(json(
+            400,
+            json!({"error":{"message":"not enough followers","type":"THApiException","code":100}}),
+        ))
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/v1.0/8675309/threads_insights"))
+        .respond_with(json(
+            200,
+            json!({"data":[{"name":"likes","total_value":{"value":3}}]}),
+        ))
+        .mount(&server)
+        .await;
+    let metrics = client(&server)
+        .fetch_account_metrics(&token(), USER, None, None)
+        .await
+        .expect("metrics");
+    assert_eq!(metrics.likes, Some(3));
+    assert_eq!(metrics.followers, None);
+    assert_eq!(metrics.views, None);
+    assert!(metrics.clicks.is_empty());
+}
+
+#[tokio::test]
+async fn t13_an_expired_token_is_an_error_not_an_empty_answer() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        "/v1.0/8675309/threads_insights",
+        json(
+            400,
+            json!({"error":{"message":"expired","type":"OAuthException","code":190}}),
+        ),
+    )
+    .await;
+    let error = client(&server)
+        .fetch_account_metrics(&token(), USER, None, None)
+        .await
+        .expect_err("expired");
+    assert_eq!(error.class, ErrorClass::AuthExpired);
+}

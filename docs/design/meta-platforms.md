@@ -237,3 +237,19 @@ A throwaway tester account, a token from the app's token generator, the opt-in l
   which the dashboard offers as an app permission (added to the scopes asked at connect).
 - **Not yet seen:** the real answer of `threads_publishing_limit` for the post figures, the error of
   a reached daily limit, the shape of an expired-token answer, a video and a carousel post, replies.
+
+## 10. Scope decision and the library roadmap (2026-11-20)
+
+The owner chose **library gaps only**: Relay stays a leaf crate. Scheduling, queues, media hosting,
+the inbox, billing and the hosted OAuth callback stay in the Social-Network service that uses Relay.
+What was added to close the gap with other social SDKs, Threads first:
+
+- **Done (Threads):** the save hook and thread chains, repost, polls, text attachments, GIFs, ghost
+  posts, reply approvals, location, spoiler and AI flags, reading replies and conversations, hiding
+  and approving replies, account insights, and the shared Meta webhook handshake and signature check.
+- **Not done (Threads):** mentions, keyword search and profile discovery (they need Meta review),
+  Instagram Story sharing as its own call, token debugging (it needs the app secret in the call),
+  webhook event parsing (the payload shapes were not read), oEmbed.
+- **Next:** Instagram (Instagram Login, containers, reels, stories, carousels, insights), then
+  WhatsApp (send, templates, webhook parse), then Facebook Pages and the other platforms in the
+  order the service needs them.

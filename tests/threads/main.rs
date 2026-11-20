@@ -9,10 +9,12 @@
 mod support;
 
 mod errors;
+mod extras;
 mod live_fixtures;
 mod oauth;
 mod publish;
 mod read;
+mod replies;
 mod rules_check;
 
 use std::collections::BTreeMap;

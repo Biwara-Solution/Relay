@@ -115,6 +115,137 @@ impl Threads {
     }
 }
 
+/// The numbers of an account over a period.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[non_exhaustive]
+pub struct ThreadsAccountMetrics {
+    pub views: Option<i64>,
+    pub likes: Option<i64>,
+    pub replies: Option<i64>,
+    pub reposts: Option<i64>,
+    pub quotes: Option<i64>,
+    /// Clicks on each link of the account's posts: `(link_url, clicks)`.
+    pub clicks: Vec<(String, i64)>,
+    /// The number of followers now; `None` when Threads did not report it (it needs 100 followers
+    /// for some figures and takes no period).
+    pub followers: Option<i64>,
+}
+
+/// The value of one metric of a `threads_insights` answer: `total_value.value`, or the sum of the
+/// points of a time series (`values[].value`).
+fn account_value(data: &[Value], name: &str) -> Option<i64> {
+    let item = data
+        .iter()
+        .find(|item| item.get("name").and_then(Value::as_str) == Some(name))?;
+    let number = |value: &Value| match value {
+        Value::Number(n) => n.as_i64(),
+        Value::String(s) => s.trim().parse().ok(),
+        _ => None,
+    };
+    if let Some(total) = item.get("total_value").and_then(|t| t.get("value")) {
+        return number(total);
+    }
+    let series = item.get("values").and_then(Value::as_array)?;
+    let points: Vec<i64> = series
+        .iter()
+        .filter_map(|point| point.get("value").and_then(number))
+        .collect();
+    (!points.is_empty()).then(|| points.iter().sum())
+}
+
+/// The clicks of each link in a `clicks` metric: `link_total_values: [{link_url, value}]`.
+fn link_clicks(data: &[Value]) -> Vec<(String, i64)> {
+    data.iter()
+        .find(|item| item.get("name").and_then(Value::as_str) == Some("clicks"))
+        .and_then(|item| item.get("link_total_values"))
+        .and_then(Value::as_array)
+        .map(|links| {
+            links
+                .iter()
+                .filter_map(|link| {
+                    Some((
+                        link.get("link_url")?.as_str()?.to_string(),
+                        link.get("value")?.as_i64()?,
+                    ))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// The numbers of an account's `threads_insights` data.
+pub fn parse_account_insights(data: &[Value]) -> ThreadsAccountMetrics {
+    ThreadsAccountMetrics {
+        views: account_value(data, "views"),
+        likes: account_value(data, "likes"),
+        replies: account_value(data, "replies"),
+        reposts: account_value(data, "reposts"),
+        quotes: account_value(data, "quotes"),
+        clicks: link_clicks(data),
+        followers: account_value(data, "followers_count"),
+    }
+}
+
+impl Threads {
+    /// The numbers of an account over a period (T13,
+    /// <https://developers.facebook.com/documentation/threads/insights>, read 20 Nov 2026):
+    /// `GET /{user}/threads_insights?metric=views,likes,replies,reposts,quotes,clicks`. `since` and
+    /// `until` are a Unix timestamp or `YYYY-MM-DD` (the default is the last two days; nothing earlier
+    /// than 1 April 2024 is kept). The follower count (`followers_count`) takes no period, so it is a
+    /// second call; a refusal of that call leaves `followers` empty. Needs `threads_manage_insights`.
+    pub async fn fetch_account_metrics(
+        &self,
+        access: &Secret<String>,
+        user_id: &str,
+        since: Option<&str>,
+        until: Option<&str>,
+    ) -> Result<ThreadsAccountMetrics, SdkError> {
+        let mut query: Vec<(&str, &str)> = vec![
+            ("metric", "views,likes,replies,reposts,quotes,clicks"),
+            ("access_token", access.expose().as_str()),
+        ];
+        if let Some(since) = since {
+            query.push(("since", since));
+        }
+        if let Some(until) = until {
+            query.push(("until", until));
+        }
+        let path = self.versioned(&format!("/{user_id}/threads_insights"));
+        let answer = self
+            .http
+            .request(PLATFORM, Phase::Read, Method::GET, &path)
+            .secret(access.expose())
+            .query(&query)
+            .send(errors::read_error)
+            .await?;
+        let value: Value = answer.json()?;
+        let Some(data) = value.get("data").and_then(Value::as_array) else {
+            return Err(answer.malformed("insights_malformed", "the answer has no data list"));
+        };
+        let mut metrics = parse_account_insights(data);
+        let followers = self
+            .http
+            .request(PLATFORM, Phase::Read, Method::GET, &path)
+            .secret(access.expose())
+            .query(&[
+                ("metric", "followers_count"),
+                ("access_token", access.expose().as_str()),
+            ])
+            .send(errors::read_error)
+            .await;
+        match followers {
+            Ok(answer) => {
+                let value: Value = answer.json()?;
+                if let Some(data) = value.get("data").and_then(Value::as_array) {
+                    metrics.followers = account_value(data, "followers_count");
+                }
+            }
+            Err(error) if error.class == ErrorClass::RuleRefused => {}
+            Err(error) => return Err(error),
+        }
+        Ok(metrics)
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;

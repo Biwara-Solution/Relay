@@ -114,6 +114,23 @@ pub struct ThreadsPost {
     pub link_attachment: Option<String>,
     /// The id of a post to quote.
     pub quote_post_id: Option<String>,
+    /// A poll: 2 to 4 options of 1 to 25 characters each. A poll goes on a text-only post.
+    pub poll: Option<Vec<String>>,
+    /// Long-form text of up to 10,000 characters, shown behind the post (a "text attachment"). A text
+    /// post only; not with a poll.
+    pub text_attachment: Option<String>,
+    /// The id of a GIPHY GIF. A text post only; not with a poll or a text attachment.
+    pub gif_id: Option<String>,
+    /// Replies must be approved before they show (`enable_reply_approvals`). Not on a ghost post.
+    pub enable_reply_approvals: bool,
+    /// A ghost post: visible to others for 24 hours only (`is_ghost_post`).
+    pub ghost: bool,
+    /// A place from the location search (`location_id`).
+    pub location_id: Option<String>,
+    /// The media is hidden behind a spoiler (`is_spoiler_media`).
+    pub spoiler_media: bool,
+    /// The post is marked as made with AI (`is_made_with_ai`).
+    pub made_with_ai: bool,
 }
 
 impl ThreadsPost {
@@ -273,6 +290,62 @@ pub fn check_post(post: &ThreadsPost) -> Result<(), SdkError> {
             "a post holds at most 5 links",
         ));
     }
+    if let Some(options) = &post.poll {
+        if !(2..=4).contains(&options.len()) {
+            return Err(refuse("poll_options", "a poll has 2 to 4 options"));
+        }
+        if options
+            .iter()
+            .any(|o| o.chars().count() == 0 || o.chars().count() > 25)
+        {
+            return Err(refuse(
+                "poll_option_length",
+                "a poll option is 1 to 25 characters",
+            ));
+        }
+    }
+    if let Some(attachment) = &post.text_attachment {
+        let length = attachment.chars().count();
+        if length == 0 || length > 10_000 {
+            return Err(refuse(
+                "text_attachment_length",
+                "a text attachment is 1 to 10000 characters",
+            ));
+        }
+    }
+    if let Some(id) = &post.gif_id
+        && id.trim().is_empty()
+    {
+        return Err(refuse("gif_invalid", "the GIF id is empty"));
+    }
+    let text_only_features = [
+        ("a poll", post.poll.is_some()),
+        ("a text attachment", post.text_attachment.is_some()),
+        ("a GIF", post.gif_id.is_some()),
+    ];
+    let used: Vec<&str> = text_only_features
+        .iter()
+        .filter(|(_, on)| *on)
+        .map(|(name, _)| *name)
+        .collect();
+    if !used.is_empty() && !post.media.is_empty() {
+        return Err(refuse(
+            "text_only_feature_with_media",
+            "a poll, a text attachment and a GIF go on a text-only post",
+        ));
+    }
+    if used.len() > 1 {
+        return Err(refuse(
+            "text_only_features_combined",
+            "a poll, a text attachment and a GIF cannot be combined",
+        ));
+    }
+    if post.ghost && post.enable_reply_approvals {
+        return Err(refuse(
+            "ghost_with_reply_approvals",
+            "reply approvals are not allowed on a ghost post",
+        ));
+    }
     Ok(())
 }
 
@@ -339,6 +412,41 @@ impl Threads {
         }
         if let Some(id) = &post.quote_post_id {
             common.push(("quote_post_id", id.clone()));
+        }
+        if let Some(options) = &post.poll {
+            let letters = ["option_a", "option_b", "option_c", "option_d"];
+            let mut object = serde_json::Map::new();
+            for (letter, option) in letters.iter().zip(options) {
+                object.insert((*letter).to_string(), Value::String(option.clone()));
+            }
+            common.push(("poll_attachment", Value::Object(object).to_string()));
+        }
+        if let Some(text) = &post.text_attachment {
+            common.push((
+                "text_attachment",
+                serde_json::json!({ "plaintext": text }).to_string(),
+            ));
+        }
+        if let Some(id) = &post.gif_id {
+            common.push((
+                "gif_attachment",
+                serde_json::json!({ "gif_id": id, "provider": "GIPHY" }).to_string(),
+            ));
+        }
+        if post.enable_reply_approvals {
+            common.push(("enable_reply_approvals", "true".to_string()));
+        }
+        if post.ghost {
+            common.push(("is_ghost_post", "true".to_string()));
+        }
+        if let Some(id) = &post.location_id {
+            common.push(("location_id", id.clone()));
+        }
+        if post.spoiler_media {
+            common.push(("is_spoiler_media", "true".to_string()));
+        }
+        if post.made_with_ai {
+            common.push(("is_made_with_ai", "true".to_string()));
         }
         match post.media.as_slice() {
             [] => {
@@ -488,6 +596,8 @@ impl Threads {
     }
 
     /// Makes a post: the container, the wait, the publish. Nothing is posted until the last call.
+    /// The container id is not saved anywhere: use [`Threads::publish_saved`] to keep it before the
+    /// publish, so that a crash cannot lose it.
     pub async fn publish(
         &self,
         access: &Secret<String>,
@@ -495,30 +605,31 @@ impl Threads {
         post: &ThreadsPost,
         wait: &PublishWait,
     ) -> Result<PublishedPost, PublishFailure> {
-        let container = self
-            .create_container(access, user_id, post)
+        self.publish_saved(access, user_id, post, wait, &super::chain::NoSink)
             .await
-            .map_err(|error| PublishFailure {
-                error,
-                container_id: None,
-            })?;
-        let failure = |error: SdkError| PublishFailure {
-            error,
-            container_id: Some(container.0.clone()),
-        };
-        self.wait_until_ready(access, &container, wait)
-            .await
-            .map_err(failure)?;
-        let post_id = self
-            .publish_container(access, user_id, &container)
-            .await
-            .map_err(failure)?;
-        Ok(PublishedPost {
-            post_id,
-            container_id: container,
-        })
     }
 
+    /// Reposts a post: `POST /{post}/repost`. The `Commit` phase, sent once. A repost is a post of
+    /// its own (`media_type` `REPOST_FACADE`) and has no numbers.
+    pub async fn repost(&self, access: &Secret<String>, post_id: &str) -> Result<PostId, SdkError> {
+        let answer = self
+            .http
+            .request(
+                PLATFORM,
+                Phase::Commit,
+                Method::POST,
+                &self.versioned(&format!("/{post_id}/repost")),
+            )
+            .secret(access.expose())
+            .no_retry()
+            .form(&[("access_token", access.expose().as_str())])
+            .send(errors::read_error)
+            .await?;
+        let value: Value = answer.json()?;
+        string_field(&value, "id")
+            .map(PostId)
+            .ok_or_else(|| answer.malformed("post_id_missing", "the answer has no post id"))
+    }
     /// Deletes a post: `DELETE /{post}`. The `Commit` phase, sent once. Threads allows 100 deletes
     /// a day, and the page asks for the permission `threads_delete`.
     pub async fn delete_post(

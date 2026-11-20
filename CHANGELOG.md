@@ -15,7 +15,15 @@ in place; each one is listed here. Nothing is released or tagged yet.
 - `threads::SCOPE_DELETE` is asked at connect (`threads_delete`, needed to delete a post);
   `publishing_limit` answers the post figures alone when the token may not read the reply or delete figures;
   the module text records that publishing a container twice answered the same post id.
-- `meta`: the Graph API error reader shared by the Meta platforms.
+- `threads`, library gaps closed after comparing with other social SDKs: a crash-safe save hook
+  (`ContainerSink`, `publish_saved`: the container id is kept before the publish); thread chains
+  (`publish_chain`, with the posts made so far returned on a failure); `repost`; polls, text
+  attachments (up to 10,000 characters), GIFs, ghost posts, reply approvals, location, spoiler and AI
+  flags on `ThreadsPost`; reading replies and conversations with cursors (`list_replies`,
+  `list_conversation`, `list_pending_replies`), `hide_reply`, `approve_reply`; account insights
+  (`fetch_account_metrics`: views, likes, replies, reposts, quotes, link clicks, followers).
+- `meta::webhook`: the Meta webhook handshake (`verify_challenge`) and signature check
+  (`verify_signature`, HMAC-SHA256 of the raw body under the app secret, constant time).- `meta`: the Graph API error reader shared by the Meta platforms.
 - `docs/design/meta-platforms.md`: findings and the design for Instagram and WhatsApp.
 - A live test for Threads (`RELAY_LIVE_THREADS_ACCESS_TOKEN`).
 ## Breaking changes
