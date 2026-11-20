@@ -38,6 +38,15 @@ async fn client(status: u16, body: String) -> (MockServer, YouTube) {
     (server, yt)
 }
 
+/// Recorded from the real API (2026-11-20): `videos.list` right after a private upload, while
+/// YouTube is still processing it.
+#[tokio::test]
+async fn live_a_private_upload_still_processing_reads_as_processing_private() {
+    let (_server, yt) = client(200, fixture("live_videos_list_processing.json")).await;
+    let status = yt.video_status(&token(), "vid-1").await.expect("status");
+    assert_eq!(render(&status), "processing:private");
+}
+
 #[tokio::test]
 async fn q_y10_status_mapping() {
     let cases = fixture_json("y10_status_cases.json");

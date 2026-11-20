@@ -1,0 +1,38 @@
+{
+  "etag": "LIVE-ETAG",
+  "items": [
+    {
+      "etag": "LIVE-ETAG-ITEM",
+      "id": "LIVEVIDEOID",
+      "kind": "youtube#video",
+      "processingDetails": {
+        "editorSuggestionsAvailability": "inProgress",
+        "fileDetailsAvailability": "inProgress",
+        "processingIssuesAvailability": "inProgress",
+        "processingStatus": "processing",
+        "tagSuggestionsAvailability": "inProgress",
+        "thumbnailsAvailability": "inProgress"
+      },
+      "statistics": {
+        "commentCount": "0",
+        "dislikeCount": "0",
+        "favoriteCount": "0",
+        "likeCount": "0",
+        "viewCount": "0"
+      },
+      "status": {
+        "embeddable": true,
+        "license": "youtube",
+        "privacyStatus": "private",
+        "publicStatsViewable": true,
+        "selfDeclaredMadeForKids": false,
+        "uploadStatus": "uploaded"
+      }
+    }
+  ],
+  "kind": "youtube#videoListResponse",
+  "pageInfo": {
+    "resultsPerPage": 1,
+    "totalResults": 1
+  }
+}
