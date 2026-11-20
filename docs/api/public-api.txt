@@ -3313,6 +3313,8 @@ pub fn relay::media::MediaSource::mime(&self) -> &str
 pub fn relay::media::MediaSource::open<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<relay::media::ByteStream, core::io::error::Error>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
 pub fn relay::media::MediaSource::size(&self) -> u64
 pub type relay::media::ByteStream = core::pin::Pin<alloc::boxed::Box<(dyn futures_core::stream::Stream<Item = core::result::Result<bytes::bytes::Bytes, core::io::error::Error>> + core::marker::Send)>>
+pub mod relay::meta
+pub fn relay::meta::graph_error(u16, &[u8]) -> relay::http::ApiError
 pub mod relay::metrics
 #[non_exhaustive] pub enum relay::metrics::MetricsReading
 pub relay::metrics::MetricsReading::Metrics(relay::metrics::PostMetrics)
@@ -4148,6 +4150,1573 @@ impl<T> tracing::instrument::Instrument for relay::secret::Secret<T>
 impl<T> tracing::instrument::WithSubscriber for relay::secret::Secret<T>
 impl<T> typenum::type_operators::Same for relay::secret::Secret<T>
 pub type relay::secret::Secret<T>::Output = T
+pub mod relay::threads
+pub mod relay::threads::errors
+pub fn relay::threads::errors::read_error(u16, &[u8]) -> relay::http::ApiError
+pub mod relay::threads::metrics
+pub fn relay::threads::metrics::parse_insights(&[serde_json::value::Value]) -> relay::metrics::PostMetrics
+pub mod relay::threads::oauth
+pub struct relay::threads::oauth::DiscoveredAccount
+pub relay::threads::oauth::DiscoveredAccount::id: alloc::string::String
+pub relay::threads::oauth::DiscoveredAccount::name: alloc::string::String
+pub relay::threads::oauth::DiscoveredAccount::username: alloc::string::String
+impl core::clone::Clone for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::clone(&self) -> relay::threads::oauth::DiscoveredAccount
+impl core::cmp::Eq for relay::threads::oauth::DiscoveredAccount
+impl core::cmp::PartialEq for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::eq(&self, &relay::threads::oauth::DiscoveredAccount) -> bool
+impl core::fmt::Debug for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Freeze for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Send for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Sync for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Unpin for relay::threads::oauth::DiscoveredAccount
+impl core::marker::UnsafeUnpin for relay::threads::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::oauth::DiscoveredAccount
+impl<T, U> core::convert::Into<U> for relay::threads::oauth::DiscoveredAccount where U: core::convert::From<T>
+pub fn relay::threads::oauth::DiscoveredAccount::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::oauth::DiscoveredAccount where U: core::convert::Into<T>
+pub type relay::threads::oauth::DiscoveredAccount::Error = core::convert::Infallible
+pub fn relay::threads::oauth::DiscoveredAccount::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::oauth::DiscoveredAccount where U: core::convert::TryFrom<T>
+pub type relay::threads::oauth::DiscoveredAccount::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::oauth::DiscoveredAccount::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::oauth::DiscoveredAccount where T: core::clone::Clone
+pub type relay::threads::oauth::DiscoveredAccount::Owned = T
+pub fn relay::threads::oauth::DiscoveredAccount::clone_into(&self, &mut T)
+pub fn relay::threads::oauth::DiscoveredAccount::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::oauth::DiscoveredAccount where T: 'static + ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::oauth::DiscoveredAccount where T: core::clone::Clone
+pub unsafe fn relay::threads::oauth::DiscoveredAccount::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::oauth::DiscoveredAccount
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::oauth::DiscoveredAccount::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::oauth::DiscoveredAccount
+impl<T> tracing::instrument::WithSubscriber for relay::threads::oauth::DiscoveredAccount
+impl<T> typenum::type_operators::Same for relay::threads::oauth::DiscoveredAccount
+pub type relay::threads::oauth::DiscoveredAccount::Output = T
+pub struct relay::threads::oauth::ThreadsRefresher
+impl core::clone::Clone for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::clone(&self) -> relay::threads::oauth::ThreadsRefresher
+impl core::fmt::Debug for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl relay::token::Refresher for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Freeze for relay::threads::oauth::ThreadsRefresher
+impl core::marker::Send for relay::threads::oauth::ThreadsRefresher
+impl core::marker::Sync for relay::threads::oauth::ThreadsRefresher
+impl core::marker::Unpin for relay::threads::oauth::ThreadsRefresher
+impl core::marker::UnsafeUnpin for relay::threads::oauth::ThreadsRefresher
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::threads::oauth::ThreadsRefresher
+impl !core::panic::unwind_safe::UnwindSafe for relay::threads::oauth::ThreadsRefresher
+impl<T, U> core::convert::Into<U> for relay::threads::oauth::ThreadsRefresher where U: core::convert::From<T>
+pub fn relay::threads::oauth::ThreadsRefresher::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::oauth::ThreadsRefresher where U: core::convert::Into<T>
+pub type relay::threads::oauth::ThreadsRefresher::Error = core::convert::Infallible
+pub fn relay::threads::oauth::ThreadsRefresher::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::oauth::ThreadsRefresher where U: core::convert::TryFrom<T>
+pub type relay::threads::oauth::ThreadsRefresher::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::oauth::ThreadsRefresher::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::oauth::ThreadsRefresher where T: core::clone::Clone
+pub type relay::threads::oauth::ThreadsRefresher::Owned = T
+pub fn relay::threads::oauth::ThreadsRefresher::clone_into(&self, &mut T)
+pub fn relay::threads::oauth::ThreadsRefresher::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::oauth::ThreadsRefresher where T: 'static + ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::oauth::ThreadsRefresher where T: ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::oauth::ThreadsRefresher where T: ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::oauth::ThreadsRefresher where T: core::clone::Clone
+pub unsafe fn relay::threads::oauth::ThreadsRefresher::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::oauth::ThreadsRefresher
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::oauth::ThreadsRefresher where T: ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::oauth::ThreadsRefresher::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::oauth::ThreadsRefresher
+impl<T> tracing::instrument::WithSubscriber for relay::threads::oauth::ThreadsRefresher
+impl<T> typenum::type_operators::Same for relay::threads::oauth::ThreadsRefresher
+pub type relay::threads::oauth::ThreadsRefresher::Output = T
+pub const relay::threads::oauth::SCOPES: [&str; 5]
+pub const relay::threads::oauth::SCOPE_BASIC: &str
+pub const relay::threads::oauth::SCOPE_CONTENT_PUBLISH: &str
+pub const relay::threads::oauth::SCOPE_MANAGE_INSIGHTS: &str
+pub const relay::threads::oauth::SCOPE_MANAGE_REPLIES: &str
+pub const relay::threads::oauth::SCOPE_READ_REPLIES: &str
+pub fn relay::threads::oauth::spec(&relay::threads::ThreadsEndpoints) -> relay::oauth::OAuthSpec
+pub mod relay::threads::publish
+#[non_exhaustive] pub enum relay::threads::publish::ContainerStatus
+pub relay::threads::publish::ContainerStatus::Error
+pub relay::threads::publish::ContainerStatus::Error::code: alloc::string::String
+pub relay::threads::publish::ContainerStatus::Expired
+pub relay::threads::publish::ContainerStatus::Finished
+pub relay::threads::publish::ContainerStatus::InProgress
+pub relay::threads::publish::ContainerStatus::Published
+pub relay::threads::publish::ContainerStatus::Unknown
+pub relay::threads::publish::ContainerStatus::Unknown::word: alloc::string::String
+impl core::clone::Clone for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::clone(&self) -> relay::threads::publish::ContainerStatus
+impl core::cmp::Eq for relay::threads::publish::ContainerStatus
+impl core::cmp::PartialEq for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::eq(&self, &relay::threads::publish::ContainerStatus) -> bool
+impl core::fmt::Debug for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ContainerStatus
+impl core::marker::Freeze for relay::threads::publish::ContainerStatus
+impl core::marker::Send for relay::threads::publish::ContainerStatus
+impl core::marker::Sync for relay::threads::publish::ContainerStatus
+impl core::marker::Unpin for relay::threads::publish::ContainerStatus
+impl core::marker::UnsafeUnpin for relay::threads::publish::ContainerStatus
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ContainerStatus
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ContainerStatus
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ContainerStatus where U: core::convert::From<T>
+pub fn relay::threads::publish::ContainerStatus::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ContainerStatus where U: core::convert::Into<T>
+pub type relay::threads::publish::ContainerStatus::Error = core::convert::Infallible
+pub fn relay::threads::publish::ContainerStatus::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ContainerStatus where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ContainerStatus::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ContainerStatus::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ContainerStatus where T: core::clone::Clone
+pub type relay::threads::publish::ContainerStatus::Owned = T
+pub fn relay::threads::publish::ContainerStatus::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ContainerStatus::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ContainerStatus where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ContainerStatus where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ContainerStatus where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ContainerStatus where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ContainerStatus::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ContainerStatus
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ContainerStatus where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ContainerStatus::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ContainerStatus
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ContainerStatus
+impl<T> typenum::type_operators::Same for relay::threads::publish::ContainerStatus
+pub type relay::threads::publish::ContainerStatus::Output = T
+#[non_exhaustive] pub enum relay::threads::publish::ReplyControl
+pub relay::threads::publish::ReplyControl::AccountsYouFollow
+pub relay::threads::publish::ReplyControl::Everyone
+pub relay::threads::publish::ReplyControl::FollowersOnly
+pub relay::threads::publish::ReplyControl::MentionedOnly
+pub relay::threads::publish::ReplyControl::ParentPostAuthorOnly
+impl relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::as_str(self) -> &'static str
+impl core::clone::Clone for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::clone(&self) -> relay::threads::publish::ReplyControl
+impl core::cmp::Eq for relay::threads::publish::ReplyControl
+impl core::cmp::PartialEq for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::eq(&self, &relay::threads::publish::ReplyControl) -> bool
+impl core::fmt::Debug for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::publish::ReplyControl
+impl core::marker::StructuralPartialEq for relay::threads::publish::ReplyControl
+impl core::marker::Freeze for relay::threads::publish::ReplyControl
+impl core::marker::Send for relay::threads::publish::ReplyControl
+impl core::marker::Sync for relay::threads::publish::ReplyControl
+impl core::marker::Unpin for relay::threads::publish::ReplyControl
+impl core::marker::UnsafeUnpin for relay::threads::publish::ReplyControl
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ReplyControl
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ReplyControl
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ReplyControl where U: core::convert::From<T>
+pub fn relay::threads::publish::ReplyControl::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ReplyControl where U: core::convert::Into<T>
+pub type relay::threads::publish::ReplyControl::Error = core::convert::Infallible
+pub fn relay::threads::publish::ReplyControl::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ReplyControl where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ReplyControl::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ReplyControl::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ReplyControl where T: core::clone::Clone
+pub type relay::threads::publish::ReplyControl::Owned = T
+pub fn relay::threads::publish::ReplyControl::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ReplyControl::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ReplyControl where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ReplyControl where T: ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ReplyControl where T: ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ReplyControl where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ReplyControl::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ReplyControl
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ReplyControl where T: ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ReplyControl::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ReplyControl
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ReplyControl
+impl<T> typenum::type_operators::Same for relay::threads::publish::ReplyControl
+pub type relay::threads::publish::ReplyControl::Output = T
+pub enum relay::threads::publish::ThreadsMedia
+pub relay::threads::publish::ThreadsMedia::Image
+pub relay::threads::publish::ThreadsMedia::Image::alt_text: core::option::Option<alloc::string::String>
+pub relay::threads::publish::ThreadsMedia::Image::url: alloc::string::String
+pub relay::threads::publish::ThreadsMedia::Video
+pub relay::threads::publish::ThreadsMedia::Video::url: alloc::string::String
+impl core::clone::Clone for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::clone(&self) -> relay::threads::publish::ThreadsMedia
+impl core::cmp::Eq for relay::threads::publish::ThreadsMedia
+impl core::cmp::PartialEq for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::eq(&self, &relay::threads::publish::ThreadsMedia) -> bool
+impl core::fmt::Debug for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ThreadsMedia
+impl core::marker::Freeze for relay::threads::publish::ThreadsMedia
+impl core::marker::Send for relay::threads::publish::ThreadsMedia
+impl core::marker::Sync for relay::threads::publish::ThreadsMedia
+impl core::marker::Unpin for relay::threads::publish::ThreadsMedia
+impl core::marker::UnsafeUnpin for relay::threads::publish::ThreadsMedia
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ThreadsMedia
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ThreadsMedia
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ThreadsMedia where U: core::convert::From<T>
+pub fn relay::threads::publish::ThreadsMedia::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ThreadsMedia where U: core::convert::Into<T>
+pub type relay::threads::publish::ThreadsMedia::Error = core::convert::Infallible
+pub fn relay::threads::publish::ThreadsMedia::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ThreadsMedia where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ThreadsMedia::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ThreadsMedia::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ThreadsMedia where T: core::clone::Clone
+pub type relay::threads::publish::ThreadsMedia::Owned = T
+pub fn relay::threads::publish::ThreadsMedia::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ThreadsMedia::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ThreadsMedia where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ThreadsMedia where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ThreadsMedia where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ThreadsMedia where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ThreadsMedia::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ThreadsMedia
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ThreadsMedia where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ThreadsMedia::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ThreadsMedia
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ThreadsMedia
+impl<T> typenum::type_operators::Same for relay::threads::publish::ThreadsMedia
+pub type relay::threads::publish::ThreadsMedia::Output = T
+pub struct relay::threads::publish::ContainerId(pub alloc::string::String)
+impl core::clone::Clone for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::clone(&self) -> relay::threads::publish::ContainerId
+impl core::cmp::Eq for relay::threads::publish::ContainerId
+impl core::cmp::PartialEq for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::eq(&self, &relay::threads::publish::ContainerId) -> bool
+impl core::fmt::Debug for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ContainerId
+impl core::marker::Freeze for relay::threads::publish::ContainerId
+impl core::marker::Send for relay::threads::publish::ContainerId
+impl core::marker::Sync for relay::threads::publish::ContainerId
+impl core::marker::Unpin for relay::threads::publish::ContainerId
+impl core::marker::UnsafeUnpin for relay::threads::publish::ContainerId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ContainerId
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ContainerId
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ContainerId where U: core::convert::From<T>
+pub fn relay::threads::publish::ContainerId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ContainerId where U: core::convert::Into<T>
+pub type relay::threads::publish::ContainerId::Error = core::convert::Infallible
+pub fn relay::threads::publish::ContainerId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ContainerId where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ContainerId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ContainerId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ContainerId where T: core::clone::Clone
+pub type relay::threads::publish::ContainerId::Owned = T
+pub fn relay::threads::publish::ContainerId::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ContainerId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ContainerId where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ContainerId where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ContainerId where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ContainerId where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ContainerId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ContainerId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ContainerId where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ContainerId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ContainerId
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ContainerId
+impl<T> typenum::type_operators::Same for relay::threads::publish::ContainerId
+pub type relay::threads::publish::ContainerId::Output = T
+pub struct relay::threads::publish::PostId(pub alloc::string::String)
+impl core::clone::Clone for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::clone(&self) -> relay::threads::publish::PostId
+impl core::cmp::Eq for relay::threads::publish::PostId
+impl core::cmp::PartialEq for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::eq(&self, &relay::threads::publish::PostId) -> bool
+impl core::fmt::Debug for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::PostId
+impl core::marker::Freeze for relay::threads::publish::PostId
+impl core::marker::Send for relay::threads::publish::PostId
+impl core::marker::Sync for relay::threads::publish::PostId
+impl core::marker::Unpin for relay::threads::publish::PostId
+impl core::marker::UnsafeUnpin for relay::threads::publish::PostId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PostId
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PostId
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PostId where U: core::convert::From<T>
+pub fn relay::threads::publish::PostId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PostId where U: core::convert::Into<T>
+pub type relay::threads::publish::PostId::Error = core::convert::Infallible
+pub fn relay::threads::publish::PostId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PostId where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PostId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PostId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PostId where T: core::clone::Clone
+pub type relay::threads::publish::PostId::Owned = T
+pub fn relay::threads::publish::PostId::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PostId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::PostId where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PostId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PostId where T: ?core::marker::Sized
+pub fn relay::threads::publish::PostId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PostId where T: ?core::marker::Sized
+pub fn relay::threads::publish::PostId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PostId where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PostId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PostId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PostId where T: ?core::marker::Sized
+pub fn relay::threads::publish::PostId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PostId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PostId
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PostId
+impl<T> typenum::type_operators::Same for relay::threads::publish::PostId
+pub type relay::threads::publish::PostId::Output = T
+#[non_exhaustive] pub struct relay::threads::publish::PublishFailure
+pub relay::threads::publish::PublishFailure::container_id: core::option::Option<alloc::string::String>
+pub relay::threads::publish::PublishFailure::error: relay::error::SdkError
+impl core::clone::Clone for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::clone(&self) -> relay::threads::publish::PublishFailure
+impl core::cmp::Eq for relay::threads::publish::PublishFailure
+impl core::cmp::PartialEq for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::eq(&self, &relay::threads::publish::PublishFailure) -> bool
+impl core::error::Error for relay::threads::publish::PublishFailure
+impl core::fmt::Debug for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::PublishFailure
+impl core::marker::Freeze for relay::threads::publish::PublishFailure
+impl core::marker::Send for relay::threads::publish::PublishFailure
+impl core::marker::Sync for relay::threads::publish::PublishFailure
+impl core::marker::Unpin for relay::threads::publish::PublishFailure
+impl core::marker::UnsafeUnpin for relay::threads::publish::PublishFailure
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PublishFailure
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PublishFailure
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PublishFailure where U: core::convert::From<T>
+pub fn relay::threads::publish::PublishFailure::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PublishFailure where U: core::convert::Into<T>
+pub type relay::threads::publish::PublishFailure::Error = core::convert::Infallible
+pub fn relay::threads::publish::PublishFailure::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PublishFailure where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PublishFailure::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PublishFailure::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PublishFailure where T: core::clone::Clone
+pub type relay::threads::publish::PublishFailure::Owned = T
+pub fn relay::threads::publish::PublishFailure::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PublishFailure::to_owned(&self) -> T
+impl<T> alloc::string::ToString for relay::threads::publish::PublishFailure where T: core::fmt::Display + ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::to_string(&self) -> alloc::string::String
+impl<T> core::any::Any for relay::threads::publish::PublishFailure where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PublishFailure where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PublishFailure where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PublishFailure where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PublishFailure::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PublishFailure
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PublishFailure where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PublishFailure::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PublishFailure
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PublishFailure
+impl<T> typenum::type_operators::Same for relay::threads::publish::PublishFailure
+pub type relay::threads::publish::PublishFailure::Output = T
+pub struct relay::threads::publish::PublishWait
+pub relay::threads::publish::PublishWait::interval: core::time::Duration
+pub relay::threads::publish::PublishWait::max_polls: u32
+impl core::clone::Clone for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::clone(&self) -> relay::threads::publish::PublishWait
+impl core::cmp::Eq for relay::threads::publish::PublishWait
+impl core::cmp::PartialEq for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::eq(&self, &relay::threads::publish::PublishWait) -> bool
+impl core::default::Default for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::default() -> relay::threads::publish::PublishWait
+impl core::fmt::Debug for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::publish::PublishWait
+impl core::marker::StructuralPartialEq for relay::threads::publish::PublishWait
+impl core::marker::Freeze for relay::threads::publish::PublishWait
+impl core::marker::Send for relay::threads::publish::PublishWait
+impl core::marker::Sync for relay::threads::publish::PublishWait
+impl core::marker::Unpin for relay::threads::publish::PublishWait
+impl core::marker::UnsafeUnpin for relay::threads::publish::PublishWait
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PublishWait
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PublishWait
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PublishWait where U: core::convert::From<T>
+pub fn relay::threads::publish::PublishWait::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PublishWait where U: core::convert::Into<T>
+pub type relay::threads::publish::PublishWait::Error = core::convert::Infallible
+pub fn relay::threads::publish::PublishWait::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PublishWait where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PublishWait::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PublishWait::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PublishWait where T: core::clone::Clone
+pub type relay::threads::publish::PublishWait::Owned = T
+pub fn relay::threads::publish::PublishWait::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PublishWait::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::PublishWait where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PublishWait where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PublishWait where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PublishWait where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PublishWait::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PublishWait
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PublishWait where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PublishWait::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PublishWait
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PublishWait
+impl<T> typenum::type_operators::Same for relay::threads::publish::PublishWait
+pub type relay::threads::publish::PublishWait::Output = T
+#[non_exhaustive] pub struct relay::threads::publish::PublishedPost
+pub relay::threads::publish::PublishedPost::container_id: relay::threads::publish::ContainerId
+pub relay::threads::publish::PublishedPost::post_id: relay::threads::publish::PostId
+impl core::clone::Clone for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::clone(&self) -> relay::threads::publish::PublishedPost
+impl core::cmp::Eq for relay::threads::publish::PublishedPost
+impl core::cmp::PartialEq for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::eq(&self, &relay::threads::publish::PublishedPost) -> bool
+impl core::fmt::Debug for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::PublishedPost
+impl core::marker::Freeze for relay::threads::publish::PublishedPost
+impl core::marker::Send for relay::threads::publish::PublishedPost
+impl core::marker::Sync for relay::threads::publish::PublishedPost
+impl core::marker::Unpin for relay::threads::publish::PublishedPost
+impl core::marker::UnsafeUnpin for relay::threads::publish::PublishedPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PublishedPost
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PublishedPost
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PublishedPost where U: core::convert::From<T>
+pub fn relay::threads::publish::PublishedPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PublishedPost where U: core::convert::Into<T>
+pub type relay::threads::publish::PublishedPost::Error = core::convert::Infallible
+pub fn relay::threads::publish::PublishedPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PublishedPost where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PublishedPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PublishedPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PublishedPost where T: core::clone::Clone
+pub type relay::threads::publish::PublishedPost::Owned = T
+pub fn relay::threads::publish::PublishedPost::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PublishedPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::PublishedPost where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PublishedPost where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PublishedPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PublishedPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PublishedPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PublishedPost
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PublishedPost
+impl<T> typenum::type_operators::Same for relay::threads::publish::PublishedPost
+pub type relay::threads::publish::PublishedPost::Output = T
+pub struct relay::threads::publish::ThreadsPost
+pub relay::threads::publish::ThreadsPost::link_attachment: core::option::Option<alloc::string::String>
+pub relay::threads::publish::ThreadsPost::media: alloc::vec::Vec<relay::threads::publish::ThreadsMedia>
+pub relay::threads::publish::ThreadsPost::quote_post_id: core::option::Option<alloc::string::String>
+pub relay::threads::publish::ThreadsPost::reply_control: core::option::Option<relay::threads::publish::ReplyControl>
+pub relay::threads::publish::ThreadsPost::reply_to_id: core::option::Option<alloc::string::String>
+pub relay::threads::publish::ThreadsPost::text: alloc::string::String
+pub relay::threads::publish::ThreadsPost::topic_tag: core::option::Option<alloc::string::String>
+impl relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::text(&str) -> relay::threads::publish::ThreadsPost
+impl core::clone::Clone for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::clone(&self) -> relay::threads::publish::ThreadsPost
+impl core::cmp::Eq for relay::threads::publish::ThreadsPost
+impl core::cmp::PartialEq for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::eq(&self, &relay::threads::publish::ThreadsPost) -> bool
+impl core::default::Default for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::default() -> relay::threads::publish::ThreadsPost
+impl core::fmt::Debug for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ThreadsPost
+impl core::marker::Freeze for relay::threads::publish::ThreadsPost
+impl core::marker::Send for relay::threads::publish::ThreadsPost
+impl core::marker::Sync for relay::threads::publish::ThreadsPost
+impl core::marker::Unpin for relay::threads::publish::ThreadsPost
+impl core::marker::UnsafeUnpin for relay::threads::publish::ThreadsPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ThreadsPost
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ThreadsPost
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ThreadsPost where U: core::convert::From<T>
+pub fn relay::threads::publish::ThreadsPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ThreadsPost where U: core::convert::Into<T>
+pub type relay::threads::publish::ThreadsPost::Error = core::convert::Infallible
+pub fn relay::threads::publish::ThreadsPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ThreadsPost where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ThreadsPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ThreadsPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ThreadsPost where T: core::clone::Clone
+pub type relay::threads::publish::ThreadsPost::Owned = T
+pub fn relay::threads::publish::ThreadsPost::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ThreadsPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ThreadsPost where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ThreadsPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ThreadsPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ThreadsPost where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ThreadsPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ThreadsPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ThreadsPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ThreadsPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ThreadsPost
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ThreadsPost
+impl<T> typenum::type_operators::Same for relay::threads::publish::ThreadsPost
+pub type relay::threads::publish::ThreadsPost::Output = T
+pub fn relay::threads::publish::check_post(&relay::threads::publish::ThreadsPost) -> core::result::Result<(), relay::error::SdkError>
+pub mod relay::threads::read
+#[non_exhaustive] pub struct relay::threads::read::PublishingLimit
+pub relay::threads::read::PublishingLimit::deletes: core::option::Option<relay::threads::read::Quota>
+pub relay::threads::read::PublishingLimit::posts: relay::threads::read::Quota
+pub relay::threads::read::PublishingLimit::replies: core::option::Option<relay::threads::read::Quota>
+impl core::clone::Clone for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::clone(&self) -> relay::threads::read::PublishingLimit
+impl core::cmp::Eq for relay::threads::read::PublishingLimit
+impl core::cmp::PartialEq for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::eq(&self, &relay::threads::read::PublishingLimit) -> bool
+impl core::fmt::Debug for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::read::PublishingLimit
+impl core::marker::StructuralPartialEq for relay::threads::read::PublishingLimit
+impl core::marker::Freeze for relay::threads::read::PublishingLimit
+impl core::marker::Send for relay::threads::read::PublishingLimit
+impl core::marker::Sync for relay::threads::read::PublishingLimit
+impl core::marker::Unpin for relay::threads::read::PublishingLimit
+impl core::marker::UnsafeUnpin for relay::threads::read::PublishingLimit
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::read::PublishingLimit
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::read::PublishingLimit
+impl<T, U> core::convert::Into<U> for relay::threads::read::PublishingLimit where U: core::convert::From<T>
+pub fn relay::threads::read::PublishingLimit::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::read::PublishingLimit where U: core::convert::Into<T>
+pub type relay::threads::read::PublishingLimit::Error = core::convert::Infallible
+pub fn relay::threads::read::PublishingLimit::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::read::PublishingLimit where U: core::convert::TryFrom<T>
+pub type relay::threads::read::PublishingLimit::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::read::PublishingLimit::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::read::PublishingLimit where T: core::clone::Clone
+pub type relay::threads::read::PublishingLimit::Owned = T
+pub fn relay::threads::read::PublishingLimit::clone_into(&self, &mut T)
+pub fn relay::threads::read::PublishingLimit::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::read::PublishingLimit where T: 'static + ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::read::PublishingLimit where T: ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::read::PublishingLimit where T: ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::read::PublishingLimit where T: core::clone::Clone
+pub unsafe fn relay::threads::read::PublishingLimit::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::read::PublishingLimit
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::read::PublishingLimit where T: ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::read::PublishingLimit::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::read::PublishingLimit
+impl<T> tracing::instrument::WithSubscriber for relay::threads::read::PublishingLimit
+impl<T> typenum::type_operators::Same for relay::threads::read::PublishingLimit
+pub type relay::threads::read::PublishingLimit::Output = T
+pub struct relay::threads::read::Quota
+pub relay::threads::read::Quota::total: u64
+pub relay::threads::read::Quota::used: u64
+pub relay::threads::read::Quota::window_seconds: u64
+impl relay::threads::read::Quota
+pub fn relay::threads::read::Quota::remaining(&self) -> u64
+impl core::clone::Clone for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::clone(&self) -> relay::threads::read::Quota
+impl core::cmp::Eq for relay::threads::read::Quota
+impl core::cmp::PartialEq for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::eq(&self, &relay::threads::read::Quota) -> bool
+impl core::fmt::Debug for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::read::Quota
+impl core::marker::StructuralPartialEq for relay::threads::read::Quota
+impl core::marker::Freeze for relay::threads::read::Quota
+impl core::marker::Send for relay::threads::read::Quota
+impl core::marker::Sync for relay::threads::read::Quota
+impl core::marker::Unpin for relay::threads::read::Quota
+impl core::marker::UnsafeUnpin for relay::threads::read::Quota
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::read::Quota
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::read::Quota
+impl<T, U> core::convert::Into<U> for relay::threads::read::Quota where U: core::convert::From<T>
+pub fn relay::threads::read::Quota::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::read::Quota where U: core::convert::Into<T>
+pub type relay::threads::read::Quota::Error = core::convert::Infallible
+pub fn relay::threads::read::Quota::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::read::Quota where U: core::convert::TryFrom<T>
+pub type relay::threads::read::Quota::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::read::Quota::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::read::Quota where T: core::clone::Clone
+pub type relay::threads::read::Quota::Owned = T
+pub fn relay::threads::read::Quota::clone_into(&self, &mut T)
+pub fn relay::threads::read::Quota::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::read::Quota where T: 'static + ?core::marker::Sized
+pub fn relay::threads::read::Quota::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::read::Quota where T: ?core::marker::Sized
+pub fn relay::threads::read::Quota::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::read::Quota where T: ?core::marker::Sized
+pub fn relay::threads::read::Quota::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::read::Quota where T: core::clone::Clone
+pub unsafe fn relay::threads::read::Quota::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::read::Quota
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::read::Quota where T: ?core::marker::Sized
+pub fn relay::threads::read::Quota::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::read::Quota::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::read::Quota
+impl<T> tracing::instrument::WithSubscriber for relay::threads::read::Quota
+impl<T> typenum::type_operators::Same for relay::threads::read::Quota
+pub type relay::threads::read::Quota::Output = T
+#[non_exhaustive] pub struct relay::threads::read::ThreadsPostInfo
+pub relay::threads::read::ThreadsPostInfo::id: alloc::string::String
+pub relay::threads::read::ThreadsPostInfo::media_type: alloc::string::String
+pub relay::threads::read::ThreadsPostInfo::permalink: core::option::Option<alloc::string::String>
+pub relay::threads::read::ThreadsPostInfo::text: alloc::string::String
+pub relay::threads::read::ThreadsPostInfo::timestamp: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::clone(&self) -> relay::threads::read::ThreadsPostInfo
+impl core::cmp::Eq for relay::threads::read::ThreadsPostInfo
+impl core::cmp::PartialEq for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::eq(&self, &relay::threads::read::ThreadsPostInfo) -> bool
+impl core::fmt::Debug for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::read::ThreadsPostInfo
+impl core::marker::Freeze for relay::threads::read::ThreadsPostInfo
+impl core::marker::Send for relay::threads::read::ThreadsPostInfo
+impl core::marker::Sync for relay::threads::read::ThreadsPostInfo
+impl core::marker::Unpin for relay::threads::read::ThreadsPostInfo
+impl core::marker::UnsafeUnpin for relay::threads::read::ThreadsPostInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::read::ThreadsPostInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::read::ThreadsPostInfo
+impl<T, U> core::convert::Into<U> for relay::threads::read::ThreadsPostInfo where U: core::convert::From<T>
+pub fn relay::threads::read::ThreadsPostInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::read::ThreadsPostInfo where U: core::convert::Into<T>
+pub type relay::threads::read::ThreadsPostInfo::Error = core::convert::Infallible
+pub fn relay::threads::read::ThreadsPostInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::read::ThreadsPostInfo where U: core::convert::TryFrom<T>
+pub type relay::threads::read::ThreadsPostInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::read::ThreadsPostInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::read::ThreadsPostInfo where T: core::clone::Clone
+pub type relay::threads::read::ThreadsPostInfo::Owned = T
+pub fn relay::threads::read::ThreadsPostInfo::clone_into(&self, &mut T)
+pub fn relay::threads::read::ThreadsPostInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::read::ThreadsPostInfo where T: 'static + ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::read::ThreadsPostInfo where T: ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::read::ThreadsPostInfo where T: ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::read::ThreadsPostInfo where T: core::clone::Clone
+pub unsafe fn relay::threads::read::ThreadsPostInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::read::ThreadsPostInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::read::ThreadsPostInfo where T: ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::read::ThreadsPostInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::read::ThreadsPostInfo
+impl<T> tracing::instrument::WithSubscriber for relay::threads::read::ThreadsPostInfo
+impl<T> typenum::type_operators::Same for relay::threads::read::ThreadsPostInfo
+pub type relay::threads::read::ThreadsPostInfo::Output = T
+pub mod relay::threads::rules
+pub const relay::threads::rules::LINK_LIMIT: usize
+pub const relay::threads::rules::MAX_CAROUSEL_ITEMS: usize
+pub const relay::threads::rules::TEXT_MAX_CHARS: usize
+pub const relay::threads::rules::TOPIC_TAG_MAX_CHARS: usize
+pub fn relay::threads::rules::rules() -> relay::rules::PlatformRules
+pub fn relay::threads::rules::topic_tag_problem(&str) -> core::option::Option<&'static str>
+#[non_exhaustive] pub enum relay::threads::ContainerStatus
+pub relay::threads::ContainerStatus::Error
+pub relay::threads::ContainerStatus::Error::code: alloc::string::String
+pub relay::threads::ContainerStatus::Expired
+pub relay::threads::ContainerStatus::Finished
+pub relay::threads::ContainerStatus::InProgress
+pub relay::threads::ContainerStatus::Published
+pub relay::threads::ContainerStatus::Unknown
+pub relay::threads::ContainerStatus::Unknown::word: alloc::string::String
+impl core::clone::Clone for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::clone(&self) -> relay::threads::publish::ContainerStatus
+impl core::cmp::Eq for relay::threads::publish::ContainerStatus
+impl core::cmp::PartialEq for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::eq(&self, &relay::threads::publish::ContainerStatus) -> bool
+impl core::fmt::Debug for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ContainerStatus
+impl core::marker::Freeze for relay::threads::publish::ContainerStatus
+impl core::marker::Send for relay::threads::publish::ContainerStatus
+impl core::marker::Sync for relay::threads::publish::ContainerStatus
+impl core::marker::Unpin for relay::threads::publish::ContainerStatus
+impl core::marker::UnsafeUnpin for relay::threads::publish::ContainerStatus
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ContainerStatus
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ContainerStatus
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ContainerStatus where U: core::convert::From<T>
+pub fn relay::threads::publish::ContainerStatus::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ContainerStatus where U: core::convert::Into<T>
+pub type relay::threads::publish::ContainerStatus::Error = core::convert::Infallible
+pub fn relay::threads::publish::ContainerStatus::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ContainerStatus where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ContainerStatus::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ContainerStatus::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ContainerStatus where T: core::clone::Clone
+pub type relay::threads::publish::ContainerStatus::Owned = T
+pub fn relay::threads::publish::ContainerStatus::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ContainerStatus::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ContainerStatus where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ContainerStatus where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ContainerStatus where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ContainerStatus where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ContainerStatus::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ContainerStatus
+pub fn relay::threads::publish::ContainerStatus::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ContainerStatus
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ContainerStatus where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerStatus::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ContainerStatus::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ContainerStatus
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ContainerStatus
+impl<T> typenum::type_operators::Same for relay::threads::publish::ContainerStatus
+pub type relay::threads::publish::ContainerStatus::Output = T
+#[non_exhaustive] pub enum relay::threads::ReplyControl
+pub relay::threads::ReplyControl::AccountsYouFollow
+pub relay::threads::ReplyControl::Everyone
+pub relay::threads::ReplyControl::FollowersOnly
+pub relay::threads::ReplyControl::MentionedOnly
+pub relay::threads::ReplyControl::ParentPostAuthorOnly
+impl relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::as_str(self) -> &'static str
+impl core::clone::Clone for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::clone(&self) -> relay::threads::publish::ReplyControl
+impl core::cmp::Eq for relay::threads::publish::ReplyControl
+impl core::cmp::PartialEq for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::eq(&self, &relay::threads::publish::ReplyControl) -> bool
+impl core::fmt::Debug for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::publish::ReplyControl
+impl core::marker::StructuralPartialEq for relay::threads::publish::ReplyControl
+impl core::marker::Freeze for relay::threads::publish::ReplyControl
+impl core::marker::Send for relay::threads::publish::ReplyControl
+impl core::marker::Sync for relay::threads::publish::ReplyControl
+impl core::marker::Unpin for relay::threads::publish::ReplyControl
+impl core::marker::UnsafeUnpin for relay::threads::publish::ReplyControl
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ReplyControl
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ReplyControl
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ReplyControl where U: core::convert::From<T>
+pub fn relay::threads::publish::ReplyControl::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ReplyControl where U: core::convert::Into<T>
+pub type relay::threads::publish::ReplyControl::Error = core::convert::Infallible
+pub fn relay::threads::publish::ReplyControl::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ReplyControl where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ReplyControl::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ReplyControl::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ReplyControl where T: core::clone::Clone
+pub type relay::threads::publish::ReplyControl::Owned = T
+pub fn relay::threads::publish::ReplyControl::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ReplyControl::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ReplyControl where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ReplyControl where T: ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ReplyControl where T: ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ReplyControl where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ReplyControl::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ReplyControl
+pub fn relay::threads::publish::ReplyControl::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ReplyControl
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ReplyControl where T: ?core::marker::Sized
+pub fn relay::threads::publish::ReplyControl::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ReplyControl::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ReplyControl
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ReplyControl
+impl<T> typenum::type_operators::Same for relay::threads::publish::ReplyControl
+pub type relay::threads::publish::ReplyControl::Output = T
+pub enum relay::threads::ThreadsMedia
+pub relay::threads::ThreadsMedia::Image
+pub relay::threads::ThreadsMedia::Image::alt_text: core::option::Option<alloc::string::String>
+pub relay::threads::ThreadsMedia::Image::url: alloc::string::String
+pub relay::threads::ThreadsMedia::Video
+pub relay::threads::ThreadsMedia::Video::url: alloc::string::String
+impl core::clone::Clone for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::clone(&self) -> relay::threads::publish::ThreadsMedia
+impl core::cmp::Eq for relay::threads::publish::ThreadsMedia
+impl core::cmp::PartialEq for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::eq(&self, &relay::threads::publish::ThreadsMedia) -> bool
+impl core::fmt::Debug for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ThreadsMedia
+impl core::marker::Freeze for relay::threads::publish::ThreadsMedia
+impl core::marker::Send for relay::threads::publish::ThreadsMedia
+impl core::marker::Sync for relay::threads::publish::ThreadsMedia
+impl core::marker::Unpin for relay::threads::publish::ThreadsMedia
+impl core::marker::UnsafeUnpin for relay::threads::publish::ThreadsMedia
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ThreadsMedia
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ThreadsMedia
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ThreadsMedia where U: core::convert::From<T>
+pub fn relay::threads::publish::ThreadsMedia::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ThreadsMedia where U: core::convert::Into<T>
+pub type relay::threads::publish::ThreadsMedia::Error = core::convert::Infallible
+pub fn relay::threads::publish::ThreadsMedia::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ThreadsMedia where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ThreadsMedia::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ThreadsMedia::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ThreadsMedia where T: core::clone::Clone
+pub type relay::threads::publish::ThreadsMedia::Owned = T
+pub fn relay::threads::publish::ThreadsMedia::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ThreadsMedia::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ThreadsMedia where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ThreadsMedia where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ThreadsMedia where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ThreadsMedia where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ThreadsMedia::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ThreadsMedia
+pub fn relay::threads::publish::ThreadsMedia::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ThreadsMedia
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ThreadsMedia where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsMedia::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ThreadsMedia::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ThreadsMedia
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ThreadsMedia
+impl<T> typenum::type_operators::Same for relay::threads::publish::ThreadsMedia
+pub type relay::threads::publish::ThreadsMedia::Output = T
+pub struct relay::threads::ContainerId(pub alloc::string::String)
+impl core::clone::Clone for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::clone(&self) -> relay::threads::publish::ContainerId
+impl core::cmp::Eq for relay::threads::publish::ContainerId
+impl core::cmp::PartialEq for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::eq(&self, &relay::threads::publish::ContainerId) -> bool
+impl core::fmt::Debug for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ContainerId
+impl core::marker::Freeze for relay::threads::publish::ContainerId
+impl core::marker::Send for relay::threads::publish::ContainerId
+impl core::marker::Sync for relay::threads::publish::ContainerId
+impl core::marker::Unpin for relay::threads::publish::ContainerId
+impl core::marker::UnsafeUnpin for relay::threads::publish::ContainerId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ContainerId
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ContainerId
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ContainerId where U: core::convert::From<T>
+pub fn relay::threads::publish::ContainerId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ContainerId where U: core::convert::Into<T>
+pub type relay::threads::publish::ContainerId::Error = core::convert::Infallible
+pub fn relay::threads::publish::ContainerId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ContainerId where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ContainerId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ContainerId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ContainerId where T: core::clone::Clone
+pub type relay::threads::publish::ContainerId::Owned = T
+pub fn relay::threads::publish::ContainerId::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ContainerId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ContainerId where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ContainerId where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ContainerId where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ContainerId where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ContainerId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ContainerId
+pub fn relay::threads::publish::ContainerId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ContainerId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ContainerId where T: ?core::marker::Sized
+pub fn relay::threads::publish::ContainerId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ContainerId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ContainerId
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ContainerId
+impl<T> typenum::type_operators::Same for relay::threads::publish::ContainerId
+pub type relay::threads::publish::ContainerId::Output = T
+pub struct relay::threads::DiscoveredAccount
+pub relay::threads::DiscoveredAccount::id: alloc::string::String
+pub relay::threads::DiscoveredAccount::name: alloc::string::String
+pub relay::threads::DiscoveredAccount::username: alloc::string::String
+impl core::clone::Clone for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::clone(&self) -> relay::threads::oauth::DiscoveredAccount
+impl core::cmp::Eq for relay::threads::oauth::DiscoveredAccount
+impl core::cmp::PartialEq for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::eq(&self, &relay::threads::oauth::DiscoveredAccount) -> bool
+impl core::fmt::Debug for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Freeze for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Send for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Sync for relay::threads::oauth::DiscoveredAccount
+impl core::marker::Unpin for relay::threads::oauth::DiscoveredAccount
+impl core::marker::UnsafeUnpin for relay::threads::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::oauth::DiscoveredAccount
+impl<T, U> core::convert::Into<U> for relay::threads::oauth::DiscoveredAccount where U: core::convert::From<T>
+pub fn relay::threads::oauth::DiscoveredAccount::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::oauth::DiscoveredAccount where U: core::convert::Into<T>
+pub type relay::threads::oauth::DiscoveredAccount::Error = core::convert::Infallible
+pub fn relay::threads::oauth::DiscoveredAccount::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::oauth::DiscoveredAccount where U: core::convert::TryFrom<T>
+pub type relay::threads::oauth::DiscoveredAccount::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::oauth::DiscoveredAccount::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::oauth::DiscoveredAccount where T: core::clone::Clone
+pub type relay::threads::oauth::DiscoveredAccount::Owned = T
+pub fn relay::threads::oauth::DiscoveredAccount::clone_into(&self, &mut T)
+pub fn relay::threads::oauth::DiscoveredAccount::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::oauth::DiscoveredAccount where T: 'static + ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::oauth::DiscoveredAccount where T: core::clone::Clone
+pub unsafe fn relay::threads::oauth::DiscoveredAccount::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::oauth::DiscoveredAccount
+pub fn relay::threads::oauth::DiscoveredAccount::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::oauth::DiscoveredAccount
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::threads::oauth::DiscoveredAccount::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::oauth::DiscoveredAccount::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::oauth::DiscoveredAccount
+impl<T> tracing::instrument::WithSubscriber for relay::threads::oauth::DiscoveredAccount
+impl<T> typenum::type_operators::Same for relay::threads::oauth::DiscoveredAccount
+pub type relay::threads::oauth::DiscoveredAccount::Output = T
+pub struct relay::threads::PostId(pub alloc::string::String)
+impl core::clone::Clone for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::clone(&self) -> relay::threads::publish::PostId
+impl core::cmp::Eq for relay::threads::publish::PostId
+impl core::cmp::PartialEq for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::eq(&self, &relay::threads::publish::PostId) -> bool
+impl core::fmt::Debug for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::PostId
+impl core::marker::Freeze for relay::threads::publish::PostId
+impl core::marker::Send for relay::threads::publish::PostId
+impl core::marker::Sync for relay::threads::publish::PostId
+impl core::marker::Unpin for relay::threads::publish::PostId
+impl core::marker::UnsafeUnpin for relay::threads::publish::PostId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PostId
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PostId
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PostId where U: core::convert::From<T>
+pub fn relay::threads::publish::PostId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PostId where U: core::convert::Into<T>
+pub type relay::threads::publish::PostId::Error = core::convert::Infallible
+pub fn relay::threads::publish::PostId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PostId where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PostId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PostId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PostId where T: core::clone::Clone
+pub type relay::threads::publish::PostId::Owned = T
+pub fn relay::threads::publish::PostId::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PostId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::PostId where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PostId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PostId where T: ?core::marker::Sized
+pub fn relay::threads::publish::PostId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PostId where T: ?core::marker::Sized
+pub fn relay::threads::publish::PostId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PostId where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PostId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PostId
+pub fn relay::threads::publish::PostId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PostId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PostId where T: ?core::marker::Sized
+pub fn relay::threads::publish::PostId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PostId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PostId
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PostId
+impl<T> typenum::type_operators::Same for relay::threads::publish::PostId
+pub type relay::threads::publish::PostId::Output = T
+#[non_exhaustive] pub struct relay::threads::PublishFailure
+pub relay::threads::PublishFailure::container_id: core::option::Option<alloc::string::String>
+pub relay::threads::PublishFailure::error: relay::error::SdkError
+impl core::clone::Clone for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::clone(&self) -> relay::threads::publish::PublishFailure
+impl core::cmp::Eq for relay::threads::publish::PublishFailure
+impl core::cmp::PartialEq for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::eq(&self, &relay::threads::publish::PublishFailure) -> bool
+impl core::error::Error for relay::threads::publish::PublishFailure
+impl core::fmt::Debug for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::PublishFailure
+impl core::marker::Freeze for relay::threads::publish::PublishFailure
+impl core::marker::Send for relay::threads::publish::PublishFailure
+impl core::marker::Sync for relay::threads::publish::PublishFailure
+impl core::marker::Unpin for relay::threads::publish::PublishFailure
+impl core::marker::UnsafeUnpin for relay::threads::publish::PublishFailure
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PublishFailure
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PublishFailure
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PublishFailure where U: core::convert::From<T>
+pub fn relay::threads::publish::PublishFailure::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PublishFailure where U: core::convert::Into<T>
+pub type relay::threads::publish::PublishFailure::Error = core::convert::Infallible
+pub fn relay::threads::publish::PublishFailure::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PublishFailure where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PublishFailure::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PublishFailure::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PublishFailure where T: core::clone::Clone
+pub type relay::threads::publish::PublishFailure::Owned = T
+pub fn relay::threads::publish::PublishFailure::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PublishFailure::to_owned(&self) -> T
+impl<T> alloc::string::ToString for relay::threads::publish::PublishFailure where T: core::fmt::Display + ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::to_string(&self) -> alloc::string::String
+impl<T> core::any::Any for relay::threads::publish::PublishFailure where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PublishFailure where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PublishFailure where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PublishFailure where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PublishFailure::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PublishFailure
+pub fn relay::threads::publish::PublishFailure::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PublishFailure
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PublishFailure where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishFailure::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PublishFailure::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PublishFailure
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PublishFailure
+impl<T> typenum::type_operators::Same for relay::threads::publish::PublishFailure
+pub type relay::threads::publish::PublishFailure::Output = T
+pub struct relay::threads::PublishWait
+pub relay::threads::PublishWait::interval: core::time::Duration
+pub relay::threads::PublishWait::max_polls: u32
+impl core::clone::Clone for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::clone(&self) -> relay::threads::publish::PublishWait
+impl core::cmp::Eq for relay::threads::publish::PublishWait
+impl core::cmp::PartialEq for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::eq(&self, &relay::threads::publish::PublishWait) -> bool
+impl core::default::Default for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::default() -> relay::threads::publish::PublishWait
+impl core::fmt::Debug for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::publish::PublishWait
+impl core::marker::StructuralPartialEq for relay::threads::publish::PublishWait
+impl core::marker::Freeze for relay::threads::publish::PublishWait
+impl core::marker::Send for relay::threads::publish::PublishWait
+impl core::marker::Sync for relay::threads::publish::PublishWait
+impl core::marker::Unpin for relay::threads::publish::PublishWait
+impl core::marker::UnsafeUnpin for relay::threads::publish::PublishWait
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PublishWait
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PublishWait
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PublishWait where U: core::convert::From<T>
+pub fn relay::threads::publish::PublishWait::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PublishWait where U: core::convert::Into<T>
+pub type relay::threads::publish::PublishWait::Error = core::convert::Infallible
+pub fn relay::threads::publish::PublishWait::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PublishWait where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PublishWait::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PublishWait::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PublishWait where T: core::clone::Clone
+pub type relay::threads::publish::PublishWait::Owned = T
+pub fn relay::threads::publish::PublishWait::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PublishWait::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::PublishWait where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PublishWait where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PublishWait where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PublishWait where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PublishWait::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PublishWait
+pub fn relay::threads::publish::PublishWait::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PublishWait
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PublishWait where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishWait::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PublishWait::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PublishWait
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PublishWait
+impl<T> typenum::type_operators::Same for relay::threads::publish::PublishWait
+pub type relay::threads::publish::PublishWait::Output = T
+#[non_exhaustive] pub struct relay::threads::PublishedPost
+pub relay::threads::PublishedPost::container_id: relay::threads::publish::ContainerId
+pub relay::threads::PublishedPost::post_id: relay::threads::publish::PostId
+impl core::clone::Clone for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::clone(&self) -> relay::threads::publish::PublishedPost
+impl core::cmp::Eq for relay::threads::publish::PublishedPost
+impl core::cmp::PartialEq for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::eq(&self, &relay::threads::publish::PublishedPost) -> bool
+impl core::fmt::Debug for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::PublishedPost
+impl core::marker::Freeze for relay::threads::publish::PublishedPost
+impl core::marker::Send for relay::threads::publish::PublishedPost
+impl core::marker::Sync for relay::threads::publish::PublishedPost
+impl core::marker::Unpin for relay::threads::publish::PublishedPost
+impl core::marker::UnsafeUnpin for relay::threads::publish::PublishedPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::PublishedPost
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::PublishedPost
+impl<T, U> core::convert::Into<U> for relay::threads::publish::PublishedPost where U: core::convert::From<T>
+pub fn relay::threads::publish::PublishedPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::PublishedPost where U: core::convert::Into<T>
+pub type relay::threads::publish::PublishedPost::Error = core::convert::Infallible
+pub fn relay::threads::publish::PublishedPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::PublishedPost where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::PublishedPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::PublishedPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::PublishedPost where T: core::clone::Clone
+pub type relay::threads::publish::PublishedPost::Owned = T
+pub fn relay::threads::publish::PublishedPost::clone_into(&self, &mut T)
+pub fn relay::threads::publish::PublishedPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::PublishedPost where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::PublishedPost where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::PublishedPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::PublishedPost
+pub fn relay::threads::publish::PublishedPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::PublishedPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::PublishedPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::PublishedPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::PublishedPost
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::PublishedPost
+impl<T> typenum::type_operators::Same for relay::threads::publish::PublishedPost
+pub type relay::threads::publish::PublishedPost::Output = T
+#[non_exhaustive] pub struct relay::threads::PublishingLimit
+pub relay::threads::PublishingLimit::deletes: core::option::Option<relay::threads::read::Quota>
+pub relay::threads::PublishingLimit::posts: relay::threads::read::Quota
+pub relay::threads::PublishingLimit::replies: core::option::Option<relay::threads::read::Quota>
+impl core::clone::Clone for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::clone(&self) -> relay::threads::read::PublishingLimit
+impl core::cmp::Eq for relay::threads::read::PublishingLimit
+impl core::cmp::PartialEq for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::eq(&self, &relay::threads::read::PublishingLimit) -> bool
+impl core::fmt::Debug for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::read::PublishingLimit
+impl core::marker::StructuralPartialEq for relay::threads::read::PublishingLimit
+impl core::marker::Freeze for relay::threads::read::PublishingLimit
+impl core::marker::Send for relay::threads::read::PublishingLimit
+impl core::marker::Sync for relay::threads::read::PublishingLimit
+impl core::marker::Unpin for relay::threads::read::PublishingLimit
+impl core::marker::UnsafeUnpin for relay::threads::read::PublishingLimit
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::read::PublishingLimit
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::read::PublishingLimit
+impl<T, U> core::convert::Into<U> for relay::threads::read::PublishingLimit where U: core::convert::From<T>
+pub fn relay::threads::read::PublishingLimit::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::read::PublishingLimit where U: core::convert::Into<T>
+pub type relay::threads::read::PublishingLimit::Error = core::convert::Infallible
+pub fn relay::threads::read::PublishingLimit::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::read::PublishingLimit where U: core::convert::TryFrom<T>
+pub type relay::threads::read::PublishingLimit::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::read::PublishingLimit::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::read::PublishingLimit where T: core::clone::Clone
+pub type relay::threads::read::PublishingLimit::Owned = T
+pub fn relay::threads::read::PublishingLimit::clone_into(&self, &mut T)
+pub fn relay::threads::read::PublishingLimit::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::read::PublishingLimit where T: 'static + ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::read::PublishingLimit where T: ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::read::PublishingLimit where T: ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::read::PublishingLimit where T: core::clone::Clone
+pub unsafe fn relay::threads::read::PublishingLimit::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::read::PublishingLimit
+pub fn relay::threads::read::PublishingLimit::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::read::PublishingLimit
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::read::PublishingLimit where T: ?core::marker::Sized
+pub fn relay::threads::read::PublishingLimit::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::read::PublishingLimit::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::read::PublishingLimit
+impl<T> tracing::instrument::WithSubscriber for relay::threads::read::PublishingLimit
+impl<T> typenum::type_operators::Same for relay::threads::read::PublishingLimit
+pub type relay::threads::read::PublishingLimit::Output = T
+pub struct relay::threads::Quota
+pub relay::threads::Quota::total: u64
+pub relay::threads::Quota::used: u64
+pub relay::threads::Quota::window_seconds: u64
+impl relay::threads::read::Quota
+pub fn relay::threads::read::Quota::remaining(&self) -> u64
+impl core::clone::Clone for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::clone(&self) -> relay::threads::read::Quota
+impl core::cmp::Eq for relay::threads::read::Quota
+impl core::cmp::PartialEq for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::eq(&self, &relay::threads::read::Quota) -> bool
+impl core::fmt::Debug for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::threads::read::Quota
+impl core::marker::StructuralPartialEq for relay::threads::read::Quota
+impl core::marker::Freeze for relay::threads::read::Quota
+impl core::marker::Send for relay::threads::read::Quota
+impl core::marker::Sync for relay::threads::read::Quota
+impl core::marker::Unpin for relay::threads::read::Quota
+impl core::marker::UnsafeUnpin for relay::threads::read::Quota
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::read::Quota
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::read::Quota
+impl<T, U> core::convert::Into<U> for relay::threads::read::Quota where U: core::convert::From<T>
+pub fn relay::threads::read::Quota::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::read::Quota where U: core::convert::Into<T>
+pub type relay::threads::read::Quota::Error = core::convert::Infallible
+pub fn relay::threads::read::Quota::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::read::Quota where U: core::convert::TryFrom<T>
+pub type relay::threads::read::Quota::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::read::Quota::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::read::Quota where T: core::clone::Clone
+pub type relay::threads::read::Quota::Owned = T
+pub fn relay::threads::read::Quota::clone_into(&self, &mut T)
+pub fn relay::threads::read::Quota::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::read::Quota where T: 'static + ?core::marker::Sized
+pub fn relay::threads::read::Quota::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::read::Quota where T: ?core::marker::Sized
+pub fn relay::threads::read::Quota::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::read::Quota where T: ?core::marker::Sized
+pub fn relay::threads::read::Quota::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::read::Quota where T: core::clone::Clone
+pub unsafe fn relay::threads::read::Quota::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::read::Quota
+pub fn relay::threads::read::Quota::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::read::Quota
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::read::Quota where T: ?core::marker::Sized
+pub fn relay::threads::read::Quota::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::read::Quota::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::read::Quota
+impl<T> tracing::instrument::WithSubscriber for relay::threads::read::Quota
+impl<T> typenum::type_operators::Same for relay::threads::read::Quota
+pub type relay::threads::read::Quota::Output = T
+pub struct relay::threads::Threads
+impl relay::threads::Threads
+pub fn relay::threads::Threads::authorize_url(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<alloc::string::String, relay::error::SdkError>
+pub async fn relay::threads::Threads::discover(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::threads::oauth::DiscoveredAccount, relay::error::SdkError>
+pub async fn relay::threads::Threads::exchange_code(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
+pub fn relay::threads::Threads::refresher(&self) -> relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::Threads::spec(&self) -> relay::oauth::OAuthSpec
+impl relay::threads::Threads
+pub async fn relay::threads::Threads::container_status(&self, &relay::secret::Secret<alloc::string::String>, &relay::threads::publish::ContainerId) -> core::result::Result<relay::threads::publish::ContainerStatus, relay::error::SdkError>
+pub async fn relay::threads::Threads::create_container(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::threads::publish::ThreadsPost) -> core::result::Result<relay::threads::publish::ContainerId, relay::error::SdkError>
+pub async fn relay::threads::Threads::delete_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::threads::Threads::publish(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::threads::publish::ThreadsPost, &relay::threads::publish::PublishWait) -> core::result::Result<relay::threads::publish::PublishedPost, relay::threads::publish::PublishFailure>
+pub async fn relay::threads::Threads::publish_container(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::threads::publish::ContainerId) -> core::result::Result<relay::threads::publish::PostId, relay::error::SdkError>
+pub async fn relay::threads::Threads::wait_until_ready(&self, &relay::secret::Secret<alloc::string::String>, &relay::threads::publish::ContainerId, &relay::threads::publish::PublishWait) -> core::result::Result<(), relay::error::SdkError>
+impl relay::threads::Threads
+pub fn relay::threads::Threads::endpoints(&self) -> &relay::threads::ThreadsEndpoints
+pub fn relay::threads::Threads::new(relay::http::Http, relay::threads::ThreadsEndpoints, alloc::sync::Arc<dyn relay::clock::Clock>) -> relay::threads::Threads
+impl relay::threads::Threads
+pub async fn relay::threads::Threads::fetch_post_metrics(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::metrics::MetricsReading, relay::error::SdkError>
+impl relay::threads::Threads
+pub async fn relay::threads::Threads::get_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::threads::read::ThreadsPostInfo, relay::error::SdkError>
+pub async fn relay::threads::Threads::publishing_limit(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::threads::read::PublishingLimit, relay::error::SdkError>
+pub async fn relay::threads::Threads::recent_posts(&self, &relay::secret::Secret<alloc::string::String>, &str, u32) -> core::result::Result<alloc::vec::Vec<relay::threads::read::ThreadsPostInfo>, relay::error::SdkError>
+impl core::clone::Clone for relay::threads::Threads
+pub fn relay::threads::Threads::clone(&self) -> relay::threads::Threads
+impl core::fmt::Debug for relay::threads::Threads
+pub fn relay::threads::Threads::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for relay::threads::Threads
+impl core::marker::Send for relay::threads::Threads
+impl core::marker::Sync for relay::threads::Threads
+impl core::marker::Unpin for relay::threads::Threads
+impl core::marker::UnsafeUnpin for relay::threads::Threads
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::threads::Threads
+impl !core::panic::unwind_safe::UnwindSafe for relay::threads::Threads
+impl<T, U> core::convert::Into<U> for relay::threads::Threads where U: core::convert::From<T>
+pub fn relay::threads::Threads::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::Threads where U: core::convert::Into<T>
+pub type relay::threads::Threads::Error = core::convert::Infallible
+pub fn relay::threads::Threads::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::Threads where U: core::convert::TryFrom<T>
+pub type relay::threads::Threads::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::Threads::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::Threads where T: core::clone::Clone
+pub type relay::threads::Threads::Owned = T
+pub fn relay::threads::Threads::clone_into(&self, &mut T)
+pub fn relay::threads::Threads::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::Threads where T: 'static + ?core::marker::Sized
+pub fn relay::threads::Threads::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::Threads where T: ?core::marker::Sized
+pub fn relay::threads::Threads::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::Threads where T: ?core::marker::Sized
+pub fn relay::threads::Threads::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::Threads where T: core::clone::Clone
+pub unsafe fn relay::threads::Threads::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::Threads
+pub fn relay::threads::Threads::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::Threads
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::Threads where T: ?core::marker::Sized
+pub fn relay::threads::Threads::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::Threads::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::Threads
+impl<T> tracing::instrument::WithSubscriber for relay::threads::Threads
+impl<T> typenum::type_operators::Same for relay::threads::Threads
+pub type relay::threads::Threads::Output = T
+pub struct relay::threads::ThreadsEndpoints
+pub relay::threads::ThreadsEndpoints::api_base: alloc::string::String
+pub relay::threads::ThreadsEndpoints::authorize_url: alloc::string::String
+pub relay::threads::ThreadsEndpoints::version: alloc::string::String
+impl relay::threads::ThreadsEndpoints
+pub fn relay::threads::ThreadsEndpoints::at(&str) -> relay::threads::ThreadsEndpoints
+pub fn relay::threads::ThreadsEndpoints::production() -> relay::threads::ThreadsEndpoints
+impl core::clone::Clone for relay::threads::ThreadsEndpoints
+pub fn relay::threads::ThreadsEndpoints::clone(&self) -> relay::threads::ThreadsEndpoints
+impl core::cmp::Eq for relay::threads::ThreadsEndpoints
+impl core::cmp::PartialEq for relay::threads::ThreadsEndpoints
+pub fn relay::threads::ThreadsEndpoints::eq(&self, &relay::threads::ThreadsEndpoints) -> bool
+impl core::default::Default for relay::threads::ThreadsEndpoints
+pub fn relay::threads::ThreadsEndpoints::default() -> relay::threads::ThreadsEndpoints
+impl core::fmt::Debug for relay::threads::ThreadsEndpoints
+pub fn relay::threads::ThreadsEndpoints::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::ThreadsEndpoints
+impl core::marker::Freeze for relay::threads::ThreadsEndpoints
+impl core::marker::Send for relay::threads::ThreadsEndpoints
+impl core::marker::Sync for relay::threads::ThreadsEndpoints
+impl core::marker::Unpin for relay::threads::ThreadsEndpoints
+impl core::marker::UnsafeUnpin for relay::threads::ThreadsEndpoints
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::ThreadsEndpoints
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::ThreadsEndpoints
+impl<T, U> core::convert::Into<U> for relay::threads::ThreadsEndpoints where U: core::convert::From<T>
+pub fn relay::threads::ThreadsEndpoints::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::ThreadsEndpoints where U: core::convert::Into<T>
+pub type relay::threads::ThreadsEndpoints::Error = core::convert::Infallible
+pub fn relay::threads::ThreadsEndpoints::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::ThreadsEndpoints where U: core::convert::TryFrom<T>
+pub type relay::threads::ThreadsEndpoints::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::ThreadsEndpoints::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::ThreadsEndpoints where T: core::clone::Clone
+pub type relay::threads::ThreadsEndpoints::Owned = T
+pub fn relay::threads::ThreadsEndpoints::clone_into(&self, &mut T)
+pub fn relay::threads::ThreadsEndpoints::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::ThreadsEndpoints where T: 'static + ?core::marker::Sized
+pub fn relay::threads::ThreadsEndpoints::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::ThreadsEndpoints where T: ?core::marker::Sized
+pub fn relay::threads::ThreadsEndpoints::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::ThreadsEndpoints where T: ?core::marker::Sized
+pub fn relay::threads::ThreadsEndpoints::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::ThreadsEndpoints where T: core::clone::Clone
+pub unsafe fn relay::threads::ThreadsEndpoints::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::ThreadsEndpoints
+pub fn relay::threads::ThreadsEndpoints::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::ThreadsEndpoints
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::ThreadsEndpoints where T: ?core::marker::Sized
+pub fn relay::threads::ThreadsEndpoints::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::ThreadsEndpoints::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::ThreadsEndpoints
+impl<T> tracing::instrument::WithSubscriber for relay::threads::ThreadsEndpoints
+impl<T> typenum::type_operators::Same for relay::threads::ThreadsEndpoints
+pub type relay::threads::ThreadsEndpoints::Output = T
+pub struct relay::threads::ThreadsPost
+pub relay::threads::ThreadsPost::link_attachment: core::option::Option<alloc::string::String>
+pub relay::threads::ThreadsPost::media: alloc::vec::Vec<relay::threads::publish::ThreadsMedia>
+pub relay::threads::ThreadsPost::quote_post_id: core::option::Option<alloc::string::String>
+pub relay::threads::ThreadsPost::reply_control: core::option::Option<relay::threads::publish::ReplyControl>
+pub relay::threads::ThreadsPost::reply_to_id: core::option::Option<alloc::string::String>
+pub relay::threads::ThreadsPost::text: alloc::string::String
+pub relay::threads::ThreadsPost::topic_tag: core::option::Option<alloc::string::String>
+impl relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::text(&str) -> relay::threads::publish::ThreadsPost
+impl core::clone::Clone for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::clone(&self) -> relay::threads::publish::ThreadsPost
+impl core::cmp::Eq for relay::threads::publish::ThreadsPost
+impl core::cmp::PartialEq for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::eq(&self, &relay::threads::publish::ThreadsPost) -> bool
+impl core::default::Default for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::default() -> relay::threads::publish::ThreadsPost
+impl core::fmt::Debug for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::publish::ThreadsPost
+impl core::marker::Freeze for relay::threads::publish::ThreadsPost
+impl core::marker::Send for relay::threads::publish::ThreadsPost
+impl core::marker::Sync for relay::threads::publish::ThreadsPost
+impl core::marker::Unpin for relay::threads::publish::ThreadsPost
+impl core::marker::UnsafeUnpin for relay::threads::publish::ThreadsPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::publish::ThreadsPost
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::publish::ThreadsPost
+impl<T, U> core::convert::Into<U> for relay::threads::publish::ThreadsPost where U: core::convert::From<T>
+pub fn relay::threads::publish::ThreadsPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::publish::ThreadsPost where U: core::convert::Into<T>
+pub type relay::threads::publish::ThreadsPost::Error = core::convert::Infallible
+pub fn relay::threads::publish::ThreadsPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::publish::ThreadsPost where U: core::convert::TryFrom<T>
+pub type relay::threads::publish::ThreadsPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::publish::ThreadsPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::publish::ThreadsPost where T: core::clone::Clone
+pub type relay::threads::publish::ThreadsPost::Owned = T
+pub fn relay::threads::publish::ThreadsPost::clone_into(&self, &mut T)
+pub fn relay::threads::publish::ThreadsPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::publish::ThreadsPost where T: 'static + ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::publish::ThreadsPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::publish::ThreadsPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::publish::ThreadsPost where T: core::clone::Clone
+pub unsafe fn relay::threads::publish::ThreadsPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::publish::ThreadsPost
+pub fn relay::threads::publish::ThreadsPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::publish::ThreadsPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::publish::ThreadsPost where T: ?core::marker::Sized
+pub fn relay::threads::publish::ThreadsPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::publish::ThreadsPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::publish::ThreadsPost
+impl<T> tracing::instrument::WithSubscriber for relay::threads::publish::ThreadsPost
+impl<T> typenum::type_operators::Same for relay::threads::publish::ThreadsPost
+pub type relay::threads::publish::ThreadsPost::Output = T
+#[non_exhaustive] pub struct relay::threads::ThreadsPostInfo
+pub relay::threads::ThreadsPostInfo::id: alloc::string::String
+pub relay::threads::ThreadsPostInfo::media_type: alloc::string::String
+pub relay::threads::ThreadsPostInfo::permalink: core::option::Option<alloc::string::String>
+pub relay::threads::ThreadsPostInfo::text: alloc::string::String
+pub relay::threads::ThreadsPostInfo::timestamp: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::clone(&self) -> relay::threads::read::ThreadsPostInfo
+impl core::cmp::Eq for relay::threads::read::ThreadsPostInfo
+impl core::cmp::PartialEq for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::eq(&self, &relay::threads::read::ThreadsPostInfo) -> bool
+impl core::fmt::Debug for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::threads::read::ThreadsPostInfo
+impl core::marker::Freeze for relay::threads::read::ThreadsPostInfo
+impl core::marker::Send for relay::threads::read::ThreadsPostInfo
+impl core::marker::Sync for relay::threads::read::ThreadsPostInfo
+impl core::marker::Unpin for relay::threads::read::ThreadsPostInfo
+impl core::marker::UnsafeUnpin for relay::threads::read::ThreadsPostInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::threads::read::ThreadsPostInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::threads::read::ThreadsPostInfo
+impl<T, U> core::convert::Into<U> for relay::threads::read::ThreadsPostInfo where U: core::convert::From<T>
+pub fn relay::threads::read::ThreadsPostInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::read::ThreadsPostInfo where U: core::convert::Into<T>
+pub type relay::threads::read::ThreadsPostInfo::Error = core::convert::Infallible
+pub fn relay::threads::read::ThreadsPostInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::read::ThreadsPostInfo where U: core::convert::TryFrom<T>
+pub type relay::threads::read::ThreadsPostInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::read::ThreadsPostInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::read::ThreadsPostInfo where T: core::clone::Clone
+pub type relay::threads::read::ThreadsPostInfo::Owned = T
+pub fn relay::threads::read::ThreadsPostInfo::clone_into(&self, &mut T)
+pub fn relay::threads::read::ThreadsPostInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::read::ThreadsPostInfo where T: 'static + ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::read::ThreadsPostInfo where T: ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::read::ThreadsPostInfo where T: ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::read::ThreadsPostInfo where T: core::clone::Clone
+pub unsafe fn relay::threads::read::ThreadsPostInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::read::ThreadsPostInfo
+pub fn relay::threads::read::ThreadsPostInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::read::ThreadsPostInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::read::ThreadsPostInfo where T: ?core::marker::Sized
+pub fn relay::threads::read::ThreadsPostInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::read::ThreadsPostInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::read::ThreadsPostInfo
+impl<T> tracing::instrument::WithSubscriber for relay::threads::read::ThreadsPostInfo
+impl<T> typenum::type_operators::Same for relay::threads::read::ThreadsPostInfo
+pub type relay::threads::read::ThreadsPostInfo::Output = T
+pub struct relay::threads::ThreadsRefresher
+impl core::clone::Clone for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::clone(&self) -> relay::threads::oauth::ThreadsRefresher
+impl core::fmt::Debug for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl relay::token::Refresher for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Freeze for relay::threads::oauth::ThreadsRefresher
+impl core::marker::Send for relay::threads::oauth::ThreadsRefresher
+impl core::marker::Sync for relay::threads::oauth::ThreadsRefresher
+impl core::marker::Unpin for relay::threads::oauth::ThreadsRefresher
+impl core::marker::UnsafeUnpin for relay::threads::oauth::ThreadsRefresher
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::threads::oauth::ThreadsRefresher
+impl !core::panic::unwind_safe::UnwindSafe for relay::threads::oauth::ThreadsRefresher
+impl<T, U> core::convert::Into<U> for relay::threads::oauth::ThreadsRefresher where U: core::convert::From<T>
+pub fn relay::threads::oauth::ThreadsRefresher::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::threads::oauth::ThreadsRefresher where U: core::convert::Into<T>
+pub type relay::threads::oauth::ThreadsRefresher::Error = core::convert::Infallible
+pub fn relay::threads::oauth::ThreadsRefresher::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::threads::oauth::ThreadsRefresher where U: core::convert::TryFrom<T>
+pub type relay::threads::oauth::ThreadsRefresher::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::threads::oauth::ThreadsRefresher::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::threads::oauth::ThreadsRefresher where T: core::clone::Clone
+pub type relay::threads::oauth::ThreadsRefresher::Owned = T
+pub fn relay::threads::oauth::ThreadsRefresher::clone_into(&self, &mut T)
+pub fn relay::threads::oauth::ThreadsRefresher::to_owned(&self) -> T
+impl<T> core::any::Any for relay::threads::oauth::ThreadsRefresher where T: 'static + ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::threads::oauth::ThreadsRefresher where T: ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::threads::oauth::ThreadsRefresher where T: ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::threads::oauth::ThreadsRefresher where T: core::clone::Clone
+pub unsafe fn relay::threads::oauth::ThreadsRefresher::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::threads::oauth::ThreadsRefresher
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::threads::oauth::ThreadsRefresher where T: ?core::marker::Sized
+pub fn relay::threads::oauth::ThreadsRefresher::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::threads::oauth::ThreadsRefresher::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::threads::oauth::ThreadsRefresher
+impl<T> tracing::instrument::WithSubscriber for relay::threads::oauth::ThreadsRefresher
+impl<T> typenum::type_operators::Same for relay::threads::oauth::ThreadsRefresher
+pub type relay::threads::oauth::ThreadsRefresher::Output = T
+pub const relay::threads::LINK_LIMIT: usize
+pub const relay::threads::MAX_CAROUSEL_ITEMS: usize
+pub const relay::threads::PLATFORM: &str
+pub const relay::threads::SCOPES: [&str; 5]
+pub const relay::threads::SCOPE_BASIC: &str
+pub const relay::threads::SCOPE_CONTENT_PUBLISH: &str
+pub const relay::threads::SCOPE_MANAGE_INSIGHTS: &str
+pub const relay::threads::SCOPE_MANAGE_REPLIES: &str
+pub const relay::threads::SCOPE_READ_REPLIES: &str
+pub const relay::threads::TEXT_MAX_CHARS: usize
+pub const relay::threads::TOPIC_TAG_MAX_CHARS: usize
+pub fn relay::threads::check_post(&relay::threads::publish::ThreadsPost) -> core::result::Result<(), relay::error::SdkError>
+pub fn relay::threads::rules() -> relay::rules::PlatformRules
+pub fn relay::threads::topic_tag_problem(&str) -> core::option::Option<&'static str>
 pub mod relay::tiktok
 pub mod relay::tiktok::creator
 pub struct relay::tiktok::creator::CreatorInfo
@@ -5831,6 +7400,8 @@ impl relay::token::Refresher for relay::bluesky::session::BlueskyRefresher
 pub fn relay::bluesky::session::BlueskyRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 impl relay::token::Refresher for relay::oauth::OAuthRefresher
 pub fn relay::oauth::OAuthRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl relay::token::Refresher for relay::threads::oauth::ThreadsRefresher
+pub fn relay::threads::oauth::ThreadsRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 pub trait relay::token::TokenStore: core::marker::Send + core::marker::Sync
 pub fn relay::token::TokenStore::claim_refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey, i64, core::time::Duration) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<relay::token::Claim, relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 pub fn relay::token::TokenStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<relay::token::StoredCredential>, relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait

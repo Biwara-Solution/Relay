@@ -3,6 +3,18 @@
 Changes since `main` (commit cbb48cd). Relay is 0.1.0 with one consumer, so breaking changes are made
 in place; each one is listed here. Nothing is released or tagged yet.
 
+## Added since the first live round (2026-11-20)
+
+- `threads`: a Threads client. OAuth with the two-step code exchange (a one-hour token traded for a
+  60-day one) and a self-refreshing token (`Threads::refresher`, for the `TokenManager`); publishing
+  through a container (`publish`, `create_container`, `container_status`, `publish_container`,
+  `wait_until_ready`; a carousel of 2 to 20 items; reply control, topic tag, link card, quote); media
+  is passed as a public URL; reading a post, the newest posts, the daily limits
+  (`publishing_limit`), the numbers of a post, deleting a post; local checks (`check_post`, `rules`).
+  An unknown outcome of the publish carries the container (`PublishFailure::container_id`).
+- `meta`: the Graph API error reader shared by the Meta platforms.
+- `docs/design/meta-platforms.md`: findings and the design for Instagram and WhatsApp.
+- A live test for Threads (`RELAY_LIVE_THREADS_ACCESS_TOKEN`).
 ## Breaking changes
 
 - `TokenStore::require_reauth(account, code, expected_revision)` takes the revision the refusal was
