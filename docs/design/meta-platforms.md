@@ -269,6 +269,24 @@ Open points that only a live run settles, and the choices made meanwhile:
 - the exact shape of `status` on an `ERROR` container (a subcode is searched for in the text);
 - story and reel insights, which differ from feed insights (the full set falls back to the common one).
 
-The live test publishes a **story** because Instagram has no call to delete a published media: a
+The live test publishes a **story** because this client has no delete call (the Instagram permission list names instagram_manage_contents, \
 story expires by itself after 24 hours. It needs a public JPEG URL, a professional public account that
 is a tester of the app, and an Instagram Login token.
+
+### 11.1 What the Meta dashboard showed when the Instagram use case was added (2026-11-20)
+
+Adding "Manage messaging & content on Instagram" to the test app (created with the Threads use case)
+worked without a conflict. For a **new** app the dashboard offers only **"API setup with Unified login"**
+and **"API setup with Facebook login"**. There is no "API setup with Instagram login" page, so the
+Instagram Login model that `src/instagram/` is built on (`graph.instagram.com`, an Instagram app id,
+the `instagram_business_*` scopes) has no visible setup here, although the use case's permission list
+does contain those `instagram_business_*` permissions next to the `instagram_*` ones.
+
+- **Unified login needs a business portfolio** ("Business portfolio selection is mandatory to use the
+  Instagram API setup with Unified login").
+- The overview page lists Unified Login as the model recommended for new integrations: host
+  `graph.facebook.com`, a Business Integration System User token, `instagram_*` permission names.
+
+So the client may need a Unified Login variant (another host, token and scope set), or the Instagram
+Login page has to be found. Decide after a business portfolio exists and the Unified login setup page
+has been read. `instagram_manage_contents` (delete posts) exists for the Facebook Login model.

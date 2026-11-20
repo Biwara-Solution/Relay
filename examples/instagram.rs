@@ -2,7 +2,7 @@
 //!
 //! OFFLINE STUB by default: see `common/mod.rs`. Run with `cargo run --example instagram`.
 //! Instagram fetches media from a public URL, so the online path needs `RELAY_EXAMPLE_IMAGE_URL`
-//! (a public JPEG). It posts a **story**, which expires by itself: Instagram has no call to delete
+//! (a public JPEG). It posts a **story**, which expires by itself: this client has no call to delete
 //! a published media.
 
 #[path = "common/mod.rs"]

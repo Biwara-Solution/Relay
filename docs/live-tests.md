@@ -16,7 +16,7 @@ read from the repository and nothing is written to it except under `target/`.
 | TikTok | `tiktok_self_only_upload_then_status` | a small MP4, `SELF_ONLY` | TikTok has no delete call: delete the post by hand |
 | LinkedIn | `linkedin_text_post_state_metrics_then_delete` | a short text, PUBLIC for a few seconds (LinkedIn has no private member post) | deletes the post |
 | Bluesky | `bluesky_post_read_metrics_repost_twice_then_delete` | a short text with a hashtag, and a repost twice (the second must find the first) | deletes the post and the repost |
-| Instagram | `instagram_story_container_limit_metrics_publish_twice` | a **story** from a public JPEG URL (Instagram has no delete call; a story expires after 24 hours), then the same container published a second time | nothing to delete: the story expires by itself |
+| Instagram | `instagram_story_container_limit_metrics_publish_twice` | a **story** from a public JPEG URL (this client has no delete call; a story expires after 24 hours), then the same container published a second time | nothing to delete: the story expires by itself |
 | Threads | `threads_text_post_container_limits_metrics_publish_twice_then_delete` | a short text with a topic tag, then the same container published a second time (the documentation does not say what happens: the run records it) | deletes every post it made (needs `threads_delete`; delete by hand if the call is refused) |
 
 ## Environment
