@@ -12,6 +12,7 @@ mod oauth;
 mod publish;
 mod read;
 mod rules_check;
+mod unified;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;

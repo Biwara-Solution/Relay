@@ -290,3 +290,7 @@ does contain those `instagram_business_*` permissions next to the `instagram_*` 
 So the client may need a Unified Login variant (another host, token and scope set), or the Instagram
 Login page has to be found. Decide after a business portfolio exists and the Unified login setup page
 has been read. `instagram_manage_contents` (delete posts) exists for the Facebook Login model.
+
+### 11.2 Unified login variant (2026-11-20)
+
+Meta states that the Instagram Login setup is not available for newer apps; the app can only use Unified login (Facebook Login for Business, a system-user token that never expires, `instagram_*` scopes, graph.facebook.com). The client gained `InstagramEndpoints::unified()`, `UNIFIED_SCOPES`, `discover_account` and `connected_accounts`; the container, status, publish, read and insights calls are unchanged. There is no code exchange or refresh for it: the system-user token is generated in the dashboard. Not verified live: whether the insights metrics, `content_publishing_limit` and the error subcodes answer the same on the Facebook host.

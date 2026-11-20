@@ -1,6 +1,3 @@
-# Public API of relay 0.1.0, generated with cargo-public-api (rustdoc JSON).
-# Regenerate: RUSTC_BOOTSTRAP=1 RUSTDOCFLAGS="-Z unstable-options --output-format json" cargo doc --lib --no-deps --locked
-#             cargo public-api --rustdoc-json target/doc/relay.json
 pub mod relay
 pub mod relay::bluesky
 pub mod relay::bluesky::blob
@@ -2277,6 +2274,7 @@ pub const relay::instagram::oauth::SCOPE_BASIC: &str
 pub const relay::instagram::oauth::SCOPE_CONTENT_PUBLISH: &str
 pub const relay::instagram::oauth::SCOPE_MANAGE_COMMENTS: &str
 pub const relay::instagram::oauth::SCOPE_MANAGE_INSIGHTS: &str
+pub const relay::instagram::oauth::UNIFIED_SCOPES: [&str; 5]
 pub fn relay::instagram::oauth::spec(&relay::instagram::InstagramEndpoints) -> relay::oauth::OAuthSpec
 pub mod relay::instagram::publish
 pub enum relay::instagram::publish::CarouselItem
@@ -3411,7 +3409,9 @@ pub type relay::instagram::oauth::DiscoveredAccount::Output = T
 pub struct relay::instagram::Instagram
 impl relay::instagram::Instagram
 pub fn relay::instagram::Instagram::authorize_url(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<alloc::string::String, relay::error::SdkError>
+pub async fn relay::instagram::Instagram::connected_accounts(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<alloc::vec::Vec<relay::instagram::oauth::DiscoveredAccount>, relay::error::SdkError>
 pub async fn relay::instagram::Instagram::discover(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::instagram::oauth::DiscoveredAccount, relay::error::SdkError>
+pub async fn relay::instagram::Instagram::discover_account(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::instagram::oauth::DiscoveredAccount, relay::error::SdkError>
 pub async fn relay::instagram::Instagram::exchange_code(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
 pub fn relay::instagram::Instagram::refresher(&self) -> relay::instagram::oauth::InstagramRefresher
 pub fn relay::instagram::Instagram::spec(&self) -> relay::oauth::OAuthSpec
@@ -3480,6 +3480,7 @@ pub relay::instagram::InstagramEndpoints::version: alloc::string::String
 impl relay::instagram::InstagramEndpoints
 pub fn relay::instagram::InstagramEndpoints::at(&str) -> relay::instagram::InstagramEndpoints
 pub fn relay::instagram::InstagramEndpoints::production() -> relay::instagram::InstagramEndpoints
+pub fn relay::instagram::InstagramEndpoints::unified() -> relay::instagram::InstagramEndpoints
 impl core::clone::Clone for relay::instagram::InstagramEndpoints
 pub fn relay::instagram::InstagramEndpoints::clone(&self) -> relay::instagram::InstagramEndpoints
 impl core::cmp::Eq for relay::instagram::InstagramEndpoints
@@ -4036,6 +4037,7 @@ pub const relay::instagram::SCOPE_BASIC: &str
 pub const relay::instagram::SCOPE_CONTENT_PUBLISH: &str
 pub const relay::instagram::SCOPE_MANAGE_COMMENTS: &str
 pub const relay::instagram::SCOPE_MANAGE_INSIGHTS: &str
+pub const relay::instagram::UNIFIED_SCOPES: [&str; 5]
 pub trait relay::instagram::ContainerSink: core::marker::Send + core::marker::Sync
 pub fn relay::instagram::ContainerSink::container_made<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::instagram::publish::ContainerRecord) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), relay::instagram::publish::SinkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 impl relay::instagram::publish::ContainerSink for relay::instagram::publish::NoSink

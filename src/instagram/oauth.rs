@@ -51,6 +51,17 @@ pub const SCOPES: [&str; 4] = [
     SCOPE_MANAGE_INSIGHTS,
 ];
 
+/// The permissions of **Unified login** (the Facebook-style names), for the configuration of the
+/// Facebook Login for Business setup. `pages_show_list` lets [`Instagram::connected_accounts`] list
+/// the Pages and their Instagram accounts. The Instagram Login scopes above do not apply there.
+pub const UNIFIED_SCOPES: [&str; 5] = [
+    "instagram_basic",
+    "instagram_content_publish",
+    "instagram_manage_comments",
+    "instagram_manage_insights",
+    "pages_show_list",
+];
+
 /// A profile found by [`Instagram::discover`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiscoveredAccount {
@@ -254,6 +265,100 @@ impl Instagram {
             account_type: text("account_type"),
             name: text("name"),
         })
+    }
+
+    /// The profile of the Instagram account `ig_user_id` through a Unified-login token:
+    /// `GET /{ig_user_id}?fields=id,username,name` (the `account_type` field belongs to Instagram
+    /// Login and is left empty). Works with a system-user token, which names no account itself.
+    pub async fn discover_account(
+        &self,
+        access: &Secret<String>,
+        ig_user_id: &str,
+    ) -> Result<DiscoveredAccount, SdkError> {
+        let answer = self
+            .http
+            .request(
+                PLATFORM,
+                Phase::Read,
+                reqwest::Method::GET,
+                &self.versioned(&format!("/{ig_user_id}")),
+            )
+            .secret(access.expose())
+            .query(&[
+                ("fields", "id,username,name"),
+                ("access_token", access.expose().as_str()),
+            ])
+            .send(errors::read_error)
+            .await?;
+        let value: Value = answer.json()?;
+        let Some(id) = id_text(&value, "id") else {
+            return Err(answer.malformed("profile_malformed", "the profile has no id"));
+        };
+        let text = |key: &str| {
+            value
+                .get(key)
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_string()
+        };
+        Ok(DiscoveredAccount {
+            id,
+            username: text("username"),
+            account_type: String::new(),
+            name: text("name"),
+        })
+    }
+
+    /// The Instagram accounts reachable through the Pages of a Unified-login token:
+    /// `GET /me/accounts?fields=instagram_business_account{id,username,name}`. A Page with no linked
+    /// Instagram account is skipped. Only the first page of the answer is read (100 Pages).
+    pub async fn connected_accounts(
+        &self,
+        access: &Secret<String>,
+    ) -> Result<Vec<DiscoveredAccount>, SdkError> {
+        let answer = self
+            .http
+            .request(
+                PLATFORM,
+                Phase::Read,
+                reqwest::Method::GET,
+                &self.versioned("/me/accounts"),
+            )
+            .secret(access.expose())
+            .query(&[
+                ("fields", "instagram_business_account{id,username,name}"),
+                ("limit", "100"),
+                ("access_token", access.expose().as_str()),
+            ])
+            .send(errors::read_error)
+            .await?;
+        let value: Value = answer.json()?;
+        let Some(pages) = value.get("data").and_then(Value::as_array) else {
+            return Err(answer.malformed("accounts_malformed", "the Pages answer has no data list"));
+        };
+        let mut found = Vec::new();
+        for page in pages {
+            let Some(account) = page.get("instagram_business_account") else {
+                continue;
+            };
+            let Some(id) = id_text(account, "id") else {
+                continue;
+            };
+            let text = |key: &str| {
+                account
+                    .get(key)
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_string()
+            };
+            found.push(DiscoveredAccount {
+                id,
+                username: text("username"),
+                account_type: String::new(),
+                name: text("name"),
+            });
+        }
+        Ok(found)
     }
 }
 

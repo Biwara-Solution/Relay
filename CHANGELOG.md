@@ -5,6 +5,8 @@ in place; each one is listed here. Nothing is released or tagged yet.
 
 ## Added since the first live round (2026-11-20)
 
+- `instagram`: Unified login (the only model a newer Meta app can use): `InstagramEndpoints::unified()` (graph.facebook.com), `UNIFIED_SCOPES`, `discover_account` (profile by Instagram user id) and `connected_accounts` (accounts reached through the Pages of the token). Publishing, reading and the numbers are the same calls. Not verified live.
+
 - `threads`: a Threads client. OAuth with the two-step code exchange (a one-hour token traded for a
   60-day one) and a self-refreshing token (`Threads::refresher`, for the `TokenManager`); publishing
   through a container (`publish`, `create_container`, `container_status`, `publish_container`,

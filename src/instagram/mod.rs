@@ -36,7 +36,7 @@ use crate::http::Http;
 
 pub use oauth::{
     DiscoveredAccount, InstagramRefresher, SCOPE_BASIC, SCOPE_CONTENT_PUBLISH,
-    SCOPE_MANAGE_COMMENTS, SCOPE_MANAGE_INSIGHTS, SCOPES,
+    SCOPE_MANAGE_COMMENTS, SCOPE_MANAGE_INSIGHTS, SCOPES, UNIFIED_SCOPES,
 };
 pub use publish::{
     CarouselItem, ContainerId, ContainerRecord, ContainerSink, ContainerStatus, InstagramKind,
@@ -69,6 +69,24 @@ impl InstagramEndpoints {
             authorize_url: "https://www.instagram.com/oauth/authorize".to_string(),
             token_url: "https://api.instagram.com/oauth/access_token".to_string(),
             api_base: "https://graph.instagram.com".to_string(),
+            version: "v27.0".to_string(),
+        }
+    }
+
+    /// The endpoints of **Unified login** (Facebook Login for Business), the only model a newer Meta
+    /// app can use ("API setup with Instagram login is not available for newer apps", Meta's
+    /// dashboard, 20 Nov 2026). The Graph host is `graph.facebook.com`; the token is a Facebook one,
+    /// usually a system-user token that never expires (so there is nothing to refresh: do not hand
+    /// [`Instagram::refresher`] to a token manager). The Instagram user id is not in the token: read
+    /// it with [`Instagram::connected_accounts`] or [`Instagram::discover_account`]. Publishing,
+    /// reading and the numbers are the same calls as with Instagram Login. Use [`UNIFIED_SCOPES`].
+    ///
+    /// Not verified live: see `docs/design/meta-platforms.md`.
+    pub fn unified() -> InstagramEndpoints {
+        InstagramEndpoints {
+            authorize_url: "https://www.facebook.com/v27.0/dialog/oauth".to_string(),
+            token_url: "https://graph.facebook.com/v27.0/oauth/access_token".to_string(),
+            api_base: "https://graph.facebook.com".to_string(),
             version: "v27.0".to_string(),
         }
     }
