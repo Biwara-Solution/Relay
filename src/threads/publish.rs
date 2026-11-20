@@ -35,7 +35,6 @@
 //! [`PublishFailure::container_id`] carries the container for that.
 
 use std::fmt;
-use std::time::Duration;
 
 use reqwest::Method;
 use serde_json::Value;
@@ -161,23 +160,7 @@ pub enum ContainerStatus {
     Unknown { word: String },
 }
 
-/// How long a publish waits for the container (T7 advises about once a minute for five minutes).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct PublishWait {
-    /// The pause between two status calls.
-    pub interval: Duration,
-    /// How many status calls at most.
-    pub max_polls: u32,
-}
-
-impl Default for PublishWait {
-    fn default() -> PublishWait {
-        PublishWait {
-            interval: Duration::from_secs(15),
-            max_polls: 20,
-        }
-    }
-}
+pub use crate::meta::PublishWait;
 
 /// A post that was made.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -23,7 +23,14 @@ in place; each one is listed here. Nothing is released or tagged yet.
   `list_conversation`, `list_pending_replies`), `hide_reply`, `approve_reply`; account insights
   (`fetch_account_metrics`: views, likes, replies, reposts, quotes, link clicks, followers).
 - `meta::webhook`: the Meta webhook handshake (`verify_challenge`) and signature check
-  (`verify_signature`, HMAC-SHA256 of the raw body under the app secret, constant time).- `meta`: the Graph API error reader shared by the Meta platforms.
+  (`verify_signature`, HMAC-SHA256 of the raw body under the app secret, constant time).- `instagram`: an Instagram client (Instagram API with Instagram Login), tested against a local fake
+  only. OAuth with the two-step code exchange and a self-refreshing 60-day token (`refresher`);
+  publishing an image, a reel, a story or a carousel through a container (`publish`, `publish_saved`
+  with the same save hook as Threads, `create_container`, `container_status`, `publish_container`,
+  `wait_until_ready`); reading a media and the newest media, the publishing limit
+  (`publishing_limit`, read and never assumed) and the numbers of a post; the error table of the
+  publishing subcodes (retry the same container, make a new one, or stop). `meta::PublishWait` is
+  shared with Threads (`threads::PublishWait` is the same type).- `meta`: the Graph API error reader shared by the Meta platforms.
 - `docs/design/meta-platforms.md`: findings and the design for Instagram and WhatsApp.
 - A live test for Threads (`RELAY_LIVE_THREADS_ACCESS_TOKEN`).
 ## Breaking changes

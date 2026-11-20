@@ -1,6 +1,6 @@
 # Relay
 
-Reusable platform clients for **YouTube, TikTok, LinkedIn, Bluesky and Threads**, extracted from the
+Reusable platform clients for **YouTube, TikTok, LinkedIn, Bluesky, Threads and Instagram**, extracted from the
 Social-Network service so any application can post, read results and manage connections the same way.
 
 Relay is a leaf crate: it knows nothing of a database, a queue or a web framework. The caller supplies
@@ -16,7 +16,7 @@ and Relay returns typed results and `relay::SdkError`s that say what a failure p
 
 | Module | What it does |
 |---|---|
-| `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules (Threads takes media by public URL; Instagram and WhatsApp are designed in `docs/design/meta-platforms.md`) |
+| `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules (Threads and Instagram take media by public URL; WhatsApp is designed in `docs/design/meta-platforms.md`) |
 | `oauth`, `token` | PKCE sign-in, token refresh with a store you provide |
 | `http` | one HTTP core: retries, redaction of secrets, a stable user agent (`relay/<version>`) |
 | `error` | error classes with a `Phase` and a `Hint`, so a retry never double-posts |

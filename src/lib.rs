@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! Reusable platform clients for YouTube, TikTok, LinkedIn, Bluesky and Threads.
+//! Reusable platform clients for YouTube, TikTok, LinkedIn, Bluesky, Threads and Instagram.
 //!
 //! This crate is a leaf: it knows nothing of the service, its database or its queues. A caller
 //! supplies a `reqwest` client (through [`http::Http`]), a [`media::MediaSource`] and a
@@ -30,6 +30,7 @@ pub mod clock;
 pub mod error;
 pub mod http;
 pub mod imaging;
+pub mod instagram;
 pub mod linkedin;
 pub mod media;
 pub mod meta;

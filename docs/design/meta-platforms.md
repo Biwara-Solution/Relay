@@ -253,3 +253,22 @@ What was added to close the gap with other social SDKs, Threads first:
 - **Next:** Instagram (Instagram Login, containers, reels, stories, carousels, insights), then
   WhatsApp (send, templates, webhook parse), then Facebook Pages and the other platforms in the
   order the service needs them.
+
+## 11. Instagram: built, not yet checked live (2026-11-20)
+
+`src/instagram/` follows Threads (Instagram Login, `graph.instagram.com`, v27.0): OAuth with the
+two-step exchange and the self-refreshing token, containers for an image, a reel, a story and a
+carousel, the wait, the save hook, the limit read, the numbers. 42 tests against a local fake.
+
+Open points that only a live run settles, and the choices made meanwhile:
+- the **carousel size** (the pages say 10 and 20): 10 is used;
+- the **daily limit** (50 or 100): it is read from `content_publishing_limit`, never kept;
+- **a second `media_publish` of one container**: not tried, so the client never does it and the notes
+  tell the caller not to until the live test has answered;
+- whether the retry subcodes arrive with an HTTP 4xx (the class is corrected after the call) or 5xx;
+- the exact shape of `status` on an `ERROR` container (a subcode is searched for in the text);
+- story and reel insights, which differ from feed insights (the full set falls back to the common one).
+
+The live test publishes a **story** because Instagram has no call to delete a published media: a
+story expires by itself after 24 hours. It needs a public JPEG URL, a professional public account that
+is a tester of the app, and an Instagram Login token.

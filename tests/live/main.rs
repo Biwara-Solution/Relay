@@ -21,6 +21,7 @@
 mod bluesky;
 mod common;
 mod findings;
+mod instagram;
 mod linkedin;
 #[path = "recorder.rs"]
 mod recorder;

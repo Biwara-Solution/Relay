@@ -34,10 +34,31 @@
 
 pub mod webhook;
 
+use std::time::Duration;
+
 use serde_json::Value;
 
 use crate::error::Hint;
 use crate::http::ApiError;
+
+/// How long a publish waits for its container (Threads and Instagram both advise asking about once a
+/// minute for five minutes).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PublishWait {
+    /// The pause between two status calls.
+    pub interval: Duration,
+    /// How many status calls at most.
+    pub max_polls: u32,
+}
+
+impl Default for PublishWait {
+    fn default() -> PublishWait {
+        PublishWait {
+            interval: Duration::from_secs(15),
+            max_polls: 20,
+        }
+    }
+}
 
 /// The codes of an expired or revoked credential.
 const AUTH_EXPIRED_CODES: [i64; 2] = [190, 102];
