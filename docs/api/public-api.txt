@@ -1359,6 +1359,1113 @@ pub const relay::error::MESSAGE_LIMIT: usize
 pub fn relay::error::classify(relay::error::Phase, relay::error::Seen) -> relay::error::ErrorClass
 pub fn relay::error::redact(&str, &[&str]) -> alloc::string::String
 pub fn relay::error::snake_case(&str) -> alloc::string::String
+pub mod relay::facebook
+pub mod relay::facebook::errors
+pub fn relay::facebook::errors::read_error(u16, &[u8]) -> relay::http::ApiError
+pub fn relay::facebook::errors::subcode_of(&str) -> core::option::Option<i64>
+pub mod relay::facebook::pages
+pub struct relay::facebook::pages::FacebookPage
+pub relay::facebook::pages::FacebookPage::access_token: relay::secret::Secret<alloc::string::String>
+pub relay::facebook::pages::FacebookPage::category: alloc::string::String
+pub relay::facebook::pages::FacebookPage::id: alloc::string::String
+pub relay::facebook::pages::FacebookPage::name: alloc::string::String
+pub relay::facebook::pages::FacebookPage::tasks: alloc::vec::Vec<alloc::string::String>
+impl relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::can(&self, &str) -> bool
+impl core::clone::Clone for relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::clone(&self) -> relay::facebook::pages::FacebookPage
+impl core::fmt::Debug for relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for relay::facebook::pages::FacebookPage
+impl core::marker::Send for relay::facebook::pages::FacebookPage
+impl core::marker::Sync for relay::facebook::pages::FacebookPage
+impl core::marker::Unpin for relay::facebook::pages::FacebookPage
+impl core::marker::UnsafeUnpin for relay::facebook::pages::FacebookPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::pages::FacebookPage
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::pages::FacebookPage
+impl<T, U> core::convert::Into<U> for relay::facebook::pages::FacebookPage where U: core::convert::From<T>
+pub fn relay::facebook::pages::FacebookPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::pages::FacebookPage where U: core::convert::Into<T>
+pub type relay::facebook::pages::FacebookPage::Error = core::convert::Infallible
+pub fn relay::facebook::pages::FacebookPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::pages::FacebookPage where U: core::convert::TryFrom<T>
+pub type relay::facebook::pages::FacebookPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::pages::FacebookPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::pages::FacebookPage where T: core::clone::Clone
+pub type relay::facebook::pages::FacebookPage::Owned = T
+pub fn relay::facebook::pages::FacebookPage::clone_into(&self, &mut T)
+pub fn relay::facebook::pages::FacebookPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::pages::FacebookPage where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::pages::FacebookPage where T: ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::pages::FacebookPage where T: ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::pages::FacebookPage where T: core::clone::Clone
+pub unsafe fn relay::facebook::pages::FacebookPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::pages::FacebookPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::pages::FacebookPage where T: ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::pages::FacebookPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::pages::FacebookPage
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::pages::FacebookPage
+impl<T> typenum::type_operators::Same for relay::facebook::pages::FacebookPage
+pub type relay::facebook::pages::FacebookPage::Output = T
+pub mod relay::facebook::publish
+pub enum relay::facebook::publish::FacebookContent
+pub relay::facebook::publish::FacebookContent::Photo
+pub relay::facebook::publish::FacebookContent::Photo::caption: alloc::string::String
+pub relay::facebook::publish::FacebookContent::Photo::url: alloc::string::String
+pub relay::facebook::publish::FacebookContent::Photos
+pub relay::facebook::publish::FacebookContent::Photos::message: alloc::string::String
+pub relay::facebook::publish::FacebookContent::Photos::urls: alloc::vec::Vec<alloc::string::String>
+pub relay::facebook::publish::FacebookContent::Text
+pub relay::facebook::publish::FacebookContent::Text::link: core::option::Option<alloc::string::String>
+pub relay::facebook::publish::FacebookContent::Text::message: alloc::string::String
+pub relay::facebook::publish::FacebookContent::Video
+pub relay::facebook::publish::FacebookContent::Video::description: alloc::string::String
+pub relay::facebook::publish::FacebookContent::Video::title: alloc::string::String
+pub relay::facebook::publish::FacebookContent::Video::url: alloc::string::String
+impl core::clone::Clone for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::clone(&self) -> relay::facebook::publish::FacebookContent
+impl core::cmp::Eq for relay::facebook::publish::FacebookContent
+impl core::cmp::PartialEq for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::eq(&self, &relay::facebook::publish::FacebookContent) -> bool
+impl core::fmt::Debug for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::FacebookContent
+impl core::marker::Freeze for relay::facebook::publish::FacebookContent
+impl core::marker::Send for relay::facebook::publish::FacebookContent
+impl core::marker::Sync for relay::facebook::publish::FacebookContent
+impl core::marker::Unpin for relay::facebook::publish::FacebookContent
+impl core::marker::UnsafeUnpin for relay::facebook::publish::FacebookContent
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::FacebookContent
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::FacebookContent
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::FacebookContent where U: core::convert::From<T>
+pub fn relay::facebook::publish::FacebookContent::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::FacebookContent where U: core::convert::Into<T>
+pub type relay::facebook::publish::FacebookContent::Error = core::convert::Infallible
+pub fn relay::facebook::publish::FacebookContent::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::FacebookContent where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::FacebookContent::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::FacebookContent::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::FacebookContent where T: core::clone::Clone
+pub type relay::facebook::publish::FacebookContent::Owned = T
+pub fn relay::facebook::publish::FacebookContent::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::FacebookContent::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::FacebookContent where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::FacebookContent where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::FacebookContent where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::FacebookContent where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::FacebookContent::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::FacebookContent
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::FacebookContent where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::FacebookContent::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::FacebookContent
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::FacebookContent
+impl<T> typenum::type_operators::Same for relay::facebook::publish::FacebookContent
+pub type relay::facebook::publish::FacebookContent::Output = T
+pub struct relay::facebook::publish::FacebookPost
+pub relay::facebook::publish::FacebookPost::content: relay::facebook::publish::FacebookContent
+pub relay::facebook::publish::FacebookPost::schedule_at: core::option::Option<i64>
+impl relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::link(&str, &str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::photo(&str, &str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::photos(&[&str], &str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::scheduled_at(self, i64) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::text(&str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::video(&str, &str, &str) -> relay::facebook::publish::FacebookPost
+impl core::clone::Clone for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::clone(&self) -> relay::facebook::publish::FacebookPost
+impl core::cmp::Eq for relay::facebook::publish::FacebookPost
+impl core::cmp::PartialEq for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::eq(&self, &relay::facebook::publish::FacebookPost) -> bool
+impl core::fmt::Debug for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::FacebookPost
+impl core::marker::Freeze for relay::facebook::publish::FacebookPost
+impl core::marker::Send for relay::facebook::publish::FacebookPost
+impl core::marker::Sync for relay::facebook::publish::FacebookPost
+impl core::marker::Unpin for relay::facebook::publish::FacebookPost
+impl core::marker::UnsafeUnpin for relay::facebook::publish::FacebookPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::FacebookPost
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::FacebookPost
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::FacebookPost where U: core::convert::From<T>
+pub fn relay::facebook::publish::FacebookPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::FacebookPost where U: core::convert::Into<T>
+pub type relay::facebook::publish::FacebookPost::Error = core::convert::Infallible
+pub fn relay::facebook::publish::FacebookPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::FacebookPost where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::FacebookPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::FacebookPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::FacebookPost where T: core::clone::Clone
+pub type relay::facebook::publish::FacebookPost::Owned = T
+pub fn relay::facebook::publish::FacebookPost::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::FacebookPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::FacebookPost where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::FacebookPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::FacebookPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::FacebookPost where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::FacebookPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::FacebookPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::FacebookPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::FacebookPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::FacebookPost
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::FacebookPost
+impl<T> typenum::type_operators::Same for relay::facebook::publish::FacebookPost
+pub type relay::facebook::publish::FacebookPost::Output = T
+pub struct relay::facebook::publish::PublishedPost
+pub relay::facebook::publish::PublishedPost::id: alloc::string::String
+pub relay::facebook::publish::PublishedPost::photo_id: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::clone(&self) -> relay::facebook::publish::PublishedPost
+impl core::cmp::Eq for relay::facebook::publish::PublishedPost
+impl core::cmp::PartialEq for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::eq(&self, &relay::facebook::publish::PublishedPost) -> bool
+impl core::fmt::Debug for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::PublishedPost
+impl core::marker::Freeze for relay::facebook::publish::PublishedPost
+impl core::marker::Send for relay::facebook::publish::PublishedPost
+impl core::marker::Sync for relay::facebook::publish::PublishedPost
+impl core::marker::Unpin for relay::facebook::publish::PublishedPost
+impl core::marker::UnsafeUnpin for relay::facebook::publish::PublishedPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::PublishedPost
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::PublishedPost
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::PublishedPost where U: core::convert::From<T>
+pub fn relay::facebook::publish::PublishedPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::PublishedPost where U: core::convert::Into<T>
+pub type relay::facebook::publish::PublishedPost::Error = core::convert::Infallible
+pub fn relay::facebook::publish::PublishedPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::PublishedPost where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::PublishedPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::PublishedPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::PublishedPost where T: core::clone::Clone
+pub type relay::facebook::publish::PublishedPost::Owned = T
+pub fn relay::facebook::publish::PublishedPost::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::PublishedPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::PublishedPost where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::PublishedPost where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::PublishedPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::PublishedPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::PublishedPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::PublishedPost
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::PublishedPost
+impl<T> typenum::type_operators::Same for relay::facebook::publish::PublishedPost
+pub type relay::facebook::publish::PublishedPost::Output = T
+pub struct relay::facebook::publish::PublishedReel
+pub relay::facebook::publish::PublishedReel::video_id: alloc::string::String
+impl core::clone::Clone for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::clone(&self) -> relay::facebook::publish::PublishedReel
+impl core::cmp::Eq for relay::facebook::publish::PublishedReel
+impl core::cmp::PartialEq for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::eq(&self, &relay::facebook::publish::PublishedReel) -> bool
+impl core::fmt::Debug for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::PublishedReel
+impl core::marker::Freeze for relay::facebook::publish::PublishedReel
+impl core::marker::Send for relay::facebook::publish::PublishedReel
+impl core::marker::Sync for relay::facebook::publish::PublishedReel
+impl core::marker::Unpin for relay::facebook::publish::PublishedReel
+impl core::marker::UnsafeUnpin for relay::facebook::publish::PublishedReel
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::PublishedReel
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::PublishedReel
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::PublishedReel where U: core::convert::From<T>
+pub fn relay::facebook::publish::PublishedReel::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::PublishedReel where U: core::convert::Into<T>
+pub type relay::facebook::publish::PublishedReel::Error = core::convert::Infallible
+pub fn relay::facebook::publish::PublishedReel::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::PublishedReel where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::PublishedReel::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::PublishedReel::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::PublishedReel where T: core::clone::Clone
+pub type relay::facebook::publish::PublishedReel::Owned = T
+pub fn relay::facebook::publish::PublishedReel::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::PublishedReel::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::PublishedReel where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::PublishedReel where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::PublishedReel where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::PublishedReel where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::PublishedReel::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::PublishedReel
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::PublishedReel where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::PublishedReel::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::PublishedReel
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::PublishedReel
+impl<T> typenum::type_operators::Same for relay::facebook::publish::PublishedReel
+pub type relay::facebook::publish::PublishedReel::Output = T
+pub const relay::facebook::publish::REEL_MAX_PER_DAY: u32
+pub fn relay::facebook::publish::check_post(&relay::facebook::publish::FacebookPost, i64) -> core::result::Result<(), relay::error::SdkError>
+pub mod relay::facebook::read
+pub struct relay::facebook::read::CommentsPage
+pub relay::facebook::read::CommentsPage::comments: alloc::vec::Vec<relay::facebook::read::FacebookComment>
+pub relay::facebook::read::CommentsPage::next_cursor: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::clone(&self) -> relay::facebook::read::CommentsPage
+impl core::cmp::Eq for relay::facebook::read::CommentsPage
+impl core::cmp::PartialEq for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::eq(&self, &relay::facebook::read::CommentsPage) -> bool
+impl core::fmt::Debug for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::CommentsPage
+impl core::marker::Freeze for relay::facebook::read::CommentsPage
+impl core::marker::Send for relay::facebook::read::CommentsPage
+impl core::marker::Sync for relay::facebook::read::CommentsPage
+impl core::marker::Unpin for relay::facebook::read::CommentsPage
+impl core::marker::UnsafeUnpin for relay::facebook::read::CommentsPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::CommentsPage
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::CommentsPage
+impl<T, U> core::convert::Into<U> for relay::facebook::read::CommentsPage where U: core::convert::From<T>
+pub fn relay::facebook::read::CommentsPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::CommentsPage where U: core::convert::Into<T>
+pub type relay::facebook::read::CommentsPage::Error = core::convert::Infallible
+pub fn relay::facebook::read::CommentsPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::CommentsPage where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::CommentsPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::CommentsPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::CommentsPage where T: core::clone::Clone
+pub type relay::facebook::read::CommentsPage::Owned = T
+pub fn relay::facebook::read::CommentsPage::clone_into(&self, &mut T)
+pub fn relay::facebook::read::CommentsPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::CommentsPage where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::CommentsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::CommentsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::CommentsPage where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::CommentsPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::CommentsPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::CommentsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::CommentsPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::CommentsPage
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::CommentsPage
+impl<T> typenum::type_operators::Same for relay::facebook::read::CommentsPage
+pub type relay::facebook::read::CommentsPage::Output = T
+pub struct relay::facebook::read::FacebookComment
+pub relay::facebook::read::FacebookComment::created_time: alloc::string::String
+pub relay::facebook::read::FacebookComment::from_name: alloc::string::String
+pub relay::facebook::read::FacebookComment::id: alloc::string::String
+pub relay::facebook::read::FacebookComment::like_count: core::option::Option<i64>
+pub relay::facebook::read::FacebookComment::message: alloc::string::String
+pub relay::facebook::read::FacebookComment::reply_count: core::option::Option<i64>
+impl core::clone::Clone for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::clone(&self) -> relay::facebook::read::FacebookComment
+impl core::cmp::Eq for relay::facebook::read::FacebookComment
+impl core::cmp::PartialEq for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::eq(&self, &relay::facebook::read::FacebookComment) -> bool
+impl core::fmt::Debug for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::FacebookComment
+impl core::marker::Freeze for relay::facebook::read::FacebookComment
+impl core::marker::Send for relay::facebook::read::FacebookComment
+impl core::marker::Sync for relay::facebook::read::FacebookComment
+impl core::marker::Unpin for relay::facebook::read::FacebookComment
+impl core::marker::UnsafeUnpin for relay::facebook::read::FacebookComment
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::FacebookComment
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::FacebookComment
+impl<T, U> core::convert::Into<U> for relay::facebook::read::FacebookComment where U: core::convert::From<T>
+pub fn relay::facebook::read::FacebookComment::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::FacebookComment where U: core::convert::Into<T>
+pub type relay::facebook::read::FacebookComment::Error = core::convert::Infallible
+pub fn relay::facebook::read::FacebookComment::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::FacebookComment where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::FacebookComment::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::FacebookComment::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::FacebookComment where T: core::clone::Clone
+pub type relay::facebook::read::FacebookComment::Owned = T
+pub fn relay::facebook::read::FacebookComment::clone_into(&self, &mut T)
+pub fn relay::facebook::read::FacebookComment::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::FacebookComment where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::FacebookComment where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::FacebookComment where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::FacebookComment where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::FacebookComment::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::FacebookComment
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::FacebookComment where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::FacebookComment::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookComment
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookComment
+impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookComment
+pub type relay::facebook::read::FacebookComment::Output = T
+pub struct relay::facebook::read::FacebookPostInfo
+pub relay::facebook::read::FacebookPostInfo::comment_count: core::option::Option<i64>
+pub relay::facebook::read::FacebookPostInfo::created_time: alloc::string::String
+pub relay::facebook::read::FacebookPostInfo::id: alloc::string::String
+pub relay::facebook::read::FacebookPostInfo::is_published: core::option::Option<bool>
+pub relay::facebook::read::FacebookPostInfo::message: alloc::string::String
+pub relay::facebook::read::FacebookPostInfo::permalink_url: alloc::string::String
+pub relay::facebook::read::FacebookPostInfo::shares: core::option::Option<i64>
+pub relay::facebook::read::FacebookPostInfo::status_type: alloc::string::String
+impl core::clone::Clone for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::clone(&self) -> relay::facebook::read::FacebookPostInfo
+impl core::cmp::Eq for relay::facebook::read::FacebookPostInfo
+impl core::cmp::PartialEq for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::eq(&self, &relay::facebook::read::FacebookPostInfo) -> bool
+impl core::fmt::Debug for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::FacebookPostInfo
+impl core::marker::Freeze for relay::facebook::read::FacebookPostInfo
+impl core::marker::Send for relay::facebook::read::FacebookPostInfo
+impl core::marker::Sync for relay::facebook::read::FacebookPostInfo
+impl core::marker::Unpin for relay::facebook::read::FacebookPostInfo
+impl core::marker::UnsafeUnpin for relay::facebook::read::FacebookPostInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::FacebookPostInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::FacebookPostInfo
+impl<T, U> core::convert::Into<U> for relay::facebook::read::FacebookPostInfo where U: core::convert::From<T>
+pub fn relay::facebook::read::FacebookPostInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::FacebookPostInfo where U: core::convert::Into<T>
+pub type relay::facebook::read::FacebookPostInfo::Error = core::convert::Infallible
+pub fn relay::facebook::read::FacebookPostInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::FacebookPostInfo where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::FacebookPostInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::FacebookPostInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::FacebookPostInfo where T: core::clone::Clone
+pub type relay::facebook::read::FacebookPostInfo::Owned = T
+pub fn relay::facebook::read::FacebookPostInfo::clone_into(&self, &mut T)
+pub fn relay::facebook::read::FacebookPostInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::FacebookPostInfo where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::FacebookPostInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::FacebookPostInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::FacebookPostInfo where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::FacebookPostInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::FacebookPostInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::FacebookPostInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::FacebookPostInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookPostInfo
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookPostInfo
+impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookPostInfo
+pub type relay::facebook::read::FacebookPostInfo::Output = T
+pub struct relay::facebook::read::PostsPage
+pub relay::facebook::read::PostsPage::next_cursor: core::option::Option<alloc::string::String>
+pub relay::facebook::read::PostsPage::posts: alloc::vec::Vec<relay::facebook::read::FacebookPostInfo>
+impl core::clone::Clone for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::clone(&self) -> relay::facebook::read::PostsPage
+impl core::cmp::Eq for relay::facebook::read::PostsPage
+impl core::cmp::PartialEq for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::eq(&self, &relay::facebook::read::PostsPage) -> bool
+impl core::fmt::Debug for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::PostsPage
+impl core::marker::Freeze for relay::facebook::read::PostsPage
+impl core::marker::Send for relay::facebook::read::PostsPage
+impl core::marker::Sync for relay::facebook::read::PostsPage
+impl core::marker::Unpin for relay::facebook::read::PostsPage
+impl core::marker::UnsafeUnpin for relay::facebook::read::PostsPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::PostsPage
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::PostsPage
+impl<T, U> core::convert::Into<U> for relay::facebook::read::PostsPage where U: core::convert::From<T>
+pub fn relay::facebook::read::PostsPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::PostsPage where U: core::convert::Into<T>
+pub type relay::facebook::read::PostsPage::Error = core::convert::Infallible
+pub fn relay::facebook::read::PostsPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::PostsPage where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::PostsPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::PostsPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::PostsPage where T: core::clone::Clone
+pub type relay::facebook::read::PostsPage::Owned = T
+pub fn relay::facebook::read::PostsPage::clone_into(&self, &mut T)
+pub fn relay::facebook::read::PostsPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::PostsPage where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::PostsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::PostsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::PostsPage where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::PostsPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::PostsPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::PostsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::PostsPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::PostsPage
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::PostsPage
+impl<T> typenum::type_operators::Same for relay::facebook::read::PostsPage
+pub type relay::facebook::read::PostsPage::Output = T
+pub const relay::facebook::read::SCOPE_ENGAGEMENT: &str
+pub const relay::facebook::read::SCOPE_INSIGHTS: &str
+pub const relay::facebook::read::SCOPE_MANAGE_ENGAGEMENT: &str
+pub const relay::facebook::read::SCOPE_MANAGE_POSTS: &str
+pub const relay::facebook::read::SCOPE_SHOW_LIST: &str
+pub fn relay::facebook::read::parse_insights(&[serde_json::value::Value]) -> relay::metrics::PostMetrics
+pub enum relay::facebook::FacebookContent
+pub relay::facebook::FacebookContent::Photo
+pub relay::facebook::FacebookContent::Photo::caption: alloc::string::String
+pub relay::facebook::FacebookContent::Photo::url: alloc::string::String
+pub relay::facebook::FacebookContent::Photos
+pub relay::facebook::FacebookContent::Photos::message: alloc::string::String
+pub relay::facebook::FacebookContent::Photos::urls: alloc::vec::Vec<alloc::string::String>
+pub relay::facebook::FacebookContent::Text
+pub relay::facebook::FacebookContent::Text::link: core::option::Option<alloc::string::String>
+pub relay::facebook::FacebookContent::Text::message: alloc::string::String
+pub relay::facebook::FacebookContent::Video
+pub relay::facebook::FacebookContent::Video::description: alloc::string::String
+pub relay::facebook::FacebookContent::Video::title: alloc::string::String
+pub relay::facebook::FacebookContent::Video::url: alloc::string::String
+impl core::clone::Clone for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::clone(&self) -> relay::facebook::publish::FacebookContent
+impl core::cmp::Eq for relay::facebook::publish::FacebookContent
+impl core::cmp::PartialEq for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::eq(&self, &relay::facebook::publish::FacebookContent) -> bool
+impl core::fmt::Debug for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::FacebookContent
+impl core::marker::Freeze for relay::facebook::publish::FacebookContent
+impl core::marker::Send for relay::facebook::publish::FacebookContent
+impl core::marker::Sync for relay::facebook::publish::FacebookContent
+impl core::marker::Unpin for relay::facebook::publish::FacebookContent
+impl core::marker::UnsafeUnpin for relay::facebook::publish::FacebookContent
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::FacebookContent
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::FacebookContent
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::FacebookContent where U: core::convert::From<T>
+pub fn relay::facebook::publish::FacebookContent::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::FacebookContent where U: core::convert::Into<T>
+pub type relay::facebook::publish::FacebookContent::Error = core::convert::Infallible
+pub fn relay::facebook::publish::FacebookContent::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::FacebookContent where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::FacebookContent::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::FacebookContent::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::FacebookContent where T: core::clone::Clone
+pub type relay::facebook::publish::FacebookContent::Owned = T
+pub fn relay::facebook::publish::FacebookContent::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::FacebookContent::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::FacebookContent where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::FacebookContent where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::FacebookContent where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::FacebookContent where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::FacebookContent::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::FacebookContent
+pub fn relay::facebook::publish::FacebookContent::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::FacebookContent
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::FacebookContent where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookContent::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::FacebookContent::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::FacebookContent
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::FacebookContent
+impl<T> typenum::type_operators::Same for relay::facebook::publish::FacebookContent
+pub type relay::facebook::publish::FacebookContent::Output = T
+pub struct relay::facebook::CommentsPage
+pub relay::facebook::CommentsPage::comments: alloc::vec::Vec<relay::facebook::read::FacebookComment>
+pub relay::facebook::CommentsPage::next_cursor: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::clone(&self) -> relay::facebook::read::CommentsPage
+impl core::cmp::Eq for relay::facebook::read::CommentsPage
+impl core::cmp::PartialEq for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::eq(&self, &relay::facebook::read::CommentsPage) -> bool
+impl core::fmt::Debug for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::CommentsPage
+impl core::marker::Freeze for relay::facebook::read::CommentsPage
+impl core::marker::Send for relay::facebook::read::CommentsPage
+impl core::marker::Sync for relay::facebook::read::CommentsPage
+impl core::marker::Unpin for relay::facebook::read::CommentsPage
+impl core::marker::UnsafeUnpin for relay::facebook::read::CommentsPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::CommentsPage
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::CommentsPage
+impl<T, U> core::convert::Into<U> for relay::facebook::read::CommentsPage where U: core::convert::From<T>
+pub fn relay::facebook::read::CommentsPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::CommentsPage where U: core::convert::Into<T>
+pub type relay::facebook::read::CommentsPage::Error = core::convert::Infallible
+pub fn relay::facebook::read::CommentsPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::CommentsPage where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::CommentsPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::CommentsPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::CommentsPage where T: core::clone::Clone
+pub type relay::facebook::read::CommentsPage::Owned = T
+pub fn relay::facebook::read::CommentsPage::clone_into(&self, &mut T)
+pub fn relay::facebook::read::CommentsPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::CommentsPage where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::CommentsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::CommentsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::CommentsPage where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::CommentsPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::CommentsPage
+pub fn relay::facebook::read::CommentsPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::CommentsPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::CommentsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::CommentsPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::CommentsPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::CommentsPage
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::CommentsPage
+impl<T> typenum::type_operators::Same for relay::facebook::read::CommentsPage
+pub type relay::facebook::read::CommentsPage::Output = T
+pub struct relay::facebook::Facebook
+impl relay::facebook::Facebook
+pub async fn relay::facebook::Facebook::create_comment(&self, &relay::secret::Secret<alloc::string::String>, &str, &str) -> core::result::Result<alloc::string::String, relay::error::SdkError>
+pub async fn relay::facebook::Facebook::delete_comment(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::facebook::Facebook::fetch_post_metrics(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::metrics::MetricsReading, relay::error::SdkError>
+pub async fn relay::facebook::Facebook::get_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::facebook::read::FacebookPostInfo, relay::error::SdkError>
+pub async fn relay::facebook::Facebook::hide_comment(&self, &relay::secret::Secret<alloc::string::String>, &str, bool) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::facebook::Facebook::list_comments(&self, &relay::secret::Secret<alloc::string::String>, &str, u32, core::option::Option<&str>, bool) -> core::result::Result<relay::facebook::read::CommentsPage, relay::error::SdkError>
+pub async fn relay::facebook::Facebook::recent_posts(&self, &relay::secret::Secret<alloc::string::String>, &str, u32, core::option::Option<&str>) -> core::result::Result<relay::facebook::read::PostsPage, relay::error::SdkError>
+impl relay::facebook::Facebook
+pub async fn relay::facebook::Facebook::delete_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::facebook::Facebook::publish(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::facebook::publish::FacebookPost) -> core::result::Result<relay::facebook::publish::PublishedPost, relay::error::SdkError>
+pub async fn relay::facebook::Facebook::publish_reel(&self, &relay::secret::Secret<alloc::string::String>, &str, &str, &str, &relay::meta::PublishWait) -> core::result::Result<relay::facebook::publish::PublishedReel, relay::error::SdkError>
+impl relay::facebook::Facebook
+pub fn relay::facebook::Facebook::endpoints(&self) -> &relay::facebook::FacebookEndpoints
+pub fn relay::facebook::Facebook::new(relay::http::Http, relay::facebook::FacebookEndpoints, alloc::sync::Arc<dyn relay::clock::Clock>) -> relay::facebook::Facebook
+impl relay::facebook::Facebook
+pub async fn relay::facebook::Facebook::pages(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<alloc::vec::Vec<relay::facebook::pages::FacebookPage>, relay::error::SdkError>
+impl core::clone::Clone for relay::facebook::Facebook
+pub fn relay::facebook::Facebook::clone(&self) -> relay::facebook::Facebook
+impl core::fmt::Debug for relay::facebook::Facebook
+pub fn relay::facebook::Facebook::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for relay::facebook::Facebook
+impl core::marker::Send for relay::facebook::Facebook
+impl core::marker::Sync for relay::facebook::Facebook
+impl core::marker::Unpin for relay::facebook::Facebook
+impl core::marker::UnsafeUnpin for relay::facebook::Facebook
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::facebook::Facebook
+impl !core::panic::unwind_safe::UnwindSafe for relay::facebook::Facebook
+impl<T, U> core::convert::Into<U> for relay::facebook::Facebook where U: core::convert::From<T>
+pub fn relay::facebook::Facebook::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::Facebook where U: core::convert::Into<T>
+pub type relay::facebook::Facebook::Error = core::convert::Infallible
+pub fn relay::facebook::Facebook::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::Facebook where U: core::convert::TryFrom<T>
+pub type relay::facebook::Facebook::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::Facebook::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::Facebook where T: core::clone::Clone
+pub type relay::facebook::Facebook::Owned = T
+pub fn relay::facebook::Facebook::clone_into(&self, &mut T)
+pub fn relay::facebook::Facebook::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::Facebook where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::Facebook::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::Facebook where T: ?core::marker::Sized
+pub fn relay::facebook::Facebook::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::Facebook where T: ?core::marker::Sized
+pub fn relay::facebook::Facebook::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::Facebook where T: core::clone::Clone
+pub unsafe fn relay::facebook::Facebook::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::Facebook
+pub fn relay::facebook::Facebook::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::Facebook
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::Facebook where T: ?core::marker::Sized
+pub fn relay::facebook::Facebook::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::Facebook::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::Facebook
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::Facebook
+impl<T> typenum::type_operators::Same for relay::facebook::Facebook
+pub type relay::facebook::Facebook::Output = T
+pub struct relay::facebook::FacebookComment
+pub relay::facebook::FacebookComment::created_time: alloc::string::String
+pub relay::facebook::FacebookComment::from_name: alloc::string::String
+pub relay::facebook::FacebookComment::id: alloc::string::String
+pub relay::facebook::FacebookComment::like_count: core::option::Option<i64>
+pub relay::facebook::FacebookComment::message: alloc::string::String
+pub relay::facebook::FacebookComment::reply_count: core::option::Option<i64>
+impl core::clone::Clone for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::clone(&self) -> relay::facebook::read::FacebookComment
+impl core::cmp::Eq for relay::facebook::read::FacebookComment
+impl core::cmp::PartialEq for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::eq(&self, &relay::facebook::read::FacebookComment) -> bool
+impl core::fmt::Debug for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::FacebookComment
+impl core::marker::Freeze for relay::facebook::read::FacebookComment
+impl core::marker::Send for relay::facebook::read::FacebookComment
+impl core::marker::Sync for relay::facebook::read::FacebookComment
+impl core::marker::Unpin for relay::facebook::read::FacebookComment
+impl core::marker::UnsafeUnpin for relay::facebook::read::FacebookComment
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::FacebookComment
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::FacebookComment
+impl<T, U> core::convert::Into<U> for relay::facebook::read::FacebookComment where U: core::convert::From<T>
+pub fn relay::facebook::read::FacebookComment::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::FacebookComment where U: core::convert::Into<T>
+pub type relay::facebook::read::FacebookComment::Error = core::convert::Infallible
+pub fn relay::facebook::read::FacebookComment::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::FacebookComment where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::FacebookComment::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::FacebookComment::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::FacebookComment where T: core::clone::Clone
+pub type relay::facebook::read::FacebookComment::Owned = T
+pub fn relay::facebook::read::FacebookComment::clone_into(&self, &mut T)
+pub fn relay::facebook::read::FacebookComment::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::FacebookComment where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::FacebookComment where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::FacebookComment where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::FacebookComment where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::FacebookComment::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::FacebookComment
+pub fn relay::facebook::read::FacebookComment::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::FacebookComment
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::FacebookComment where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookComment::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::FacebookComment::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookComment
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookComment
+impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookComment
+pub type relay::facebook::read::FacebookComment::Output = T
+pub struct relay::facebook::FacebookEndpoints
+pub relay::facebook::FacebookEndpoints::api_base: alloc::string::String
+pub relay::facebook::FacebookEndpoints::version: alloc::string::String
+pub relay::facebook::FacebookEndpoints::video_base: alloc::string::String
+impl relay::facebook::FacebookEndpoints
+pub fn relay::facebook::FacebookEndpoints::at(&str) -> relay::facebook::FacebookEndpoints
+pub fn relay::facebook::FacebookEndpoints::production() -> relay::facebook::FacebookEndpoints
+impl core::clone::Clone for relay::facebook::FacebookEndpoints
+pub fn relay::facebook::FacebookEndpoints::clone(&self) -> relay::facebook::FacebookEndpoints
+impl core::cmp::Eq for relay::facebook::FacebookEndpoints
+impl core::cmp::PartialEq for relay::facebook::FacebookEndpoints
+pub fn relay::facebook::FacebookEndpoints::eq(&self, &relay::facebook::FacebookEndpoints) -> bool
+impl core::default::Default for relay::facebook::FacebookEndpoints
+pub fn relay::facebook::FacebookEndpoints::default() -> relay::facebook::FacebookEndpoints
+impl core::fmt::Debug for relay::facebook::FacebookEndpoints
+pub fn relay::facebook::FacebookEndpoints::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::FacebookEndpoints
+impl core::marker::Freeze for relay::facebook::FacebookEndpoints
+impl core::marker::Send for relay::facebook::FacebookEndpoints
+impl core::marker::Sync for relay::facebook::FacebookEndpoints
+impl core::marker::Unpin for relay::facebook::FacebookEndpoints
+impl core::marker::UnsafeUnpin for relay::facebook::FacebookEndpoints
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::FacebookEndpoints
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::FacebookEndpoints
+impl<T, U> core::convert::Into<U> for relay::facebook::FacebookEndpoints where U: core::convert::From<T>
+pub fn relay::facebook::FacebookEndpoints::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::FacebookEndpoints where U: core::convert::Into<T>
+pub type relay::facebook::FacebookEndpoints::Error = core::convert::Infallible
+pub fn relay::facebook::FacebookEndpoints::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::FacebookEndpoints where U: core::convert::TryFrom<T>
+pub type relay::facebook::FacebookEndpoints::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::FacebookEndpoints::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::FacebookEndpoints where T: core::clone::Clone
+pub type relay::facebook::FacebookEndpoints::Owned = T
+pub fn relay::facebook::FacebookEndpoints::clone_into(&self, &mut T)
+pub fn relay::facebook::FacebookEndpoints::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::FacebookEndpoints where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::FacebookEndpoints::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::FacebookEndpoints where T: ?core::marker::Sized
+pub fn relay::facebook::FacebookEndpoints::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::FacebookEndpoints where T: ?core::marker::Sized
+pub fn relay::facebook::FacebookEndpoints::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::FacebookEndpoints where T: core::clone::Clone
+pub unsafe fn relay::facebook::FacebookEndpoints::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::FacebookEndpoints
+pub fn relay::facebook::FacebookEndpoints::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::FacebookEndpoints
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::FacebookEndpoints where T: ?core::marker::Sized
+pub fn relay::facebook::FacebookEndpoints::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::FacebookEndpoints::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::FacebookEndpoints
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::FacebookEndpoints
+impl<T> typenum::type_operators::Same for relay::facebook::FacebookEndpoints
+pub type relay::facebook::FacebookEndpoints::Output = T
+pub struct relay::facebook::FacebookPage
+pub relay::facebook::FacebookPage::access_token: relay::secret::Secret<alloc::string::String>
+pub relay::facebook::FacebookPage::category: alloc::string::String
+pub relay::facebook::FacebookPage::id: alloc::string::String
+pub relay::facebook::FacebookPage::name: alloc::string::String
+pub relay::facebook::FacebookPage::tasks: alloc::vec::Vec<alloc::string::String>
+impl relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::can(&self, &str) -> bool
+impl core::clone::Clone for relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::clone(&self) -> relay::facebook::pages::FacebookPage
+impl core::fmt::Debug for relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for relay::facebook::pages::FacebookPage
+impl core::marker::Send for relay::facebook::pages::FacebookPage
+impl core::marker::Sync for relay::facebook::pages::FacebookPage
+impl core::marker::Unpin for relay::facebook::pages::FacebookPage
+impl core::marker::UnsafeUnpin for relay::facebook::pages::FacebookPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::pages::FacebookPage
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::pages::FacebookPage
+impl<T, U> core::convert::Into<U> for relay::facebook::pages::FacebookPage where U: core::convert::From<T>
+pub fn relay::facebook::pages::FacebookPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::pages::FacebookPage where U: core::convert::Into<T>
+pub type relay::facebook::pages::FacebookPage::Error = core::convert::Infallible
+pub fn relay::facebook::pages::FacebookPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::pages::FacebookPage where U: core::convert::TryFrom<T>
+pub type relay::facebook::pages::FacebookPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::pages::FacebookPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::pages::FacebookPage where T: core::clone::Clone
+pub type relay::facebook::pages::FacebookPage::Owned = T
+pub fn relay::facebook::pages::FacebookPage::clone_into(&self, &mut T)
+pub fn relay::facebook::pages::FacebookPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::pages::FacebookPage where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::pages::FacebookPage where T: ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::pages::FacebookPage where T: ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::pages::FacebookPage where T: core::clone::Clone
+pub unsafe fn relay::facebook::pages::FacebookPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::pages::FacebookPage
+pub fn relay::facebook::pages::FacebookPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::pages::FacebookPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::pages::FacebookPage where T: ?core::marker::Sized
+pub fn relay::facebook::pages::FacebookPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::pages::FacebookPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::pages::FacebookPage
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::pages::FacebookPage
+impl<T> typenum::type_operators::Same for relay::facebook::pages::FacebookPage
+pub type relay::facebook::pages::FacebookPage::Output = T
+pub struct relay::facebook::FacebookPost
+pub relay::facebook::FacebookPost::content: relay::facebook::publish::FacebookContent
+pub relay::facebook::FacebookPost::schedule_at: core::option::Option<i64>
+impl relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::link(&str, &str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::photo(&str, &str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::photos(&[&str], &str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::scheduled_at(self, i64) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::text(&str) -> relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::video(&str, &str, &str) -> relay::facebook::publish::FacebookPost
+impl core::clone::Clone for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::clone(&self) -> relay::facebook::publish::FacebookPost
+impl core::cmp::Eq for relay::facebook::publish::FacebookPost
+impl core::cmp::PartialEq for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::eq(&self, &relay::facebook::publish::FacebookPost) -> bool
+impl core::fmt::Debug for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::FacebookPost
+impl core::marker::Freeze for relay::facebook::publish::FacebookPost
+impl core::marker::Send for relay::facebook::publish::FacebookPost
+impl core::marker::Sync for relay::facebook::publish::FacebookPost
+impl core::marker::Unpin for relay::facebook::publish::FacebookPost
+impl core::marker::UnsafeUnpin for relay::facebook::publish::FacebookPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::FacebookPost
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::FacebookPost
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::FacebookPost where U: core::convert::From<T>
+pub fn relay::facebook::publish::FacebookPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::FacebookPost where U: core::convert::Into<T>
+pub type relay::facebook::publish::FacebookPost::Error = core::convert::Infallible
+pub fn relay::facebook::publish::FacebookPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::FacebookPost where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::FacebookPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::FacebookPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::FacebookPost where T: core::clone::Clone
+pub type relay::facebook::publish::FacebookPost::Owned = T
+pub fn relay::facebook::publish::FacebookPost::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::FacebookPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::FacebookPost where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::FacebookPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::FacebookPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::FacebookPost where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::FacebookPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::FacebookPost
+pub fn relay::facebook::publish::FacebookPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::FacebookPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::FacebookPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::FacebookPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::FacebookPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::FacebookPost
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::FacebookPost
+impl<T> typenum::type_operators::Same for relay::facebook::publish::FacebookPost
+pub type relay::facebook::publish::FacebookPost::Output = T
+pub struct relay::facebook::FacebookPostInfo
+pub relay::facebook::FacebookPostInfo::comment_count: core::option::Option<i64>
+pub relay::facebook::FacebookPostInfo::created_time: alloc::string::String
+pub relay::facebook::FacebookPostInfo::id: alloc::string::String
+pub relay::facebook::FacebookPostInfo::is_published: core::option::Option<bool>
+pub relay::facebook::FacebookPostInfo::message: alloc::string::String
+pub relay::facebook::FacebookPostInfo::permalink_url: alloc::string::String
+pub relay::facebook::FacebookPostInfo::shares: core::option::Option<i64>
+pub relay::facebook::FacebookPostInfo::status_type: alloc::string::String
+impl core::clone::Clone for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::clone(&self) -> relay::facebook::read::FacebookPostInfo
+impl core::cmp::Eq for relay::facebook::read::FacebookPostInfo
+impl core::cmp::PartialEq for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::eq(&self, &relay::facebook::read::FacebookPostInfo) -> bool
+impl core::fmt::Debug for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::FacebookPostInfo
+impl core::marker::Freeze for relay::facebook::read::FacebookPostInfo
+impl core::marker::Send for relay::facebook::read::FacebookPostInfo
+impl core::marker::Sync for relay::facebook::read::FacebookPostInfo
+impl core::marker::Unpin for relay::facebook::read::FacebookPostInfo
+impl core::marker::UnsafeUnpin for relay::facebook::read::FacebookPostInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::FacebookPostInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::FacebookPostInfo
+impl<T, U> core::convert::Into<U> for relay::facebook::read::FacebookPostInfo where U: core::convert::From<T>
+pub fn relay::facebook::read::FacebookPostInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::FacebookPostInfo where U: core::convert::Into<T>
+pub type relay::facebook::read::FacebookPostInfo::Error = core::convert::Infallible
+pub fn relay::facebook::read::FacebookPostInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::FacebookPostInfo where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::FacebookPostInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::FacebookPostInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::FacebookPostInfo where T: core::clone::Clone
+pub type relay::facebook::read::FacebookPostInfo::Owned = T
+pub fn relay::facebook::read::FacebookPostInfo::clone_into(&self, &mut T)
+pub fn relay::facebook::read::FacebookPostInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::FacebookPostInfo where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::FacebookPostInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::FacebookPostInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::FacebookPostInfo where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::FacebookPostInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::FacebookPostInfo
+pub fn relay::facebook::read::FacebookPostInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::FacebookPostInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::FacebookPostInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookPostInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::FacebookPostInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookPostInfo
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookPostInfo
+impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookPostInfo
+pub type relay::facebook::read::FacebookPostInfo::Output = T
+pub struct relay::facebook::PostsPage
+pub relay::facebook::PostsPage::next_cursor: core::option::Option<alloc::string::String>
+pub relay::facebook::PostsPage::posts: alloc::vec::Vec<relay::facebook::read::FacebookPostInfo>
+impl core::clone::Clone for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::clone(&self) -> relay::facebook::read::PostsPage
+impl core::cmp::Eq for relay::facebook::read::PostsPage
+impl core::cmp::PartialEq for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::eq(&self, &relay::facebook::read::PostsPage) -> bool
+impl core::fmt::Debug for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::PostsPage
+impl core::marker::Freeze for relay::facebook::read::PostsPage
+impl core::marker::Send for relay::facebook::read::PostsPage
+impl core::marker::Sync for relay::facebook::read::PostsPage
+impl core::marker::Unpin for relay::facebook::read::PostsPage
+impl core::marker::UnsafeUnpin for relay::facebook::read::PostsPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::PostsPage
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::PostsPage
+impl<T, U> core::convert::Into<U> for relay::facebook::read::PostsPage where U: core::convert::From<T>
+pub fn relay::facebook::read::PostsPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::PostsPage where U: core::convert::Into<T>
+pub type relay::facebook::read::PostsPage::Error = core::convert::Infallible
+pub fn relay::facebook::read::PostsPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::PostsPage where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::PostsPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::PostsPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::PostsPage where T: core::clone::Clone
+pub type relay::facebook::read::PostsPage::Owned = T
+pub fn relay::facebook::read::PostsPage::clone_into(&self, &mut T)
+pub fn relay::facebook::read::PostsPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::PostsPage where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::PostsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::PostsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::PostsPage where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::PostsPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::PostsPage
+pub fn relay::facebook::read::PostsPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::PostsPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::PostsPage where T: ?core::marker::Sized
+pub fn relay::facebook::read::PostsPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::PostsPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::PostsPage
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::PostsPage
+impl<T> typenum::type_operators::Same for relay::facebook::read::PostsPage
+pub type relay::facebook::read::PostsPage::Output = T
+pub struct relay::facebook::PublishWait
+pub relay::facebook::PublishWait::interval: core::time::Duration
+pub relay::facebook::PublishWait::max_polls: u32
+impl core::clone::Clone for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::clone(&self) -> relay::meta::PublishWait
+impl core::cmp::Eq for relay::meta::PublishWait
+impl core::cmp::PartialEq for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::eq(&self, &relay::meta::PublishWait) -> bool
+impl core::default::Default for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::default() -> relay::meta::PublishWait
+impl core::fmt::Debug for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::meta::PublishWait
+impl core::marker::StructuralPartialEq for relay::meta::PublishWait
+impl core::marker::Freeze for relay::meta::PublishWait
+impl core::marker::Send for relay::meta::PublishWait
+impl core::marker::Sync for relay::meta::PublishWait
+impl core::marker::Unpin for relay::meta::PublishWait
+impl core::marker::UnsafeUnpin for relay::meta::PublishWait
+impl core::panic::unwind_safe::RefUnwindSafe for relay::meta::PublishWait
+impl core::panic::unwind_safe::UnwindSafe for relay::meta::PublishWait
+impl<T, U> core::convert::Into<U> for relay::meta::PublishWait where U: core::convert::From<T>
+pub fn relay::meta::PublishWait::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::meta::PublishWait where U: core::convert::Into<T>
+pub type relay::meta::PublishWait::Error = core::convert::Infallible
+pub fn relay::meta::PublishWait::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::meta::PublishWait where U: core::convert::TryFrom<T>
+pub type relay::meta::PublishWait::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::meta::PublishWait::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::meta::PublishWait where T: core::clone::Clone
+pub type relay::meta::PublishWait::Owned = T
+pub fn relay::meta::PublishWait::clone_into(&self, &mut T)
+pub fn relay::meta::PublishWait::to_owned(&self) -> T
+impl<T> core::any::Any for relay::meta::PublishWait where T: 'static + ?core::marker::Sized
+pub fn relay::meta::PublishWait::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::meta::PublishWait where T: ?core::marker::Sized
+pub fn relay::meta::PublishWait::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::meta::PublishWait where T: ?core::marker::Sized
+pub fn relay::meta::PublishWait::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::meta::PublishWait where T: core::clone::Clone
+pub unsafe fn relay::meta::PublishWait::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::meta::PublishWait
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::meta::PublishWait where T: ?core::marker::Sized
+pub fn relay::meta::PublishWait::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::meta::PublishWait::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::meta::PublishWait
+impl<T> tracing::instrument::WithSubscriber for relay::meta::PublishWait
+impl<T> typenum::type_operators::Same for relay::meta::PublishWait
+pub type relay::meta::PublishWait::Output = T
+pub struct relay::facebook::PublishedPost
+pub relay::facebook::PublishedPost::id: alloc::string::String
+pub relay::facebook::PublishedPost::photo_id: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::clone(&self) -> relay::facebook::publish::PublishedPost
+impl core::cmp::Eq for relay::facebook::publish::PublishedPost
+impl core::cmp::PartialEq for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::eq(&self, &relay::facebook::publish::PublishedPost) -> bool
+impl core::fmt::Debug for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::PublishedPost
+impl core::marker::Freeze for relay::facebook::publish::PublishedPost
+impl core::marker::Send for relay::facebook::publish::PublishedPost
+impl core::marker::Sync for relay::facebook::publish::PublishedPost
+impl core::marker::Unpin for relay::facebook::publish::PublishedPost
+impl core::marker::UnsafeUnpin for relay::facebook::publish::PublishedPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::PublishedPost
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::PublishedPost
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::PublishedPost where U: core::convert::From<T>
+pub fn relay::facebook::publish::PublishedPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::PublishedPost where U: core::convert::Into<T>
+pub type relay::facebook::publish::PublishedPost::Error = core::convert::Infallible
+pub fn relay::facebook::publish::PublishedPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::PublishedPost where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::PublishedPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::PublishedPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::PublishedPost where T: core::clone::Clone
+pub type relay::facebook::publish::PublishedPost::Owned = T
+pub fn relay::facebook::publish::PublishedPost::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::PublishedPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::PublishedPost where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::PublishedPost where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::PublishedPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::PublishedPost
+pub fn relay::facebook::publish::PublishedPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::PublishedPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::PublishedPost where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::PublishedPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::PublishedPost
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::PublishedPost
+impl<T> typenum::type_operators::Same for relay::facebook::publish::PublishedPost
+pub type relay::facebook::publish::PublishedPost::Output = T
+pub struct relay::facebook::PublishedReel
+pub relay::facebook::PublishedReel::video_id: alloc::string::String
+impl core::clone::Clone for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::clone(&self) -> relay::facebook::publish::PublishedReel
+impl core::cmp::Eq for relay::facebook::publish::PublishedReel
+impl core::cmp::PartialEq for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::eq(&self, &relay::facebook::publish::PublishedReel) -> bool
+impl core::fmt::Debug for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::PublishedReel
+impl core::marker::Freeze for relay::facebook::publish::PublishedReel
+impl core::marker::Send for relay::facebook::publish::PublishedReel
+impl core::marker::Sync for relay::facebook::publish::PublishedReel
+impl core::marker::Unpin for relay::facebook::publish::PublishedReel
+impl core::marker::UnsafeUnpin for relay::facebook::publish::PublishedReel
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::PublishedReel
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::PublishedReel
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::PublishedReel where U: core::convert::From<T>
+pub fn relay::facebook::publish::PublishedReel::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::PublishedReel where U: core::convert::Into<T>
+pub type relay::facebook::publish::PublishedReel::Error = core::convert::Infallible
+pub fn relay::facebook::publish::PublishedReel::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::PublishedReel where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::PublishedReel::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::PublishedReel::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::PublishedReel where T: core::clone::Clone
+pub type relay::facebook::publish::PublishedReel::Owned = T
+pub fn relay::facebook::publish::PublishedReel::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::PublishedReel::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::publish::PublishedReel where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::PublishedReel where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::PublishedReel where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::PublishedReel where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::PublishedReel::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::PublishedReel
+pub fn relay::facebook::publish::PublishedReel::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::PublishedReel
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::PublishedReel where T: ?core::marker::Sized
+pub fn relay::facebook::publish::PublishedReel::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::PublishedReel::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::PublishedReel
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::PublishedReel
+impl<T> typenum::type_operators::Same for relay::facebook::publish::PublishedReel
+pub type relay::facebook::publish::PublishedReel::Output = T
+pub const relay::facebook::PLATFORM: &str
+pub const relay::facebook::REEL_MAX_PER_DAY: u32
+pub const relay::facebook::SCOPE_ENGAGEMENT: &str
+pub const relay::facebook::SCOPE_INSIGHTS: &str
+pub const relay::facebook::SCOPE_MANAGE_ENGAGEMENT: &str
+pub const relay::facebook::SCOPE_MANAGE_POSTS: &str
+pub const relay::facebook::SCOPE_SHOW_LIST: &str
+pub fn relay::facebook::check_post(&relay::facebook::publish::FacebookPost, i64) -> core::result::Result<(), relay::error::SdkError>
 pub mod relay::http
 pub struct relay::http::Answer
 pub relay::http::Answer::body: bytes::bytes::Bytes

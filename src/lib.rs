@@ -28,6 +28,7 @@
 pub mod bluesky;
 pub mod clock;
 pub mod error;
+pub mod facebook;
 pub mod http;
 pub mod imaging;
 pub mod instagram;

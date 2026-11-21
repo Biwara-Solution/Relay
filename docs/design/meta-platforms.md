@@ -316,3 +316,17 @@ Not verified, left as raw JSON or unclassified on purpose:
 - Error `131030` and the pair-limit rate.
 
 Live check needs a WhatsApp Business Account with a test number from the Meta dashboard (the "API setup" page gives a free test number and a 24-hour token), a recipient number added to the allowed list, and the user types the token. It is not set up: the Meta account is currently restricted (section 11.2).
+
+## 13. Facebook Pages: built, not checked live (2026-11-21)
+
+`src/facebook/` (`mod.rs`, `pages.rs`, `publish.rs`, `read.rs`, `errors.rs`), 22 tests against a local fake. Needs a **Page access token** (`GET /me/accounts`), the member's Page tasks (`CREATE_CONTENT` to publish, `MODERATE` for comments, `ANALYZE` for insights) and the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`, `read_insights`.
+
+Findings that shaped the client:
+
+- The impressions metrics were deprecated on 2025-06-15 and 2025-11-15; the client asks for `post_media_view`, `post_total_media_view_unique`, `post_reactions_by_type_total` and `post_clicks`. Meta announced one more batch for 2026-06-15 whose list was not found.
+- The documentation disagrees about the scheduling window (10 minutes to 30 days, 75 days, 6 months, or 29 days for Reels), so only the 10-minute lower bound is checked.
+- The Pages overview says Page tokens expire while the Login guide says a Page token made from a long-lived user token does not: the token is treated as expiring and an expired one is `AuthExpired`.
+- A Reel has three steps and its post id is not in the answer; the client waits on the video status and returns the video id. The upload URL from the start step is only followed when it is on a `facebook.com` host.
+- A `5xx` while publishing is an unknown outcome: read `recent_posts` before posting again (Meta also refuses a duplicate in a row, `506`).
+
+Not verified: the maximum number of photos in one post, the message length limit, error `220`, the resumable-upload route for local video files (the client takes a public URL), whether `DELETE` of a post needs more than the Page token (one summary said "only select developers", not confirmed), and every live answer. Live check needs a Page you administer, a user token with the permissions above (the user types it) and, for the Unified-login Instagram route, the same Page linked to the Instagram account: not set up while the Meta account is restricted.
