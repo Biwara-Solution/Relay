@@ -39,6 +39,7 @@ pub mod metrics;
 pub mod oauth;
 pub mod rules;
 pub mod secret;
+pub mod telegram;
 pub mod threads;
 pub mod tiktok;
 pub mod token;

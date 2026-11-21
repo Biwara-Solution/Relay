@@ -7404,6 +7404,2097 @@ impl<T> tracing::instrument::Instrument for relay::secret::Secret<T>
 impl<T> tracing::instrument::WithSubscriber for relay::secret::Secret<T>
 impl<T> typenum::type_operators::Same for relay::secret::Secret<T>
 pub type relay::secret::Secret<T>::Output = T
+pub mod relay::telegram
+pub mod relay::telegram::errors
+pub fn relay::telegram::errors::migrated_chat_id(&relay::error::SdkError) -> core::option::Option<i64>
+pub fn relay::telegram::errors::read_error(u16, &[u8]) -> relay::http::ApiError
+pub mod relay::telegram::files
+pub struct relay::telegram::files::FileInfo
+pub relay::telegram::files::FileInfo::file_id: alloc::string::String
+pub relay::telegram::files::FileInfo::file_path: core::option::Option<alloc::string::String>
+pub relay::telegram::files::FileInfo::file_size: core::option::Option<u64>
+pub relay::telegram::files::FileInfo::file_unique_id: alloc::string::String
+impl core::clone::Clone for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::clone(&self) -> relay::telegram::files::FileInfo
+impl core::cmp::Eq for relay::telegram::files::FileInfo
+impl core::cmp::PartialEq for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::eq(&self, &relay::telegram::files::FileInfo) -> bool
+impl core::fmt::Debug for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::files::FileInfo
+impl core::marker::Freeze for relay::telegram::files::FileInfo
+impl core::marker::Send for relay::telegram::files::FileInfo
+impl core::marker::Sync for relay::telegram::files::FileInfo
+impl core::marker::Unpin for relay::telegram::files::FileInfo
+impl core::marker::UnsafeUnpin for relay::telegram::files::FileInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::files::FileInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::files::FileInfo
+impl<T, U> core::convert::Into<U> for relay::telegram::files::FileInfo where U: core::convert::From<T>
+pub fn relay::telegram::files::FileInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::files::FileInfo where U: core::convert::Into<T>
+pub type relay::telegram::files::FileInfo::Error = core::convert::Infallible
+pub fn relay::telegram::files::FileInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::files::FileInfo where U: core::convert::TryFrom<T>
+pub type relay::telegram::files::FileInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::files::FileInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::files::FileInfo where T: core::clone::Clone
+pub type relay::telegram::files::FileInfo::Owned = T
+pub fn relay::telegram::files::FileInfo::clone_into(&self, &mut T)
+pub fn relay::telegram::files::FileInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::files::FileInfo where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::files::FileInfo where T: ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::files::FileInfo where T: ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::files::FileInfo where T: core::clone::Clone
+pub unsafe fn relay::telegram::files::FileInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::files::FileInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::files::FileInfo where T: ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::files::FileInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::files::FileInfo
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::files::FileInfo
+impl<T> typenum::type_operators::Same for relay::telegram::files::FileInfo
+pub type relay::telegram::files::FileInfo::Output = T
+pub mod relay::telegram::format
+pub fn relay::telegram::format::escape_html(&str) -> alloc::string::String
+pub fn relay::telegram::format::escape_markdown_v2(&str) -> alloc::string::String
+pub mod relay::telegram::rules
+pub const relay::telegram::rules::ALBUM_MAX_ITEMS: usize
+pub const relay::telegram::rules::ALBUM_MIN_ITEMS: usize
+pub const relay::telegram::rules::CALLBACK_ANSWER_MAX_CHARS: usize
+pub const relay::telegram::rules::CALLBACK_DATA_MAX_BYTES: usize
+pub const relay::telegram::rules::CAPTION_MAX_CHARS: usize
+pub const relay::telegram::rules::DOWNLOAD_MAX_BYTES: u64
+pub const relay::telegram::rules::FILE_UPLOAD_MAX_BYTES: u64
+pub const relay::telegram::rules::PHOTO_UPLOAD_MAX_BYTES: u64
+pub const relay::telegram::rules::SECRET_TOKEN_MAX_CHARS: usize
+pub const relay::telegram::rules::TEXT_MAX_CHARS: usize
+pub const relay::telegram::rules::UPDATES_MAX_LIMIT: u32
+pub mod relay::telegram::send
+pub enum relay::telegram::send::ChatId
+pub relay::telegram::send::ChatId::Id(i64)
+pub relay::telegram::send::ChatId::Username(alloc::string::String)
+impl core::clone::Clone for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::clone(&self) -> relay::telegram::send::ChatId
+impl core::cmp::Eq for relay::telegram::send::ChatId
+impl core::cmp::PartialEq for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::eq(&self, &relay::telegram::send::ChatId) -> bool
+impl core::fmt::Debug for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::ChatId
+impl core::marker::Freeze for relay::telegram::send::ChatId
+impl core::marker::Send for relay::telegram::send::ChatId
+impl core::marker::Sync for relay::telegram::send::ChatId
+impl core::marker::Unpin for relay::telegram::send::ChatId
+impl core::marker::UnsafeUnpin for relay::telegram::send::ChatId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::ChatId
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::ChatId
+impl<T, U> core::convert::Into<U> for relay::telegram::send::ChatId where U: core::convert::From<T>
+pub fn relay::telegram::send::ChatId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::ChatId where U: core::convert::Into<T>
+pub type relay::telegram::send::ChatId::Error = core::convert::Infallible
+pub fn relay::telegram::send::ChatId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::ChatId where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::ChatId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::ChatId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::ChatId where T: core::clone::Clone
+pub type relay::telegram::send::ChatId::Owned = T
+pub fn relay::telegram::send::ChatId::clone_into(&self, &mut T)
+pub fn relay::telegram::send::ChatId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::ChatId where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::ChatId where T: ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::ChatId where T: ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::ChatId where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::ChatId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::ChatId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::ChatId where T: ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::ChatId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::ChatId
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::ChatId
+impl<T> typenum::type_operators::Same for relay::telegram::send::ChatId
+pub type relay::telegram::send::ChatId::Output = T
+pub enum relay::telegram::send::InlineButton
+pub relay::telegram::send::InlineButton::Callback
+pub relay::telegram::send::InlineButton::Callback::data: alloc::string::String
+pub relay::telegram::send::InlineButton::Callback::text: alloc::string::String
+pub relay::telegram::send::InlineButton::Url
+pub relay::telegram::send::InlineButton::Url::text: alloc::string::String
+pub relay::telegram::send::InlineButton::Url::url: alloc::string::String
+impl core::clone::Clone for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::clone(&self) -> relay::telegram::send::InlineButton
+impl core::cmp::Eq for relay::telegram::send::InlineButton
+impl core::cmp::PartialEq for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::eq(&self, &relay::telegram::send::InlineButton) -> bool
+impl core::fmt::Debug for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::InlineButton
+impl core::marker::Freeze for relay::telegram::send::InlineButton
+impl core::marker::Send for relay::telegram::send::InlineButton
+impl core::marker::Sync for relay::telegram::send::InlineButton
+impl core::marker::Unpin for relay::telegram::send::InlineButton
+impl core::marker::UnsafeUnpin for relay::telegram::send::InlineButton
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::InlineButton
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::InlineButton
+impl<T, U> core::convert::Into<U> for relay::telegram::send::InlineButton where U: core::convert::From<T>
+pub fn relay::telegram::send::InlineButton::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::InlineButton where U: core::convert::Into<T>
+pub type relay::telegram::send::InlineButton::Error = core::convert::Infallible
+pub fn relay::telegram::send::InlineButton::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::InlineButton where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::InlineButton::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::InlineButton::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::InlineButton where T: core::clone::Clone
+pub type relay::telegram::send::InlineButton::Owned = T
+pub fn relay::telegram::send::InlineButton::clone_into(&self, &mut T)
+pub fn relay::telegram::send::InlineButton::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::InlineButton where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::InlineButton where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::InlineButton where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::InlineButton where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::InlineButton::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::InlineButton
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::InlineButton where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::InlineButton::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::InlineButton
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::InlineButton
+impl<T> typenum::type_operators::Same for relay::telegram::send::InlineButton
+pub type relay::telegram::send::InlineButton::Output = T
+pub enum relay::telegram::send::MediaInput
+pub relay::telegram::send::MediaInput::FileId(alloc::string::String)
+pub relay::telegram::send::MediaInput::Upload
+pub relay::telegram::send::MediaInput::Upload::bytes: alloc::vec::Vec<u8>
+pub relay::telegram::send::MediaInput::Upload::filename: alloc::string::String
+pub relay::telegram::send::MediaInput::Upload::mime: alloc::string::String
+pub relay::telegram::send::MediaInput::Url(alloc::string::String)
+impl core::clone::Clone for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::clone(&self) -> relay::telegram::send::MediaInput
+impl core::cmp::Eq for relay::telegram::send::MediaInput
+impl core::cmp::PartialEq for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::eq(&self, &relay::telegram::send::MediaInput) -> bool
+impl core::fmt::Debug for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::MediaInput
+impl core::marker::Freeze for relay::telegram::send::MediaInput
+impl core::marker::Send for relay::telegram::send::MediaInput
+impl core::marker::Sync for relay::telegram::send::MediaInput
+impl core::marker::Unpin for relay::telegram::send::MediaInput
+impl core::marker::UnsafeUnpin for relay::telegram::send::MediaInput
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::MediaInput
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::MediaInput
+impl<T, U> core::convert::Into<U> for relay::telegram::send::MediaInput where U: core::convert::From<T>
+pub fn relay::telegram::send::MediaInput::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::MediaInput where U: core::convert::Into<T>
+pub type relay::telegram::send::MediaInput::Error = core::convert::Infallible
+pub fn relay::telegram::send::MediaInput::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::MediaInput where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::MediaInput::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::MediaInput::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::MediaInput where T: core::clone::Clone
+pub type relay::telegram::send::MediaInput::Owned = T
+pub fn relay::telegram::send::MediaInput::clone_into(&self, &mut T)
+pub fn relay::telegram::send::MediaInput::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::MediaInput where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::MediaInput where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::MediaInput where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::MediaInput where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::MediaInput::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::MediaInput
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::MediaInput where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::MediaInput::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::MediaInput
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::MediaInput
+impl<T> typenum::type_operators::Same for relay::telegram::send::MediaInput
+pub type relay::telegram::send::MediaInput::Output = T
+pub enum relay::telegram::send::MediaKind
+pub relay::telegram::send::MediaKind::Animation
+pub relay::telegram::send::MediaKind::Audio
+pub relay::telegram::send::MediaKind::Document
+pub relay::telegram::send::MediaKind::Photo
+pub relay::telegram::send::MediaKind::Video
+pub relay::telegram::send::MediaKind::Voice
+impl core::clone::Clone for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::clone(&self) -> relay::telegram::send::MediaKind
+impl core::cmp::Eq for relay::telegram::send::MediaKind
+impl core::cmp::PartialEq for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::eq(&self, &relay::telegram::send::MediaKind) -> bool
+impl core::fmt::Debug for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::telegram::send::MediaKind
+impl core::marker::StructuralPartialEq for relay::telegram::send::MediaKind
+impl core::marker::Freeze for relay::telegram::send::MediaKind
+impl core::marker::Send for relay::telegram::send::MediaKind
+impl core::marker::Sync for relay::telegram::send::MediaKind
+impl core::marker::Unpin for relay::telegram::send::MediaKind
+impl core::marker::UnsafeUnpin for relay::telegram::send::MediaKind
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::MediaKind
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::MediaKind
+impl<T, U> core::convert::Into<U> for relay::telegram::send::MediaKind where U: core::convert::From<T>
+pub fn relay::telegram::send::MediaKind::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::MediaKind where U: core::convert::Into<T>
+pub type relay::telegram::send::MediaKind::Error = core::convert::Infallible
+pub fn relay::telegram::send::MediaKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::MediaKind where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::MediaKind::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::MediaKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::MediaKind where T: core::clone::Clone
+pub type relay::telegram::send::MediaKind::Owned = T
+pub fn relay::telegram::send::MediaKind::clone_into(&self, &mut T)
+pub fn relay::telegram::send::MediaKind::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::MediaKind where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::MediaKind where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::MediaKind where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::MediaKind where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::MediaKind::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::MediaKind
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::MediaKind where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::MediaKind::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::MediaKind
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::MediaKind
+impl<T> typenum::type_operators::Same for relay::telegram::send::MediaKind
+pub type relay::telegram::send::MediaKind::Output = T
+pub enum relay::telegram::send::ParseMode
+pub relay::telegram::send::ParseMode::Html
+pub relay::telegram::send::ParseMode::MarkdownV2
+impl core::clone::Clone for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::clone(&self) -> relay::telegram::send::ParseMode
+impl core::cmp::Eq for relay::telegram::send::ParseMode
+impl core::cmp::PartialEq for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::eq(&self, &relay::telegram::send::ParseMode) -> bool
+impl core::fmt::Debug for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::telegram::send::ParseMode
+impl core::marker::StructuralPartialEq for relay::telegram::send::ParseMode
+impl core::marker::Freeze for relay::telegram::send::ParseMode
+impl core::marker::Send for relay::telegram::send::ParseMode
+impl core::marker::Sync for relay::telegram::send::ParseMode
+impl core::marker::Unpin for relay::telegram::send::ParseMode
+impl core::marker::UnsafeUnpin for relay::telegram::send::ParseMode
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::ParseMode
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::ParseMode
+impl<T, U> core::convert::Into<U> for relay::telegram::send::ParseMode where U: core::convert::From<T>
+pub fn relay::telegram::send::ParseMode::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::ParseMode where U: core::convert::Into<T>
+pub type relay::telegram::send::ParseMode::Error = core::convert::Infallible
+pub fn relay::telegram::send::ParseMode::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::ParseMode where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::ParseMode::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::ParseMode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::ParseMode where T: core::clone::Clone
+pub type relay::telegram::send::ParseMode::Owned = T
+pub fn relay::telegram::send::ParseMode::clone_into(&self, &mut T)
+pub fn relay::telegram::send::ParseMode::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::ParseMode where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::ParseMode where T: ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::ParseMode where T: ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::ParseMode where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::ParseMode::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::ParseMode
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::ParseMode where T: ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::ParseMode::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::ParseMode
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::ParseMode
+impl<T> typenum::type_operators::Same for relay::telegram::send::ParseMode
+pub type relay::telegram::send::ParseMode::Output = T
+pub struct relay::telegram::send::AlbumItem
+pub relay::telegram::send::AlbumItem::caption: core::option::Option<alloc::string::String>
+pub relay::telegram::send::AlbumItem::kind: relay::telegram::send::MediaKind
+pub relay::telegram::send::AlbumItem::media: relay::telegram::send::MediaInput
+impl core::clone::Clone for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::clone(&self) -> relay::telegram::send::AlbumItem
+impl core::cmp::Eq for relay::telegram::send::AlbumItem
+impl core::cmp::PartialEq for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::eq(&self, &relay::telegram::send::AlbumItem) -> bool
+impl core::fmt::Debug for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::AlbumItem
+impl core::marker::Freeze for relay::telegram::send::AlbumItem
+impl core::marker::Send for relay::telegram::send::AlbumItem
+impl core::marker::Sync for relay::telegram::send::AlbumItem
+impl core::marker::Unpin for relay::telegram::send::AlbumItem
+impl core::marker::UnsafeUnpin for relay::telegram::send::AlbumItem
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::AlbumItem
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::AlbumItem
+impl<T, U> core::convert::Into<U> for relay::telegram::send::AlbumItem where U: core::convert::From<T>
+pub fn relay::telegram::send::AlbumItem::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::AlbumItem where U: core::convert::Into<T>
+pub type relay::telegram::send::AlbumItem::Error = core::convert::Infallible
+pub fn relay::telegram::send::AlbumItem::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::AlbumItem where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::AlbumItem::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::AlbumItem::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::AlbumItem where T: core::clone::Clone
+pub type relay::telegram::send::AlbumItem::Owned = T
+pub fn relay::telegram::send::AlbumItem::clone_into(&self, &mut T)
+pub fn relay::telegram::send::AlbumItem::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::AlbumItem where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::AlbumItem where T: ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::AlbumItem where T: ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::AlbumItem where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::AlbumItem::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::AlbumItem
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::AlbumItem where T: ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::AlbumItem::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::AlbumItem
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::AlbumItem
+impl<T> typenum::type_operators::Same for relay::telegram::send::AlbumItem
+pub type relay::telegram::send::AlbumItem::Output = T
+pub struct relay::telegram::send::BotInfo
+pub relay::telegram::send::BotInfo::can_join_groups: bool
+pub relay::telegram::send::BotInfo::can_read_all_group_messages: bool
+pub relay::telegram::send::BotInfo::first_name: alloc::string::String
+pub relay::telegram::send::BotInfo::id: i64
+pub relay::telegram::send::BotInfo::username: alloc::string::String
+impl core::clone::Clone for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::clone(&self) -> relay::telegram::send::BotInfo
+impl core::cmp::Eq for relay::telegram::send::BotInfo
+impl core::cmp::PartialEq for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::eq(&self, &relay::telegram::send::BotInfo) -> bool
+impl core::fmt::Debug for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::BotInfo
+impl core::marker::Freeze for relay::telegram::send::BotInfo
+impl core::marker::Send for relay::telegram::send::BotInfo
+impl core::marker::Sync for relay::telegram::send::BotInfo
+impl core::marker::Unpin for relay::telegram::send::BotInfo
+impl core::marker::UnsafeUnpin for relay::telegram::send::BotInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::BotInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::BotInfo
+impl<T, U> core::convert::Into<U> for relay::telegram::send::BotInfo where U: core::convert::From<T>
+pub fn relay::telegram::send::BotInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::BotInfo where U: core::convert::Into<T>
+pub type relay::telegram::send::BotInfo::Error = core::convert::Infallible
+pub fn relay::telegram::send::BotInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::BotInfo where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::BotInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::BotInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::BotInfo where T: core::clone::Clone
+pub type relay::telegram::send::BotInfo::Owned = T
+pub fn relay::telegram::send::BotInfo::clone_into(&self, &mut T)
+pub fn relay::telegram::send::BotInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::BotInfo where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::BotInfo where T: ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::BotInfo where T: ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::BotInfo where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::BotInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::BotInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::BotInfo where T: ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::BotInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::BotInfo
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::BotInfo
+impl<T> typenum::type_operators::Same for relay::telegram::send::BotInfo
+pub type relay::telegram::send::BotInfo::Output = T
+pub struct relay::telegram::send::InlineKeyboard
+pub relay::telegram::send::InlineKeyboard::rows: alloc::vec::Vec<alloc::vec::Vec<relay::telegram::send::InlineButton>>
+impl relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::row(alloc::vec::Vec<relay::telegram::send::InlineButton>) -> relay::telegram::send::InlineKeyboard
+impl core::clone::Clone for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::clone(&self) -> relay::telegram::send::InlineKeyboard
+impl core::cmp::Eq for relay::telegram::send::InlineKeyboard
+impl core::cmp::PartialEq for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::eq(&self, &relay::telegram::send::InlineKeyboard) -> bool
+impl core::default::Default for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::default() -> relay::telegram::send::InlineKeyboard
+impl core::fmt::Debug for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::InlineKeyboard
+impl core::marker::Freeze for relay::telegram::send::InlineKeyboard
+impl core::marker::Send for relay::telegram::send::InlineKeyboard
+impl core::marker::Sync for relay::telegram::send::InlineKeyboard
+impl core::marker::Unpin for relay::telegram::send::InlineKeyboard
+impl core::marker::UnsafeUnpin for relay::telegram::send::InlineKeyboard
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::InlineKeyboard
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::InlineKeyboard
+impl<T, U> core::convert::Into<U> for relay::telegram::send::InlineKeyboard where U: core::convert::From<T>
+pub fn relay::telegram::send::InlineKeyboard::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::InlineKeyboard where U: core::convert::Into<T>
+pub type relay::telegram::send::InlineKeyboard::Error = core::convert::Infallible
+pub fn relay::telegram::send::InlineKeyboard::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::InlineKeyboard where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::InlineKeyboard::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::InlineKeyboard::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::InlineKeyboard where T: core::clone::Clone
+pub type relay::telegram::send::InlineKeyboard::Owned = T
+pub fn relay::telegram::send::InlineKeyboard::clone_into(&self, &mut T)
+pub fn relay::telegram::send::InlineKeyboard::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::InlineKeyboard where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::InlineKeyboard where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::InlineKeyboard where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::InlineKeyboard where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::InlineKeyboard::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::InlineKeyboard
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::InlineKeyboard where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::InlineKeyboard::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::InlineKeyboard
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::InlineKeyboard
+impl<T> typenum::type_operators::Same for relay::telegram::send::InlineKeyboard
+pub type relay::telegram::send::InlineKeyboard::Output = T
+pub struct relay::telegram::send::SendOptions
+pub relay::telegram::send::SendOptions::keyboard: core::option::Option<relay::telegram::send::InlineKeyboard>
+pub relay::telegram::send::SendOptions::no_link_preview: bool
+pub relay::telegram::send::SendOptions::parse_mode: core::option::Option<relay::telegram::send::ParseMode>
+pub relay::telegram::send::SendOptions::protect_content: bool
+pub relay::telegram::send::SendOptions::reply_to: core::option::Option<i64>
+pub relay::telegram::send::SendOptions::silent: bool
+pub relay::telegram::send::SendOptions::thread_id: core::option::Option<i64>
+impl core::clone::Clone for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::clone(&self) -> relay::telegram::send::SendOptions
+impl core::cmp::Eq for relay::telegram::send::SendOptions
+impl core::cmp::PartialEq for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::eq(&self, &relay::telegram::send::SendOptions) -> bool
+impl core::default::Default for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::default() -> relay::telegram::send::SendOptions
+impl core::fmt::Debug for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::SendOptions
+impl core::marker::Freeze for relay::telegram::send::SendOptions
+impl core::marker::Send for relay::telegram::send::SendOptions
+impl core::marker::Sync for relay::telegram::send::SendOptions
+impl core::marker::Unpin for relay::telegram::send::SendOptions
+impl core::marker::UnsafeUnpin for relay::telegram::send::SendOptions
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::SendOptions
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::SendOptions
+impl<T, U> core::convert::Into<U> for relay::telegram::send::SendOptions where U: core::convert::From<T>
+pub fn relay::telegram::send::SendOptions::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::SendOptions where U: core::convert::Into<T>
+pub type relay::telegram::send::SendOptions::Error = core::convert::Infallible
+pub fn relay::telegram::send::SendOptions::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::SendOptions where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::SendOptions::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::SendOptions::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::SendOptions where T: core::clone::Clone
+pub type relay::telegram::send::SendOptions::Owned = T
+pub fn relay::telegram::send::SendOptions::clone_into(&self, &mut T)
+pub fn relay::telegram::send::SendOptions::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::SendOptions where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::SendOptions where T: ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::SendOptions where T: ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::SendOptions where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::SendOptions::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::SendOptions
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::SendOptions where T: ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::SendOptions::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::SendOptions
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::SendOptions
+impl<T> typenum::type_operators::Same for relay::telegram::send::SendOptions
+pub type relay::telegram::send::SendOptions::Output = T
+pub struct relay::telegram::send::SentMessage
+pub relay::telegram::send::SentMessage::chat_id: i64
+pub relay::telegram::send::SentMessage::date: i64
+pub relay::telegram::send::SentMessage::message_id: i64
+impl core::clone::Clone for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::clone(&self) -> relay::telegram::send::SentMessage
+impl core::cmp::Eq for relay::telegram::send::SentMessage
+impl core::cmp::PartialEq for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::eq(&self, &relay::telegram::send::SentMessage) -> bool
+impl core::fmt::Debug for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::SentMessage
+impl core::marker::Freeze for relay::telegram::send::SentMessage
+impl core::marker::Send for relay::telegram::send::SentMessage
+impl core::marker::Sync for relay::telegram::send::SentMessage
+impl core::marker::Unpin for relay::telegram::send::SentMessage
+impl core::marker::UnsafeUnpin for relay::telegram::send::SentMessage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::SentMessage
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::SentMessage
+impl<T, U> core::convert::Into<U> for relay::telegram::send::SentMessage where U: core::convert::From<T>
+pub fn relay::telegram::send::SentMessage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::SentMessage where U: core::convert::Into<T>
+pub type relay::telegram::send::SentMessage::Error = core::convert::Infallible
+pub fn relay::telegram::send::SentMessage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::SentMessage where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::SentMessage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::SentMessage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::SentMessage where T: core::clone::Clone
+pub type relay::telegram::send::SentMessage::Owned = T
+pub fn relay::telegram::send::SentMessage::clone_into(&self, &mut T)
+pub fn relay::telegram::send::SentMessage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::SentMessage where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::SentMessage where T: ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::SentMessage where T: ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::SentMessage where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::SentMessage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::SentMessage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::SentMessage where T: ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::SentMessage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::SentMessage
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::SentMessage
+impl<T> typenum::type_operators::Same for relay::telegram::send::SentMessage
+pub type relay::telegram::send::SentMessage::Output = T
+pub fn relay::telegram::send::album_item(relay::telegram::send::MediaKind, relay::telegram::send::MediaInput, core::option::Option<&str>) -> relay::telegram::send::AlbumItem
+pub mod relay::telegram::updates
+pub struct relay::telegram::updates::WebhookInfo
+pub relay::telegram::updates::WebhookInfo::allowed_updates: alloc::vec::Vec<alloc::string::String>
+pub relay::telegram::updates::WebhookInfo::has_custom_certificate: bool
+pub relay::telegram::updates::WebhookInfo::last_error_date: core::option::Option<i64>
+pub relay::telegram::updates::WebhookInfo::last_error_message: core::option::Option<alloc::string::String>
+pub relay::telegram::updates::WebhookInfo::max_connections: core::option::Option<i64>
+pub relay::telegram::updates::WebhookInfo::pending_update_count: i64
+pub relay::telegram::updates::WebhookInfo::url: alloc::string::String
+impl core::clone::Clone for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::clone(&self) -> relay::telegram::updates::WebhookInfo
+impl core::cmp::Eq for relay::telegram::updates::WebhookInfo
+impl core::cmp::PartialEq for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::eq(&self, &relay::telegram::updates::WebhookInfo) -> bool
+impl core::fmt::Debug for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::updates::WebhookInfo
+impl core::marker::Freeze for relay::telegram::updates::WebhookInfo
+impl core::marker::Send for relay::telegram::updates::WebhookInfo
+impl core::marker::Sync for relay::telegram::updates::WebhookInfo
+impl core::marker::Unpin for relay::telegram::updates::WebhookInfo
+impl core::marker::UnsafeUnpin for relay::telegram::updates::WebhookInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::updates::WebhookInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::updates::WebhookInfo
+impl<T, U> core::convert::Into<U> for relay::telegram::updates::WebhookInfo where U: core::convert::From<T>
+pub fn relay::telegram::updates::WebhookInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::updates::WebhookInfo where U: core::convert::Into<T>
+pub type relay::telegram::updates::WebhookInfo::Error = core::convert::Infallible
+pub fn relay::telegram::updates::WebhookInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::updates::WebhookInfo where U: core::convert::TryFrom<T>
+pub type relay::telegram::updates::WebhookInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::updates::WebhookInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::updates::WebhookInfo where T: core::clone::Clone
+pub type relay::telegram::updates::WebhookInfo::Owned = T
+pub fn relay::telegram::updates::WebhookInfo::clone_into(&self, &mut T)
+pub fn relay::telegram::updates::WebhookInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::updates::WebhookInfo where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::updates::WebhookInfo where T: ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::updates::WebhookInfo where T: ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::updates::WebhookInfo where T: core::clone::Clone
+pub unsafe fn relay::telegram::updates::WebhookInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::updates::WebhookInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::updates::WebhookInfo where T: ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::updates::WebhookInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::updates::WebhookInfo
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::updates::WebhookInfo
+impl<T> typenum::type_operators::Same for relay::telegram::updates::WebhookInfo
+pub type relay::telegram::updates::WebhookInfo::Output = T
+pub fn relay::telegram::updates::is_valid_secret_token(&str) -> bool
+pub mod relay::telegram::webhook
+pub enum relay::telegram::webhook::UpdateKind
+pub relay::telegram::webhook::UpdateKind::CallbackQuery(relay::telegram::webhook::CallbackQuery)
+pub relay::telegram::webhook::UpdateKind::ChannelPost(relay::telegram::webhook::Message)
+pub relay::telegram::webhook::UpdateKind::EditedChannelPost(relay::telegram::webhook::Message)
+pub relay::telegram::webhook::UpdateKind::EditedMessage(relay::telegram::webhook::Message)
+pub relay::telegram::webhook::UpdateKind::Message(relay::telegram::webhook::Message)
+pub relay::telegram::webhook::UpdateKind::Other
+pub relay::telegram::webhook::UpdateKind::Other::name: alloc::string::String
+pub relay::telegram::webhook::UpdateKind::Other::raw: serde_json::value::Value
+impl core::clone::Clone for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::clone(&self) -> relay::telegram::webhook::UpdateKind
+impl core::cmp::PartialEq for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::eq(&self, &relay::telegram::webhook::UpdateKind) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::UpdateKind
+impl core::marker::Freeze for relay::telegram::webhook::UpdateKind
+impl core::marker::Send for relay::telegram::webhook::UpdateKind
+impl core::marker::Sync for relay::telegram::webhook::UpdateKind
+impl core::marker::Unpin for relay::telegram::webhook::UpdateKind
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::UpdateKind
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::UpdateKind
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::UpdateKind
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::UpdateKind where U: core::convert::From<T>
+pub fn relay::telegram::webhook::UpdateKind::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::UpdateKind where U: core::convert::Into<T>
+pub type relay::telegram::webhook::UpdateKind::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::UpdateKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::UpdateKind where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::UpdateKind::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::UpdateKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::UpdateKind where T: core::clone::Clone
+pub type relay::telegram::webhook::UpdateKind::Owned = T
+pub fn relay::telegram::webhook::UpdateKind::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::UpdateKind::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::UpdateKind where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::UpdateKind where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::UpdateKind where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::UpdateKind where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::UpdateKind::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::UpdateKind
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::UpdateKind where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::UpdateKind::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::UpdateKind
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::UpdateKind
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::UpdateKind
+pub type relay::telegram::webhook::UpdateKind::Output = T
+pub struct relay::telegram::webhook::CallbackQuery
+pub relay::telegram::webhook::CallbackQuery::chat_id: core::option::Option<i64>
+pub relay::telegram::webhook::CallbackQuery::data: core::option::Option<alloc::string::String>
+pub relay::telegram::webhook::CallbackQuery::from: relay::telegram::webhook::User
+pub relay::telegram::webhook::CallbackQuery::id: alloc::string::String
+pub relay::telegram::webhook::CallbackQuery::inline_message_id: core::option::Option<alloc::string::String>
+pub relay::telegram::webhook::CallbackQuery::message_id: core::option::Option<i64>
+impl core::clone::Clone for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::clone(&self) -> relay::telegram::webhook::CallbackQuery
+impl core::cmp::Eq for relay::telegram::webhook::CallbackQuery
+impl core::cmp::PartialEq for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::eq(&self, &relay::telegram::webhook::CallbackQuery) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::CallbackQuery
+impl core::marker::Freeze for relay::telegram::webhook::CallbackQuery
+impl core::marker::Send for relay::telegram::webhook::CallbackQuery
+impl core::marker::Sync for relay::telegram::webhook::CallbackQuery
+impl core::marker::Unpin for relay::telegram::webhook::CallbackQuery
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::CallbackQuery
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::CallbackQuery
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::CallbackQuery
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::CallbackQuery where U: core::convert::From<T>
+pub fn relay::telegram::webhook::CallbackQuery::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::CallbackQuery where U: core::convert::Into<T>
+pub type relay::telegram::webhook::CallbackQuery::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::CallbackQuery::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::CallbackQuery where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::CallbackQuery::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::CallbackQuery::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::CallbackQuery where T: core::clone::Clone
+pub type relay::telegram::webhook::CallbackQuery::Owned = T
+pub fn relay::telegram::webhook::CallbackQuery::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::CallbackQuery::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::CallbackQuery where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::CallbackQuery where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::CallbackQuery where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::CallbackQuery where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::CallbackQuery::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::CallbackQuery
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::CallbackQuery where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::CallbackQuery::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::CallbackQuery
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::CallbackQuery
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::CallbackQuery
+pub type relay::telegram::webhook::CallbackQuery::Output = T
+pub struct relay::telegram::webhook::Chat
+pub relay::telegram::webhook::Chat::id: i64
+pub relay::telegram::webhook::Chat::kind: alloc::string::String
+pub relay::telegram::webhook::Chat::title: core::option::Option<alloc::string::String>
+pub relay::telegram::webhook::Chat::username: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::clone(&self) -> relay::telegram::webhook::Chat
+impl core::cmp::Eq for relay::telegram::webhook::Chat
+impl core::cmp::PartialEq for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::eq(&self, &relay::telegram::webhook::Chat) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Chat
+impl core::marker::Freeze for relay::telegram::webhook::Chat
+impl core::marker::Send for relay::telegram::webhook::Chat
+impl core::marker::Sync for relay::telegram::webhook::Chat
+impl core::marker::Unpin for relay::telegram::webhook::Chat
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Chat
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Chat
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Chat
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Chat where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Chat::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Chat where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Chat::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Chat::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Chat where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Chat::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Chat::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Chat where T: core::clone::Clone
+pub type relay::telegram::webhook::Chat::Owned = T
+pub fn relay::telegram::webhook::Chat::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Chat::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Chat where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Chat where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Chat where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Chat where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Chat::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Chat
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Chat where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Chat::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Chat
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Chat
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Chat
+pub type relay::telegram::webhook::Chat::Output = T
+pub struct relay::telegram::webhook::Media
+pub relay::telegram::webhook::Media::file_id: alloc::string::String
+pub relay::telegram::webhook::Media::file_unique_id: alloc::string::String
+pub relay::telegram::webhook::Media::kind: alloc::string::String
+impl core::clone::Clone for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::clone(&self) -> relay::telegram::webhook::Media
+impl core::cmp::Eq for relay::telegram::webhook::Media
+impl core::cmp::PartialEq for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::eq(&self, &relay::telegram::webhook::Media) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Media
+impl core::marker::Freeze for relay::telegram::webhook::Media
+impl core::marker::Send for relay::telegram::webhook::Media
+impl core::marker::Sync for relay::telegram::webhook::Media
+impl core::marker::Unpin for relay::telegram::webhook::Media
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Media
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Media
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Media
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Media where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Media::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Media where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Media::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Media::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Media where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Media::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Media::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Media where T: core::clone::Clone
+pub type relay::telegram::webhook::Media::Owned = T
+pub fn relay::telegram::webhook::Media::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Media::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Media where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Media where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Media where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Media where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Media::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Media
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Media where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Media::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Media
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Media
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Media
+pub type relay::telegram::webhook::Media::Output = T
+pub struct relay::telegram::webhook::Message
+pub relay::telegram::webhook::Message::caption: core::option::Option<alloc::string::String>
+pub relay::telegram::webhook::Message::chat: relay::telegram::webhook::Chat
+pub relay::telegram::webhook::Message::date: i64
+pub relay::telegram::webhook::Message::edit_date: core::option::Option<i64>
+pub relay::telegram::webhook::Message::from: core::option::Option<relay::telegram::webhook::User>
+pub relay::telegram::webhook::Message::media: core::option::Option<relay::telegram::webhook::Media>
+pub relay::telegram::webhook::Message::media_group_id: core::option::Option<alloc::string::String>
+pub relay::telegram::webhook::Message::message_id: i64
+pub relay::telegram::webhook::Message::migrate_to_chat_id: core::option::Option<i64>
+pub relay::telegram::webhook::Message::reply_to_message_id: core::option::Option<i64>
+pub relay::telegram::webhook::Message::text: core::option::Option<alloc::string::String>
+pub relay::telegram::webhook::Message::thread_id: core::option::Option<i64>
+impl core::clone::Clone for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::clone(&self) -> relay::telegram::webhook::Message
+impl core::cmp::Eq for relay::telegram::webhook::Message
+impl core::cmp::PartialEq for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::eq(&self, &relay::telegram::webhook::Message) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Message
+impl core::marker::Freeze for relay::telegram::webhook::Message
+impl core::marker::Send for relay::telegram::webhook::Message
+impl core::marker::Sync for relay::telegram::webhook::Message
+impl core::marker::Unpin for relay::telegram::webhook::Message
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Message
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Message
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Message
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Message where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Message::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Message where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Message::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Message::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Message where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Message::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Message::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Message where T: core::clone::Clone
+pub type relay::telegram::webhook::Message::Owned = T
+pub fn relay::telegram::webhook::Message::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Message::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Message where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Message where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Message where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Message where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Message::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Message
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Message where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Message::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Message
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Message
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Message
+pub type relay::telegram::webhook::Message::Output = T
+pub struct relay::telegram::webhook::Update
+pub relay::telegram::webhook::Update::kind: relay::telegram::webhook::UpdateKind
+pub relay::telegram::webhook::Update::update_id: i64
+impl core::clone::Clone for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::clone(&self) -> relay::telegram::webhook::Update
+impl core::cmp::PartialEq for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::eq(&self, &relay::telegram::webhook::Update) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Update
+impl core::marker::Freeze for relay::telegram::webhook::Update
+impl core::marker::Send for relay::telegram::webhook::Update
+impl core::marker::Sync for relay::telegram::webhook::Update
+impl core::marker::Unpin for relay::telegram::webhook::Update
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Update
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Update
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Update
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Update where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Update::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Update where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Update::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Update::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Update where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Update::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Update::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Update where T: core::clone::Clone
+pub type relay::telegram::webhook::Update::Owned = T
+pub fn relay::telegram::webhook::Update::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Update::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Update where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Update where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Update where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Update where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Update::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Update
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Update where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Update::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Update
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Update
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Update
+pub type relay::telegram::webhook::Update::Output = T
+pub struct relay::telegram::webhook::User
+pub relay::telegram::webhook::User::first_name: alloc::string::String
+pub relay::telegram::webhook::User::id: i64
+pub relay::telegram::webhook::User::is_bot: bool
+pub relay::telegram::webhook::User::username: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::clone(&self) -> relay::telegram::webhook::User
+impl core::cmp::Eq for relay::telegram::webhook::User
+impl core::cmp::PartialEq for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::eq(&self, &relay::telegram::webhook::User) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::User
+impl core::marker::Freeze for relay::telegram::webhook::User
+impl core::marker::Send for relay::telegram::webhook::User
+impl core::marker::Sync for relay::telegram::webhook::User
+impl core::marker::Unpin for relay::telegram::webhook::User
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::User
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::User
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::User
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::User where U: core::convert::From<T>
+pub fn relay::telegram::webhook::User::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::User where U: core::convert::Into<T>
+pub type relay::telegram::webhook::User::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::User::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::User where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::User::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::User::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::User where T: core::clone::Clone
+pub type relay::telegram::webhook::User::Owned = T
+pub fn relay::telegram::webhook::User::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::User::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::User where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::User::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::User where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::User::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::User where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::User::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::User where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::User::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::User
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::User where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::User::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::User::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::User
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::User
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::User
+pub type relay::telegram::webhook::User::Output = T
+pub fn relay::telegram::webhook::parse_update(&[u8]) -> core::result::Result<relay::telegram::webhook::Update, relay::error::SdkError>
+pub fn relay::telegram::webhook::verify_secret_token(&str, &str) -> bool
+pub enum relay::telegram::ChatId
+pub relay::telegram::ChatId::Id(i64)
+pub relay::telegram::ChatId::Username(alloc::string::String)
+impl core::clone::Clone for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::clone(&self) -> relay::telegram::send::ChatId
+impl core::cmp::Eq for relay::telegram::send::ChatId
+impl core::cmp::PartialEq for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::eq(&self, &relay::telegram::send::ChatId) -> bool
+impl core::fmt::Debug for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::ChatId
+impl core::marker::Freeze for relay::telegram::send::ChatId
+impl core::marker::Send for relay::telegram::send::ChatId
+impl core::marker::Sync for relay::telegram::send::ChatId
+impl core::marker::Unpin for relay::telegram::send::ChatId
+impl core::marker::UnsafeUnpin for relay::telegram::send::ChatId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::ChatId
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::ChatId
+impl<T, U> core::convert::Into<U> for relay::telegram::send::ChatId where U: core::convert::From<T>
+pub fn relay::telegram::send::ChatId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::ChatId where U: core::convert::Into<T>
+pub type relay::telegram::send::ChatId::Error = core::convert::Infallible
+pub fn relay::telegram::send::ChatId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::ChatId where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::ChatId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::ChatId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::ChatId where T: core::clone::Clone
+pub type relay::telegram::send::ChatId::Owned = T
+pub fn relay::telegram::send::ChatId::clone_into(&self, &mut T)
+pub fn relay::telegram::send::ChatId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::ChatId where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::ChatId where T: ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::ChatId where T: ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::ChatId where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::ChatId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::ChatId
+pub fn relay::telegram::send::ChatId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::ChatId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::ChatId where T: ?core::marker::Sized
+pub fn relay::telegram::send::ChatId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::ChatId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::ChatId
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::ChatId
+impl<T> typenum::type_operators::Same for relay::telegram::send::ChatId
+pub type relay::telegram::send::ChatId::Output = T
+pub enum relay::telegram::InlineButton
+pub relay::telegram::InlineButton::Callback
+pub relay::telegram::InlineButton::Callback::data: alloc::string::String
+pub relay::telegram::InlineButton::Callback::text: alloc::string::String
+pub relay::telegram::InlineButton::Url
+pub relay::telegram::InlineButton::Url::text: alloc::string::String
+pub relay::telegram::InlineButton::Url::url: alloc::string::String
+impl core::clone::Clone for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::clone(&self) -> relay::telegram::send::InlineButton
+impl core::cmp::Eq for relay::telegram::send::InlineButton
+impl core::cmp::PartialEq for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::eq(&self, &relay::telegram::send::InlineButton) -> bool
+impl core::fmt::Debug for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::InlineButton
+impl core::marker::Freeze for relay::telegram::send::InlineButton
+impl core::marker::Send for relay::telegram::send::InlineButton
+impl core::marker::Sync for relay::telegram::send::InlineButton
+impl core::marker::Unpin for relay::telegram::send::InlineButton
+impl core::marker::UnsafeUnpin for relay::telegram::send::InlineButton
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::InlineButton
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::InlineButton
+impl<T, U> core::convert::Into<U> for relay::telegram::send::InlineButton where U: core::convert::From<T>
+pub fn relay::telegram::send::InlineButton::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::InlineButton where U: core::convert::Into<T>
+pub type relay::telegram::send::InlineButton::Error = core::convert::Infallible
+pub fn relay::telegram::send::InlineButton::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::InlineButton where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::InlineButton::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::InlineButton::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::InlineButton where T: core::clone::Clone
+pub type relay::telegram::send::InlineButton::Owned = T
+pub fn relay::telegram::send::InlineButton::clone_into(&self, &mut T)
+pub fn relay::telegram::send::InlineButton::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::InlineButton where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::InlineButton where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::InlineButton where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::InlineButton where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::InlineButton::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::InlineButton
+pub fn relay::telegram::send::InlineButton::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::InlineButton
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::InlineButton where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineButton::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::InlineButton::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::InlineButton
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::InlineButton
+impl<T> typenum::type_operators::Same for relay::telegram::send::InlineButton
+pub type relay::telegram::send::InlineButton::Output = T
+pub enum relay::telegram::MediaInput
+pub relay::telegram::MediaInput::FileId(alloc::string::String)
+pub relay::telegram::MediaInput::Upload
+pub relay::telegram::MediaInput::Upload::bytes: alloc::vec::Vec<u8>
+pub relay::telegram::MediaInput::Upload::filename: alloc::string::String
+pub relay::telegram::MediaInput::Upload::mime: alloc::string::String
+pub relay::telegram::MediaInput::Url(alloc::string::String)
+impl core::clone::Clone for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::clone(&self) -> relay::telegram::send::MediaInput
+impl core::cmp::Eq for relay::telegram::send::MediaInput
+impl core::cmp::PartialEq for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::eq(&self, &relay::telegram::send::MediaInput) -> bool
+impl core::fmt::Debug for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::MediaInput
+impl core::marker::Freeze for relay::telegram::send::MediaInput
+impl core::marker::Send for relay::telegram::send::MediaInput
+impl core::marker::Sync for relay::telegram::send::MediaInput
+impl core::marker::Unpin for relay::telegram::send::MediaInput
+impl core::marker::UnsafeUnpin for relay::telegram::send::MediaInput
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::MediaInput
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::MediaInput
+impl<T, U> core::convert::Into<U> for relay::telegram::send::MediaInput where U: core::convert::From<T>
+pub fn relay::telegram::send::MediaInput::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::MediaInput where U: core::convert::Into<T>
+pub type relay::telegram::send::MediaInput::Error = core::convert::Infallible
+pub fn relay::telegram::send::MediaInput::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::MediaInput where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::MediaInput::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::MediaInput::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::MediaInput where T: core::clone::Clone
+pub type relay::telegram::send::MediaInput::Owned = T
+pub fn relay::telegram::send::MediaInput::clone_into(&self, &mut T)
+pub fn relay::telegram::send::MediaInput::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::MediaInput where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::MediaInput where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::MediaInput where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::MediaInput where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::MediaInput::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::MediaInput
+pub fn relay::telegram::send::MediaInput::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::MediaInput
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::MediaInput where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaInput::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::MediaInput::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::MediaInput
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::MediaInput
+impl<T> typenum::type_operators::Same for relay::telegram::send::MediaInput
+pub type relay::telegram::send::MediaInput::Output = T
+pub enum relay::telegram::MediaKind
+pub relay::telegram::MediaKind::Animation
+pub relay::telegram::MediaKind::Audio
+pub relay::telegram::MediaKind::Document
+pub relay::telegram::MediaKind::Photo
+pub relay::telegram::MediaKind::Video
+pub relay::telegram::MediaKind::Voice
+impl core::clone::Clone for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::clone(&self) -> relay::telegram::send::MediaKind
+impl core::cmp::Eq for relay::telegram::send::MediaKind
+impl core::cmp::PartialEq for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::eq(&self, &relay::telegram::send::MediaKind) -> bool
+impl core::fmt::Debug for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::telegram::send::MediaKind
+impl core::marker::StructuralPartialEq for relay::telegram::send::MediaKind
+impl core::marker::Freeze for relay::telegram::send::MediaKind
+impl core::marker::Send for relay::telegram::send::MediaKind
+impl core::marker::Sync for relay::telegram::send::MediaKind
+impl core::marker::Unpin for relay::telegram::send::MediaKind
+impl core::marker::UnsafeUnpin for relay::telegram::send::MediaKind
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::MediaKind
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::MediaKind
+impl<T, U> core::convert::Into<U> for relay::telegram::send::MediaKind where U: core::convert::From<T>
+pub fn relay::telegram::send::MediaKind::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::MediaKind where U: core::convert::Into<T>
+pub type relay::telegram::send::MediaKind::Error = core::convert::Infallible
+pub fn relay::telegram::send::MediaKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::MediaKind where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::MediaKind::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::MediaKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::MediaKind where T: core::clone::Clone
+pub type relay::telegram::send::MediaKind::Owned = T
+pub fn relay::telegram::send::MediaKind::clone_into(&self, &mut T)
+pub fn relay::telegram::send::MediaKind::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::MediaKind where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::MediaKind where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::MediaKind where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::MediaKind where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::MediaKind::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::MediaKind
+pub fn relay::telegram::send::MediaKind::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::MediaKind
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::MediaKind where T: ?core::marker::Sized
+pub fn relay::telegram::send::MediaKind::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::MediaKind::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::MediaKind
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::MediaKind
+impl<T> typenum::type_operators::Same for relay::telegram::send::MediaKind
+pub type relay::telegram::send::MediaKind::Output = T
+pub enum relay::telegram::ParseMode
+pub relay::telegram::ParseMode::Html
+pub relay::telegram::ParseMode::MarkdownV2
+impl core::clone::Clone for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::clone(&self) -> relay::telegram::send::ParseMode
+impl core::cmp::Eq for relay::telegram::send::ParseMode
+impl core::cmp::PartialEq for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::eq(&self, &relay::telegram::send::ParseMode) -> bool
+impl core::fmt::Debug for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::telegram::send::ParseMode
+impl core::marker::StructuralPartialEq for relay::telegram::send::ParseMode
+impl core::marker::Freeze for relay::telegram::send::ParseMode
+impl core::marker::Send for relay::telegram::send::ParseMode
+impl core::marker::Sync for relay::telegram::send::ParseMode
+impl core::marker::Unpin for relay::telegram::send::ParseMode
+impl core::marker::UnsafeUnpin for relay::telegram::send::ParseMode
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::ParseMode
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::ParseMode
+impl<T, U> core::convert::Into<U> for relay::telegram::send::ParseMode where U: core::convert::From<T>
+pub fn relay::telegram::send::ParseMode::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::ParseMode where U: core::convert::Into<T>
+pub type relay::telegram::send::ParseMode::Error = core::convert::Infallible
+pub fn relay::telegram::send::ParseMode::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::ParseMode where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::ParseMode::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::ParseMode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::ParseMode where T: core::clone::Clone
+pub type relay::telegram::send::ParseMode::Owned = T
+pub fn relay::telegram::send::ParseMode::clone_into(&self, &mut T)
+pub fn relay::telegram::send::ParseMode::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::ParseMode where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::ParseMode where T: ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::ParseMode where T: ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::ParseMode where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::ParseMode::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::ParseMode
+pub fn relay::telegram::send::ParseMode::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::ParseMode
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::ParseMode where T: ?core::marker::Sized
+pub fn relay::telegram::send::ParseMode::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::ParseMode::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::ParseMode
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::ParseMode
+impl<T> typenum::type_operators::Same for relay::telegram::send::ParseMode
+pub type relay::telegram::send::ParseMode::Output = T
+pub enum relay::telegram::UpdateKind
+pub relay::telegram::UpdateKind::CallbackQuery(relay::telegram::webhook::CallbackQuery)
+pub relay::telegram::UpdateKind::ChannelPost(relay::telegram::webhook::Message)
+pub relay::telegram::UpdateKind::EditedChannelPost(relay::telegram::webhook::Message)
+pub relay::telegram::UpdateKind::EditedMessage(relay::telegram::webhook::Message)
+pub relay::telegram::UpdateKind::Message(relay::telegram::webhook::Message)
+pub relay::telegram::UpdateKind::Other
+pub relay::telegram::UpdateKind::Other::name: alloc::string::String
+pub relay::telegram::UpdateKind::Other::raw: serde_json::value::Value
+impl core::clone::Clone for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::clone(&self) -> relay::telegram::webhook::UpdateKind
+impl core::cmp::PartialEq for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::eq(&self, &relay::telegram::webhook::UpdateKind) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::UpdateKind
+impl core::marker::Freeze for relay::telegram::webhook::UpdateKind
+impl core::marker::Send for relay::telegram::webhook::UpdateKind
+impl core::marker::Sync for relay::telegram::webhook::UpdateKind
+impl core::marker::Unpin for relay::telegram::webhook::UpdateKind
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::UpdateKind
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::UpdateKind
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::UpdateKind
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::UpdateKind where U: core::convert::From<T>
+pub fn relay::telegram::webhook::UpdateKind::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::UpdateKind where U: core::convert::Into<T>
+pub type relay::telegram::webhook::UpdateKind::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::UpdateKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::UpdateKind where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::UpdateKind::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::UpdateKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::UpdateKind where T: core::clone::Clone
+pub type relay::telegram::webhook::UpdateKind::Owned = T
+pub fn relay::telegram::webhook::UpdateKind::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::UpdateKind::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::UpdateKind where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::UpdateKind where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::UpdateKind where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::UpdateKind where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::UpdateKind::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::UpdateKind
+pub fn relay::telegram::webhook::UpdateKind::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::UpdateKind
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::UpdateKind where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::UpdateKind::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::UpdateKind::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::UpdateKind
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::UpdateKind
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::UpdateKind
+pub type relay::telegram::webhook::UpdateKind::Output = T
+pub struct relay::telegram::AlbumItem
+pub relay::telegram::AlbumItem::caption: core::option::Option<alloc::string::String>
+pub relay::telegram::AlbumItem::kind: relay::telegram::send::MediaKind
+pub relay::telegram::AlbumItem::media: relay::telegram::send::MediaInput
+impl core::clone::Clone for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::clone(&self) -> relay::telegram::send::AlbumItem
+impl core::cmp::Eq for relay::telegram::send::AlbumItem
+impl core::cmp::PartialEq for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::eq(&self, &relay::telegram::send::AlbumItem) -> bool
+impl core::fmt::Debug for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::AlbumItem
+impl core::marker::Freeze for relay::telegram::send::AlbumItem
+impl core::marker::Send for relay::telegram::send::AlbumItem
+impl core::marker::Sync for relay::telegram::send::AlbumItem
+impl core::marker::Unpin for relay::telegram::send::AlbumItem
+impl core::marker::UnsafeUnpin for relay::telegram::send::AlbumItem
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::AlbumItem
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::AlbumItem
+impl<T, U> core::convert::Into<U> for relay::telegram::send::AlbumItem where U: core::convert::From<T>
+pub fn relay::telegram::send::AlbumItem::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::AlbumItem where U: core::convert::Into<T>
+pub type relay::telegram::send::AlbumItem::Error = core::convert::Infallible
+pub fn relay::telegram::send::AlbumItem::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::AlbumItem where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::AlbumItem::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::AlbumItem::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::AlbumItem where T: core::clone::Clone
+pub type relay::telegram::send::AlbumItem::Owned = T
+pub fn relay::telegram::send::AlbumItem::clone_into(&self, &mut T)
+pub fn relay::telegram::send::AlbumItem::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::AlbumItem where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::AlbumItem where T: ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::AlbumItem where T: ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::AlbumItem where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::AlbumItem::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::AlbumItem
+pub fn relay::telegram::send::AlbumItem::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::AlbumItem
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::AlbumItem where T: ?core::marker::Sized
+pub fn relay::telegram::send::AlbumItem::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::AlbumItem::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::AlbumItem
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::AlbumItem
+impl<T> typenum::type_operators::Same for relay::telegram::send::AlbumItem
+pub type relay::telegram::send::AlbumItem::Output = T
+pub struct relay::telegram::BotInfo
+pub relay::telegram::BotInfo::can_join_groups: bool
+pub relay::telegram::BotInfo::can_read_all_group_messages: bool
+pub relay::telegram::BotInfo::first_name: alloc::string::String
+pub relay::telegram::BotInfo::id: i64
+pub relay::telegram::BotInfo::username: alloc::string::String
+impl core::clone::Clone for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::clone(&self) -> relay::telegram::send::BotInfo
+impl core::cmp::Eq for relay::telegram::send::BotInfo
+impl core::cmp::PartialEq for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::eq(&self, &relay::telegram::send::BotInfo) -> bool
+impl core::fmt::Debug for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::BotInfo
+impl core::marker::Freeze for relay::telegram::send::BotInfo
+impl core::marker::Send for relay::telegram::send::BotInfo
+impl core::marker::Sync for relay::telegram::send::BotInfo
+impl core::marker::Unpin for relay::telegram::send::BotInfo
+impl core::marker::UnsafeUnpin for relay::telegram::send::BotInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::BotInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::BotInfo
+impl<T, U> core::convert::Into<U> for relay::telegram::send::BotInfo where U: core::convert::From<T>
+pub fn relay::telegram::send::BotInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::BotInfo where U: core::convert::Into<T>
+pub type relay::telegram::send::BotInfo::Error = core::convert::Infallible
+pub fn relay::telegram::send::BotInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::BotInfo where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::BotInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::BotInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::BotInfo where T: core::clone::Clone
+pub type relay::telegram::send::BotInfo::Owned = T
+pub fn relay::telegram::send::BotInfo::clone_into(&self, &mut T)
+pub fn relay::telegram::send::BotInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::BotInfo where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::BotInfo where T: ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::BotInfo where T: ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::BotInfo where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::BotInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::BotInfo
+pub fn relay::telegram::send::BotInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::BotInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::BotInfo where T: ?core::marker::Sized
+pub fn relay::telegram::send::BotInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::BotInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::BotInfo
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::BotInfo
+impl<T> typenum::type_operators::Same for relay::telegram::send::BotInfo
+pub type relay::telegram::send::BotInfo::Output = T
+pub struct relay::telegram::CallbackQuery
+pub relay::telegram::CallbackQuery::chat_id: core::option::Option<i64>
+pub relay::telegram::CallbackQuery::data: core::option::Option<alloc::string::String>
+pub relay::telegram::CallbackQuery::from: relay::telegram::webhook::User
+pub relay::telegram::CallbackQuery::id: alloc::string::String
+pub relay::telegram::CallbackQuery::inline_message_id: core::option::Option<alloc::string::String>
+pub relay::telegram::CallbackQuery::message_id: core::option::Option<i64>
+impl core::clone::Clone for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::clone(&self) -> relay::telegram::webhook::CallbackQuery
+impl core::cmp::Eq for relay::telegram::webhook::CallbackQuery
+impl core::cmp::PartialEq for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::eq(&self, &relay::telegram::webhook::CallbackQuery) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::CallbackQuery
+impl core::marker::Freeze for relay::telegram::webhook::CallbackQuery
+impl core::marker::Send for relay::telegram::webhook::CallbackQuery
+impl core::marker::Sync for relay::telegram::webhook::CallbackQuery
+impl core::marker::Unpin for relay::telegram::webhook::CallbackQuery
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::CallbackQuery
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::CallbackQuery
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::CallbackQuery
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::CallbackQuery where U: core::convert::From<T>
+pub fn relay::telegram::webhook::CallbackQuery::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::CallbackQuery where U: core::convert::Into<T>
+pub type relay::telegram::webhook::CallbackQuery::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::CallbackQuery::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::CallbackQuery where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::CallbackQuery::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::CallbackQuery::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::CallbackQuery where T: core::clone::Clone
+pub type relay::telegram::webhook::CallbackQuery::Owned = T
+pub fn relay::telegram::webhook::CallbackQuery::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::CallbackQuery::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::CallbackQuery where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::CallbackQuery where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::CallbackQuery where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::CallbackQuery where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::CallbackQuery::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::CallbackQuery
+pub fn relay::telegram::webhook::CallbackQuery::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::CallbackQuery
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::CallbackQuery where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::CallbackQuery::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::CallbackQuery::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::CallbackQuery
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::CallbackQuery
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::CallbackQuery
+pub type relay::telegram::webhook::CallbackQuery::Output = T
+pub struct relay::telegram::Chat
+pub relay::telegram::Chat::id: i64
+pub relay::telegram::Chat::kind: alloc::string::String
+pub relay::telegram::Chat::title: core::option::Option<alloc::string::String>
+pub relay::telegram::Chat::username: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::clone(&self) -> relay::telegram::webhook::Chat
+impl core::cmp::Eq for relay::telegram::webhook::Chat
+impl core::cmp::PartialEq for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::eq(&self, &relay::telegram::webhook::Chat) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Chat
+impl core::marker::Freeze for relay::telegram::webhook::Chat
+impl core::marker::Send for relay::telegram::webhook::Chat
+impl core::marker::Sync for relay::telegram::webhook::Chat
+impl core::marker::Unpin for relay::telegram::webhook::Chat
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Chat
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Chat
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Chat
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Chat where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Chat::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Chat where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Chat::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Chat::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Chat where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Chat::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Chat::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Chat where T: core::clone::Clone
+pub type relay::telegram::webhook::Chat::Owned = T
+pub fn relay::telegram::webhook::Chat::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Chat::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Chat where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Chat where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Chat where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Chat where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Chat::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Chat
+pub fn relay::telegram::webhook::Chat::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Chat
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Chat where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Chat::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Chat::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Chat
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Chat
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Chat
+pub type relay::telegram::webhook::Chat::Output = T
+pub struct relay::telegram::FileInfo
+pub relay::telegram::FileInfo::file_id: alloc::string::String
+pub relay::telegram::FileInfo::file_path: core::option::Option<alloc::string::String>
+pub relay::telegram::FileInfo::file_size: core::option::Option<u64>
+pub relay::telegram::FileInfo::file_unique_id: alloc::string::String
+impl core::clone::Clone for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::clone(&self) -> relay::telegram::files::FileInfo
+impl core::cmp::Eq for relay::telegram::files::FileInfo
+impl core::cmp::PartialEq for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::eq(&self, &relay::telegram::files::FileInfo) -> bool
+impl core::fmt::Debug for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::files::FileInfo
+impl core::marker::Freeze for relay::telegram::files::FileInfo
+impl core::marker::Send for relay::telegram::files::FileInfo
+impl core::marker::Sync for relay::telegram::files::FileInfo
+impl core::marker::Unpin for relay::telegram::files::FileInfo
+impl core::marker::UnsafeUnpin for relay::telegram::files::FileInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::files::FileInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::files::FileInfo
+impl<T, U> core::convert::Into<U> for relay::telegram::files::FileInfo where U: core::convert::From<T>
+pub fn relay::telegram::files::FileInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::files::FileInfo where U: core::convert::Into<T>
+pub type relay::telegram::files::FileInfo::Error = core::convert::Infallible
+pub fn relay::telegram::files::FileInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::files::FileInfo where U: core::convert::TryFrom<T>
+pub type relay::telegram::files::FileInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::files::FileInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::files::FileInfo where T: core::clone::Clone
+pub type relay::telegram::files::FileInfo::Owned = T
+pub fn relay::telegram::files::FileInfo::clone_into(&self, &mut T)
+pub fn relay::telegram::files::FileInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::files::FileInfo where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::files::FileInfo where T: ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::files::FileInfo where T: ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::files::FileInfo where T: core::clone::Clone
+pub unsafe fn relay::telegram::files::FileInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::files::FileInfo
+pub fn relay::telegram::files::FileInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::files::FileInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::files::FileInfo where T: ?core::marker::Sized
+pub fn relay::telegram::files::FileInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::files::FileInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::files::FileInfo
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::files::FileInfo
+impl<T> typenum::type_operators::Same for relay::telegram::files::FileInfo
+pub type relay::telegram::files::FileInfo::Output = T
+pub struct relay::telegram::InlineKeyboard
+pub relay::telegram::InlineKeyboard::rows: alloc::vec::Vec<alloc::vec::Vec<relay::telegram::send::InlineButton>>
+impl relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::row(alloc::vec::Vec<relay::telegram::send::InlineButton>) -> relay::telegram::send::InlineKeyboard
+impl core::clone::Clone for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::clone(&self) -> relay::telegram::send::InlineKeyboard
+impl core::cmp::Eq for relay::telegram::send::InlineKeyboard
+impl core::cmp::PartialEq for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::eq(&self, &relay::telegram::send::InlineKeyboard) -> bool
+impl core::default::Default for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::default() -> relay::telegram::send::InlineKeyboard
+impl core::fmt::Debug for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::InlineKeyboard
+impl core::marker::Freeze for relay::telegram::send::InlineKeyboard
+impl core::marker::Send for relay::telegram::send::InlineKeyboard
+impl core::marker::Sync for relay::telegram::send::InlineKeyboard
+impl core::marker::Unpin for relay::telegram::send::InlineKeyboard
+impl core::marker::UnsafeUnpin for relay::telegram::send::InlineKeyboard
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::InlineKeyboard
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::InlineKeyboard
+impl<T, U> core::convert::Into<U> for relay::telegram::send::InlineKeyboard where U: core::convert::From<T>
+pub fn relay::telegram::send::InlineKeyboard::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::InlineKeyboard where U: core::convert::Into<T>
+pub type relay::telegram::send::InlineKeyboard::Error = core::convert::Infallible
+pub fn relay::telegram::send::InlineKeyboard::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::InlineKeyboard where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::InlineKeyboard::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::InlineKeyboard::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::InlineKeyboard where T: core::clone::Clone
+pub type relay::telegram::send::InlineKeyboard::Owned = T
+pub fn relay::telegram::send::InlineKeyboard::clone_into(&self, &mut T)
+pub fn relay::telegram::send::InlineKeyboard::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::InlineKeyboard where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::InlineKeyboard where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::InlineKeyboard where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::InlineKeyboard where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::InlineKeyboard::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::InlineKeyboard
+pub fn relay::telegram::send::InlineKeyboard::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::InlineKeyboard
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::InlineKeyboard where T: ?core::marker::Sized
+pub fn relay::telegram::send::InlineKeyboard::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::InlineKeyboard::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::InlineKeyboard
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::InlineKeyboard
+impl<T> typenum::type_operators::Same for relay::telegram::send::InlineKeyboard
+pub type relay::telegram::send::InlineKeyboard::Output = T
+pub struct relay::telegram::Media
+pub relay::telegram::Media::file_id: alloc::string::String
+pub relay::telegram::Media::file_unique_id: alloc::string::String
+pub relay::telegram::Media::kind: alloc::string::String
+impl core::clone::Clone for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::clone(&self) -> relay::telegram::webhook::Media
+impl core::cmp::Eq for relay::telegram::webhook::Media
+impl core::cmp::PartialEq for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::eq(&self, &relay::telegram::webhook::Media) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Media
+impl core::marker::Freeze for relay::telegram::webhook::Media
+impl core::marker::Send for relay::telegram::webhook::Media
+impl core::marker::Sync for relay::telegram::webhook::Media
+impl core::marker::Unpin for relay::telegram::webhook::Media
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Media
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Media
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Media
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Media where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Media::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Media where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Media::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Media::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Media where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Media::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Media::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Media where T: core::clone::Clone
+pub type relay::telegram::webhook::Media::Owned = T
+pub fn relay::telegram::webhook::Media::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Media::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Media where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Media where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Media where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Media where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Media::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Media
+pub fn relay::telegram::webhook::Media::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Media
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Media where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Media::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Media::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Media
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Media
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Media
+pub type relay::telegram::webhook::Media::Output = T
+pub struct relay::telegram::Message
+pub relay::telegram::Message::caption: core::option::Option<alloc::string::String>
+pub relay::telegram::Message::chat: relay::telegram::webhook::Chat
+pub relay::telegram::Message::date: i64
+pub relay::telegram::Message::edit_date: core::option::Option<i64>
+pub relay::telegram::Message::from: core::option::Option<relay::telegram::webhook::User>
+pub relay::telegram::Message::media: core::option::Option<relay::telegram::webhook::Media>
+pub relay::telegram::Message::media_group_id: core::option::Option<alloc::string::String>
+pub relay::telegram::Message::message_id: i64
+pub relay::telegram::Message::migrate_to_chat_id: core::option::Option<i64>
+pub relay::telegram::Message::reply_to_message_id: core::option::Option<i64>
+pub relay::telegram::Message::text: core::option::Option<alloc::string::String>
+pub relay::telegram::Message::thread_id: core::option::Option<i64>
+impl core::clone::Clone for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::clone(&self) -> relay::telegram::webhook::Message
+impl core::cmp::Eq for relay::telegram::webhook::Message
+impl core::cmp::PartialEq for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::eq(&self, &relay::telegram::webhook::Message) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Message
+impl core::marker::Freeze for relay::telegram::webhook::Message
+impl core::marker::Send for relay::telegram::webhook::Message
+impl core::marker::Sync for relay::telegram::webhook::Message
+impl core::marker::Unpin for relay::telegram::webhook::Message
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Message
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Message
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Message
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Message where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Message::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Message where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Message::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Message::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Message where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Message::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Message::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Message where T: core::clone::Clone
+pub type relay::telegram::webhook::Message::Owned = T
+pub fn relay::telegram::webhook::Message::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Message::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Message where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Message where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Message where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Message where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Message::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Message
+pub fn relay::telegram::webhook::Message::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Message
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Message where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Message::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Message::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Message
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Message
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Message
+pub type relay::telegram::webhook::Message::Output = T
+pub struct relay::telegram::SendOptions
+pub relay::telegram::SendOptions::keyboard: core::option::Option<relay::telegram::send::InlineKeyboard>
+pub relay::telegram::SendOptions::no_link_preview: bool
+pub relay::telegram::SendOptions::parse_mode: core::option::Option<relay::telegram::send::ParseMode>
+pub relay::telegram::SendOptions::protect_content: bool
+pub relay::telegram::SendOptions::reply_to: core::option::Option<i64>
+pub relay::telegram::SendOptions::silent: bool
+pub relay::telegram::SendOptions::thread_id: core::option::Option<i64>
+impl core::clone::Clone for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::clone(&self) -> relay::telegram::send::SendOptions
+impl core::cmp::Eq for relay::telegram::send::SendOptions
+impl core::cmp::PartialEq for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::eq(&self, &relay::telegram::send::SendOptions) -> bool
+impl core::default::Default for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::default() -> relay::telegram::send::SendOptions
+impl core::fmt::Debug for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::SendOptions
+impl core::marker::Freeze for relay::telegram::send::SendOptions
+impl core::marker::Send for relay::telegram::send::SendOptions
+impl core::marker::Sync for relay::telegram::send::SendOptions
+impl core::marker::Unpin for relay::telegram::send::SendOptions
+impl core::marker::UnsafeUnpin for relay::telegram::send::SendOptions
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::SendOptions
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::SendOptions
+impl<T, U> core::convert::Into<U> for relay::telegram::send::SendOptions where U: core::convert::From<T>
+pub fn relay::telegram::send::SendOptions::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::SendOptions where U: core::convert::Into<T>
+pub type relay::telegram::send::SendOptions::Error = core::convert::Infallible
+pub fn relay::telegram::send::SendOptions::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::SendOptions where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::SendOptions::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::SendOptions::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::SendOptions where T: core::clone::Clone
+pub type relay::telegram::send::SendOptions::Owned = T
+pub fn relay::telegram::send::SendOptions::clone_into(&self, &mut T)
+pub fn relay::telegram::send::SendOptions::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::SendOptions where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::SendOptions where T: ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::SendOptions where T: ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::SendOptions where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::SendOptions::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::SendOptions
+pub fn relay::telegram::send::SendOptions::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::SendOptions
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::SendOptions where T: ?core::marker::Sized
+pub fn relay::telegram::send::SendOptions::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::SendOptions::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::SendOptions
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::SendOptions
+impl<T> typenum::type_operators::Same for relay::telegram::send::SendOptions
+pub type relay::telegram::send::SendOptions::Output = T
+pub struct relay::telegram::SentMessage
+pub relay::telegram::SentMessage::chat_id: i64
+pub relay::telegram::SentMessage::date: i64
+pub relay::telegram::SentMessage::message_id: i64
+impl core::clone::Clone for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::clone(&self) -> relay::telegram::send::SentMessage
+impl core::cmp::Eq for relay::telegram::send::SentMessage
+impl core::cmp::PartialEq for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::eq(&self, &relay::telegram::send::SentMessage) -> bool
+impl core::fmt::Debug for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::send::SentMessage
+impl core::marker::Freeze for relay::telegram::send::SentMessage
+impl core::marker::Send for relay::telegram::send::SentMessage
+impl core::marker::Sync for relay::telegram::send::SentMessage
+impl core::marker::Unpin for relay::telegram::send::SentMessage
+impl core::marker::UnsafeUnpin for relay::telegram::send::SentMessage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::send::SentMessage
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::send::SentMessage
+impl<T, U> core::convert::Into<U> for relay::telegram::send::SentMessage where U: core::convert::From<T>
+pub fn relay::telegram::send::SentMessage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::send::SentMessage where U: core::convert::Into<T>
+pub type relay::telegram::send::SentMessage::Error = core::convert::Infallible
+pub fn relay::telegram::send::SentMessage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::send::SentMessage where U: core::convert::TryFrom<T>
+pub type relay::telegram::send::SentMessage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::send::SentMessage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::send::SentMessage where T: core::clone::Clone
+pub type relay::telegram::send::SentMessage::Owned = T
+pub fn relay::telegram::send::SentMessage::clone_into(&self, &mut T)
+pub fn relay::telegram::send::SentMessage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::send::SentMessage where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::send::SentMessage where T: ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::send::SentMessage where T: ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::send::SentMessage where T: core::clone::Clone
+pub unsafe fn relay::telegram::send::SentMessage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::send::SentMessage
+pub fn relay::telegram::send::SentMessage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::send::SentMessage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::send::SentMessage where T: ?core::marker::Sized
+pub fn relay::telegram::send::SentMessage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::send::SentMessage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::send::SentMessage
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::send::SentMessage
+impl<T> typenum::type_operators::Same for relay::telegram::send::SentMessage
+pub type relay::telegram::send::SentMessage::Output = T
+pub struct relay::telegram::Telegram
+impl relay::telegram::Telegram
+pub async fn relay::telegram::Telegram::answer_callback_query(&self, &relay::secret::Secret<alloc::string::String>, &str, core::option::Option<&str>, bool) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::telegram::Telegram::copy_message(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::send::ChatId, &relay::telegram::send::ChatId, i64, &relay::telegram::send::SendOptions) -> core::result::Result<i64, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::delete_message(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::send::ChatId, i64) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::telegram::Telegram::edit_message_caption(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::send::ChatId, i64, &str, &relay::telegram::send::SendOptions) -> core::result::Result<relay::telegram::send::SentMessage, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::edit_message_text(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::send::ChatId, i64, &str, &relay::telegram::send::SendOptions) -> core::result::Result<relay::telegram::send::SentMessage, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::get_me(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::telegram::send::BotInfo, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::send_album(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::send::ChatId, &[relay::telegram::send::AlbumItem], &relay::telegram::send::SendOptions) -> core::result::Result<alloc::vec::Vec<relay::telegram::send::SentMessage>, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::send_media(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::send::ChatId, relay::telegram::send::MediaKind, &relay::telegram::send::MediaInput, core::option::Option<&str>, &relay::telegram::send::SendOptions) -> core::result::Result<relay::telegram::send::SentMessage, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::send_message(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::send::ChatId, &str, &relay::telegram::send::SendOptions) -> core::result::Result<relay::telegram::send::SentMessage, relay::error::SdkError>
+impl relay::telegram::Telegram
+pub async fn relay::telegram::Telegram::delete_webhook(&self, &relay::secret::Secret<alloc::string::String>, bool) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::telegram::Telegram::get_updates(&self, &relay::secret::Secret<alloc::string::String>, core::option::Option<i64>, u32, core::time::Duration, core::option::Option<&[&str]>) -> core::result::Result<alloc::vec::Vec<relay::telegram::webhook::Update>, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::set_webhook(&self, &relay::secret::Secret<alloc::string::String>, &str, core::option::Option<&str>, core::option::Option<&[&str]>, bool) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::telegram::Telegram::webhook_info(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::telegram::updates::WebhookInfo, relay::error::SdkError>
+impl relay::telegram::Telegram
+pub async fn relay::telegram::Telegram::download_file(&self, &relay::secret::Secret<alloc::string::String>, &relay::telegram::files::FileInfo) -> core::result::Result<alloc::vec::Vec<u8>, relay::error::SdkError>
+pub async fn relay::telegram::Telegram::get_file(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::telegram::files::FileInfo, relay::error::SdkError>
+impl relay::telegram::Telegram
+pub fn relay::telegram::Telegram::endpoints(&self) -> &relay::telegram::TelegramEndpoints
+pub fn relay::telegram::Telegram::new(relay::http::Http, relay::telegram::TelegramEndpoints, alloc::sync::Arc<dyn relay::clock::Clock>) -> relay::telegram::Telegram
+impl core::clone::Clone for relay::telegram::Telegram
+pub fn relay::telegram::Telegram::clone(&self) -> relay::telegram::Telegram
+impl core::fmt::Debug for relay::telegram::Telegram
+pub fn relay::telegram::Telegram::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for relay::telegram::Telegram
+impl core::marker::Send for relay::telegram::Telegram
+impl core::marker::Sync for relay::telegram::Telegram
+impl core::marker::Unpin for relay::telegram::Telegram
+impl core::marker::UnsafeUnpin for relay::telegram::Telegram
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::telegram::Telegram
+impl !core::panic::unwind_safe::UnwindSafe for relay::telegram::Telegram
+impl<T, U> core::convert::Into<U> for relay::telegram::Telegram where U: core::convert::From<T>
+pub fn relay::telegram::Telegram::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::Telegram where U: core::convert::Into<T>
+pub type relay::telegram::Telegram::Error = core::convert::Infallible
+pub fn relay::telegram::Telegram::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::Telegram where U: core::convert::TryFrom<T>
+pub type relay::telegram::Telegram::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::Telegram::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::Telegram where T: core::clone::Clone
+pub type relay::telegram::Telegram::Owned = T
+pub fn relay::telegram::Telegram::clone_into(&self, &mut T)
+pub fn relay::telegram::Telegram::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::Telegram where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::Telegram::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::Telegram where T: ?core::marker::Sized
+pub fn relay::telegram::Telegram::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::Telegram where T: ?core::marker::Sized
+pub fn relay::telegram::Telegram::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::Telegram where T: core::clone::Clone
+pub unsafe fn relay::telegram::Telegram::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::Telegram
+pub fn relay::telegram::Telegram::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::Telegram
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::Telegram where T: ?core::marker::Sized
+pub fn relay::telegram::Telegram::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::Telegram::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::Telegram
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::Telegram
+impl<T> typenum::type_operators::Same for relay::telegram::Telegram
+pub type relay::telegram::Telegram::Output = T
+pub struct relay::telegram::TelegramEndpoints
+pub relay::telegram::TelegramEndpoints::api_base: alloc::string::String
+impl relay::telegram::TelegramEndpoints
+pub fn relay::telegram::TelegramEndpoints::at(&str) -> relay::telegram::TelegramEndpoints
+pub fn relay::telegram::TelegramEndpoints::production() -> relay::telegram::TelegramEndpoints
+impl core::clone::Clone for relay::telegram::TelegramEndpoints
+pub fn relay::telegram::TelegramEndpoints::clone(&self) -> relay::telegram::TelegramEndpoints
+impl core::cmp::Eq for relay::telegram::TelegramEndpoints
+impl core::cmp::PartialEq for relay::telegram::TelegramEndpoints
+pub fn relay::telegram::TelegramEndpoints::eq(&self, &relay::telegram::TelegramEndpoints) -> bool
+impl core::default::Default for relay::telegram::TelegramEndpoints
+pub fn relay::telegram::TelegramEndpoints::default() -> relay::telegram::TelegramEndpoints
+impl core::fmt::Debug for relay::telegram::TelegramEndpoints
+pub fn relay::telegram::TelegramEndpoints::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::TelegramEndpoints
+impl core::marker::Freeze for relay::telegram::TelegramEndpoints
+impl core::marker::Send for relay::telegram::TelegramEndpoints
+impl core::marker::Sync for relay::telegram::TelegramEndpoints
+impl core::marker::Unpin for relay::telegram::TelegramEndpoints
+impl core::marker::UnsafeUnpin for relay::telegram::TelegramEndpoints
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::TelegramEndpoints
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::TelegramEndpoints
+impl<T, U> core::convert::Into<U> for relay::telegram::TelegramEndpoints where U: core::convert::From<T>
+pub fn relay::telegram::TelegramEndpoints::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::TelegramEndpoints where U: core::convert::Into<T>
+pub type relay::telegram::TelegramEndpoints::Error = core::convert::Infallible
+pub fn relay::telegram::TelegramEndpoints::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::TelegramEndpoints where U: core::convert::TryFrom<T>
+pub type relay::telegram::TelegramEndpoints::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::TelegramEndpoints::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::TelegramEndpoints where T: core::clone::Clone
+pub type relay::telegram::TelegramEndpoints::Owned = T
+pub fn relay::telegram::TelegramEndpoints::clone_into(&self, &mut T)
+pub fn relay::telegram::TelegramEndpoints::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::TelegramEndpoints where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::TelegramEndpoints::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::TelegramEndpoints where T: ?core::marker::Sized
+pub fn relay::telegram::TelegramEndpoints::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::TelegramEndpoints where T: ?core::marker::Sized
+pub fn relay::telegram::TelegramEndpoints::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::TelegramEndpoints where T: core::clone::Clone
+pub unsafe fn relay::telegram::TelegramEndpoints::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::TelegramEndpoints
+pub fn relay::telegram::TelegramEndpoints::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::TelegramEndpoints
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::TelegramEndpoints where T: ?core::marker::Sized
+pub fn relay::telegram::TelegramEndpoints::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::TelegramEndpoints::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::TelegramEndpoints
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::TelegramEndpoints
+impl<T> typenum::type_operators::Same for relay::telegram::TelegramEndpoints
+pub type relay::telegram::TelegramEndpoints::Output = T
+pub struct relay::telegram::Update
+pub relay::telegram::Update::kind: relay::telegram::webhook::UpdateKind
+pub relay::telegram::Update::update_id: i64
+impl core::clone::Clone for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::clone(&self) -> relay::telegram::webhook::Update
+impl core::cmp::PartialEq for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::eq(&self, &relay::telegram::webhook::Update) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::Update
+impl core::marker::Freeze for relay::telegram::webhook::Update
+impl core::marker::Send for relay::telegram::webhook::Update
+impl core::marker::Sync for relay::telegram::webhook::Update
+impl core::marker::Unpin for relay::telegram::webhook::Update
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::Update
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::Update
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::Update
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::Update where U: core::convert::From<T>
+pub fn relay::telegram::webhook::Update::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::Update where U: core::convert::Into<T>
+pub type relay::telegram::webhook::Update::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::Update::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::Update where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::Update::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::Update::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::Update where T: core::clone::Clone
+pub type relay::telegram::webhook::Update::Owned = T
+pub fn relay::telegram::webhook::Update::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::Update::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::Update where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::Update where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::Update where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::Update where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::Update::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::Update
+pub fn relay::telegram::webhook::Update::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::Update
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::Update where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::Update::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::Update::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::Update
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::Update
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::Update
+pub type relay::telegram::webhook::Update::Output = T
+pub struct relay::telegram::User
+pub relay::telegram::User::first_name: alloc::string::String
+pub relay::telegram::User::id: i64
+pub relay::telegram::User::is_bot: bool
+pub relay::telegram::User::username: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::clone(&self) -> relay::telegram::webhook::User
+impl core::cmp::Eq for relay::telegram::webhook::User
+impl core::cmp::PartialEq for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::eq(&self, &relay::telegram::webhook::User) -> bool
+impl core::fmt::Debug for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::webhook::User
+impl core::marker::Freeze for relay::telegram::webhook::User
+impl core::marker::Send for relay::telegram::webhook::User
+impl core::marker::Sync for relay::telegram::webhook::User
+impl core::marker::Unpin for relay::telegram::webhook::User
+impl core::marker::UnsafeUnpin for relay::telegram::webhook::User
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::webhook::User
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::webhook::User
+impl<T, U> core::convert::Into<U> for relay::telegram::webhook::User where U: core::convert::From<T>
+pub fn relay::telegram::webhook::User::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::webhook::User where U: core::convert::Into<T>
+pub type relay::telegram::webhook::User::Error = core::convert::Infallible
+pub fn relay::telegram::webhook::User::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::webhook::User where U: core::convert::TryFrom<T>
+pub type relay::telegram::webhook::User::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::webhook::User::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::webhook::User where T: core::clone::Clone
+pub type relay::telegram::webhook::User::Owned = T
+pub fn relay::telegram::webhook::User::clone_into(&self, &mut T)
+pub fn relay::telegram::webhook::User::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::webhook::User where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::webhook::User::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::webhook::User where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::User::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::webhook::User where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::User::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::webhook::User where T: core::clone::Clone
+pub unsafe fn relay::telegram::webhook::User::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::webhook::User
+pub fn relay::telegram::webhook::User::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::webhook::User
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::webhook::User where T: ?core::marker::Sized
+pub fn relay::telegram::webhook::User::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::webhook::User::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::webhook::User
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::webhook::User
+impl<T> typenum::type_operators::Same for relay::telegram::webhook::User
+pub type relay::telegram::webhook::User::Output = T
+pub struct relay::telegram::WebhookInfo
+pub relay::telegram::WebhookInfo::allowed_updates: alloc::vec::Vec<alloc::string::String>
+pub relay::telegram::WebhookInfo::has_custom_certificate: bool
+pub relay::telegram::WebhookInfo::last_error_date: core::option::Option<i64>
+pub relay::telegram::WebhookInfo::last_error_message: core::option::Option<alloc::string::String>
+pub relay::telegram::WebhookInfo::max_connections: core::option::Option<i64>
+pub relay::telegram::WebhookInfo::pending_update_count: i64
+pub relay::telegram::WebhookInfo::url: alloc::string::String
+impl core::clone::Clone for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::clone(&self) -> relay::telegram::updates::WebhookInfo
+impl core::cmp::Eq for relay::telegram::updates::WebhookInfo
+impl core::cmp::PartialEq for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::eq(&self, &relay::telegram::updates::WebhookInfo) -> bool
+impl core::fmt::Debug for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::telegram::updates::WebhookInfo
+impl core::marker::Freeze for relay::telegram::updates::WebhookInfo
+impl core::marker::Send for relay::telegram::updates::WebhookInfo
+impl core::marker::Sync for relay::telegram::updates::WebhookInfo
+impl core::marker::Unpin for relay::telegram::updates::WebhookInfo
+impl core::marker::UnsafeUnpin for relay::telegram::updates::WebhookInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::telegram::updates::WebhookInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::telegram::updates::WebhookInfo
+impl<T, U> core::convert::Into<U> for relay::telegram::updates::WebhookInfo where U: core::convert::From<T>
+pub fn relay::telegram::updates::WebhookInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::telegram::updates::WebhookInfo where U: core::convert::Into<T>
+pub type relay::telegram::updates::WebhookInfo::Error = core::convert::Infallible
+pub fn relay::telegram::updates::WebhookInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::telegram::updates::WebhookInfo where U: core::convert::TryFrom<T>
+pub type relay::telegram::updates::WebhookInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::telegram::updates::WebhookInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::telegram::updates::WebhookInfo where T: core::clone::Clone
+pub type relay::telegram::updates::WebhookInfo::Owned = T
+pub fn relay::telegram::updates::WebhookInfo::clone_into(&self, &mut T)
+pub fn relay::telegram::updates::WebhookInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::telegram::updates::WebhookInfo where T: 'static + ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::telegram::updates::WebhookInfo where T: ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::telegram::updates::WebhookInfo where T: ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::telegram::updates::WebhookInfo where T: core::clone::Clone
+pub unsafe fn relay::telegram::updates::WebhookInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::telegram::updates::WebhookInfo
+pub fn relay::telegram::updates::WebhookInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::telegram::updates::WebhookInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::telegram::updates::WebhookInfo where T: ?core::marker::Sized
+pub fn relay::telegram::updates::WebhookInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::telegram::updates::WebhookInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::telegram::updates::WebhookInfo
+impl<T> tracing::instrument::WithSubscriber for relay::telegram::updates::WebhookInfo
+impl<T> typenum::type_operators::Same for relay::telegram::updates::WebhookInfo
+pub type relay::telegram::updates::WebhookInfo::Output = T
+pub const relay::telegram::PLATFORM: &str
+pub fn relay::telegram::album_item(relay::telegram::send::MediaKind, relay::telegram::send::MediaInput, core::option::Option<&str>) -> relay::telegram::send::AlbumItem
+pub fn relay::telegram::escape_html(&str) -> alloc::string::String
+pub fn relay::telegram::escape_markdown_v2(&str) -> alloc::string::String
+pub fn relay::telegram::is_valid_secret_token(&str) -> bool
+pub fn relay::telegram::is_valid_token(&str) -> bool
+pub fn relay::telegram::migrated_chat_id(&relay::error::SdkError) -> core::option::Option<i64>
 pub mod relay::threads
 pub mod relay::threads::chain
 #[non_exhaustive] pub struct relay::threads::chain::ChainFailure

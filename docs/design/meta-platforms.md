@@ -413,3 +413,15 @@ Four fresh reviewers read the four clients without access to the reasoning and c
 - X: the field list is still `post.fields` (live check), `x-rate-limit-reset` is not read, the media rule of one GIF or video per post is not checked (the ids carry no type), and the Basic header is not form-encoded (harmless for X's credentials).
 - Instagram and Threads: the hashtag, mention and link counting is word-based, text length counts characters while Meta may count bytes for emoji, and Threads allows a quote-only post; Meta enforces these and the failure is a refused container. `count_prefixed` and the 20-item carousel cap remain as documented.
 - Facebook: tokens still travel in the query string or form body, which Graph accepts (the client never logs URLs).
+
+## 16. Telegram: built, not checked live (2026-11-21)
+
+`src/telegram/` (`mod.rs`, `send.rs`, `updates.rs`, `webhook.rs`, `files.rs`, `errors.rs`, `format.rs`, `rules.rs`), 26 tests against a local fake. Read on 21 Nov 2026: `bots/api` (Bot API 10.4 of 9 Nov 2026), `bots/faq` and `bots/webhooks`.
+
+- **The token is the only secret and it sits in the URL path** (`/bot<token>/METHOD`). Every call registers it for redaction, a token that is not `digits:letters-digits-_-` is refused before it reaches a path, and a download URL (which also holds the token) is never returned: `download_file` fetches it.
+- A `429` carries `parameters.retry_after`; the error reader writes it into the message and the client sets `SdkError::retry_after` from it. A group that became a supergroup answers `400` with `migrate_to_chat_id`; the code is `chat_migrated` and the new id is in the message.
+- The pages read list no description strings for the `400`, `401`, `403` and `409` answers, so errors are classified by status and the description (without its `Bad Request: ` prefix) is the code.
+- Text is 4096 characters and a caption 1024, counted **after entity parsing**: the length is checked only for plain text; with a parse mode Telegram decides. Entity offsets count UTF-16 units; entities are not read.
+- Not enforced: the sending rate (about 1 message a second to one chat, 20 a minute to one group, 30 a second overall; paid broadcasts 1,000 a second, with the pages disagreeing on the Star balance needed: 10,000 or 100,000).
+- The shared HTTP layer reads at most 1 MiB of an answer, so `download_file` refuses a larger file (bots can download up to 20 MB).
+- Not verified: the encoding of non-string parameters in a multipart request (they are sent as JSON text), `InputMediaVoiceNote` and live photos (not offered), games, payments, Passport, inline mode, business connections, and every live answer. A live check needs a bot from BotFather (the user types the token), a channel or chat where the bot is an administrator or that started the bot, and nothing else.

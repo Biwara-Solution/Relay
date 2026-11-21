@@ -146,7 +146,7 @@ pub const MESSAGE_LIMIT: usize = 300;
 /// A failed call to a platform. All text is redacted and bounded when the error is built.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SdkError {
-    /// `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram`, `whatsapp`, `facebook` or `x`.
+    /// `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram`, `whatsapp`, `facebook`, `x` or `telegram`.
     pub platform: &'static str,
     pub phase: Phase,
     pub class: ErrorClass,
