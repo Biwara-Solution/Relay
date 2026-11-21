@@ -11297,6 +11297,8 @@ impl relay::token::Refresher for relay::oauth::OAuthRefresher
 pub fn relay::oauth::OAuthRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 impl relay::token::Refresher for relay::threads::oauth::ThreadsRefresher
 pub fn relay::threads::oauth::ThreadsRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl relay::token::Refresher for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 pub trait relay::token::TokenStore: core::marker::Send + core::marker::Sync
 pub fn relay::token::TokenStore::claim_refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey, i64, core::time::Duration) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<relay::token::Claim, relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
 pub fn relay::token::TokenStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::AccountKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<relay::token::StoredCredential>, relay::token::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
@@ -13723,6 +13725,1095 @@ pub fn relay::whatsapp::check_message(&relay::whatsapp::send::OutgoingMessage) -
 pub fn relay::whatsapp::check_template(&relay::whatsapp::templates::TemplateDraft) -> core::result::Result<(), relay::error::SdkError>
 pub fn relay::whatsapp::check_upload(&str, u64) -> core::result::Result<(), relay::error::SdkError>
 pub fn relay::whatsapp::media_limit(&str) -> core::option::Option<u64>
+pub mod relay::x
+pub mod relay::x::errors
+pub fn relay::x::errors::read_error(u16, &[u8]) -> relay::http::ApiError
+pub mod relay::x::media
+pub enum relay::x::media::MediaCategory
+pub relay::x::media::MediaCategory::Gif
+pub relay::x::media::MediaCategory::Image
+pub relay::x::media::MediaCategory::Video
+impl core::clone::Clone for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::clone(&self) -> relay::x::media::MediaCategory
+impl core::cmp::Eq for relay::x::media::MediaCategory
+impl core::cmp::PartialEq for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::eq(&self, &relay::x::media::MediaCategory) -> bool
+impl core::fmt::Debug for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::x::media::MediaCategory
+impl core::marker::StructuralPartialEq for relay::x::media::MediaCategory
+impl core::marker::Freeze for relay::x::media::MediaCategory
+impl core::marker::Send for relay::x::media::MediaCategory
+impl core::marker::Sync for relay::x::media::MediaCategory
+impl core::marker::Unpin for relay::x::media::MediaCategory
+impl core::marker::UnsafeUnpin for relay::x::media::MediaCategory
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::media::MediaCategory
+impl core::panic::unwind_safe::UnwindSafe for relay::x::media::MediaCategory
+impl<T, U> core::convert::Into<U> for relay::x::media::MediaCategory where U: core::convert::From<T>
+pub fn relay::x::media::MediaCategory::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::media::MediaCategory where U: core::convert::Into<T>
+pub type relay::x::media::MediaCategory::Error = core::convert::Infallible
+pub fn relay::x::media::MediaCategory::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::media::MediaCategory where U: core::convert::TryFrom<T>
+pub type relay::x::media::MediaCategory::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::media::MediaCategory::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::media::MediaCategory where T: core::clone::Clone
+pub type relay::x::media::MediaCategory::Owned = T
+pub fn relay::x::media::MediaCategory::clone_into(&self, &mut T)
+pub fn relay::x::media::MediaCategory::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::media::MediaCategory where T: 'static + ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::media::MediaCategory where T: ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::media::MediaCategory where T: ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::media::MediaCategory where T: core::clone::Clone
+pub unsafe fn relay::x::media::MediaCategory::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::media::MediaCategory
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::media::MediaCategory where T: ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::media::MediaCategory::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::media::MediaCategory
+impl<T> tracing::instrument::WithSubscriber for relay::x::media::MediaCategory
+impl<T> typenum::type_operators::Same for relay::x::media::MediaCategory
+pub type relay::x::media::MediaCategory::Output = T
+pub struct relay::x::media::MediaId(pub alloc::string::String)
+impl core::clone::Clone for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::clone(&self) -> relay::x::media::MediaId
+impl core::cmp::Eq for relay::x::media::MediaId
+impl core::cmp::PartialEq for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::eq(&self, &relay::x::media::MediaId) -> bool
+impl core::fmt::Debug for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::media::MediaId
+impl core::marker::Freeze for relay::x::media::MediaId
+impl core::marker::Send for relay::x::media::MediaId
+impl core::marker::Sync for relay::x::media::MediaId
+impl core::marker::Unpin for relay::x::media::MediaId
+impl core::marker::UnsafeUnpin for relay::x::media::MediaId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::media::MediaId
+impl core::panic::unwind_safe::UnwindSafe for relay::x::media::MediaId
+impl<T, U> core::convert::Into<U> for relay::x::media::MediaId where U: core::convert::From<T>
+pub fn relay::x::media::MediaId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::media::MediaId where U: core::convert::Into<T>
+pub type relay::x::media::MediaId::Error = core::convert::Infallible
+pub fn relay::x::media::MediaId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::media::MediaId where U: core::convert::TryFrom<T>
+pub type relay::x::media::MediaId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::media::MediaId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::media::MediaId where T: core::clone::Clone
+pub type relay::x::media::MediaId::Owned = T
+pub fn relay::x::media::MediaId::clone_into(&self, &mut T)
+pub fn relay::x::media::MediaId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::media::MediaId where T: 'static + ?core::marker::Sized
+pub fn relay::x::media::MediaId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::media::MediaId where T: ?core::marker::Sized
+pub fn relay::x::media::MediaId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::media::MediaId where T: ?core::marker::Sized
+pub fn relay::x::media::MediaId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::media::MediaId where T: core::clone::Clone
+pub unsafe fn relay::x::media::MediaId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::media::MediaId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::media::MediaId where T: ?core::marker::Sized
+pub fn relay::x::media::MediaId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::media::MediaId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::media::MediaId
+impl<T> tracing::instrument::WithSubscriber for relay::x::media::MediaId
+impl<T> typenum::type_operators::Same for relay::x::media::MediaId
+pub type relay::x::media::MediaId::Output = T
+pub fn relay::x::media::check_media(relay::x::media::MediaCategory, &str, u64) -> core::result::Result<(), relay::error::SdkError>
+pub mod relay::x::oauth
+pub struct relay::x::oauth::DiscoveredAccount
+pub relay::x::oauth::DiscoveredAccount::id: alloc::string::String
+pub relay::x::oauth::DiscoveredAccount::name: alloc::string::String
+pub relay::x::oauth::DiscoveredAccount::username: alloc::string::String
+impl core::clone::Clone for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::clone(&self) -> relay::x::oauth::DiscoveredAccount
+impl core::cmp::Eq for relay::x::oauth::DiscoveredAccount
+impl core::cmp::PartialEq for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::eq(&self, &relay::x::oauth::DiscoveredAccount) -> bool
+impl core::fmt::Debug for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::oauth::DiscoveredAccount
+impl core::marker::Freeze for relay::x::oauth::DiscoveredAccount
+impl core::marker::Send for relay::x::oauth::DiscoveredAccount
+impl core::marker::Sync for relay::x::oauth::DiscoveredAccount
+impl core::marker::Unpin for relay::x::oauth::DiscoveredAccount
+impl core::marker::UnsafeUnpin for relay::x::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::UnwindSafe for relay::x::oauth::DiscoveredAccount
+impl<T, U> core::convert::Into<U> for relay::x::oauth::DiscoveredAccount where U: core::convert::From<T>
+pub fn relay::x::oauth::DiscoveredAccount::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::oauth::DiscoveredAccount where U: core::convert::Into<T>
+pub type relay::x::oauth::DiscoveredAccount::Error = core::convert::Infallible
+pub fn relay::x::oauth::DiscoveredAccount::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::oauth::DiscoveredAccount where U: core::convert::TryFrom<T>
+pub type relay::x::oauth::DiscoveredAccount::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::oauth::DiscoveredAccount::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::oauth::DiscoveredAccount where T: core::clone::Clone
+pub type relay::x::oauth::DiscoveredAccount::Owned = T
+pub fn relay::x::oauth::DiscoveredAccount::clone_into(&self, &mut T)
+pub fn relay::x::oauth::DiscoveredAccount::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::oauth::DiscoveredAccount where T: 'static + ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::oauth::DiscoveredAccount where T: core::clone::Clone
+pub unsafe fn relay::x::oauth::DiscoveredAccount::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::oauth::DiscoveredAccount
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::oauth::DiscoveredAccount::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::oauth::DiscoveredAccount
+impl<T> tracing::instrument::WithSubscriber for relay::x::oauth::DiscoveredAccount
+impl<T> typenum::type_operators::Same for relay::x::oauth::DiscoveredAccount
+pub type relay::x::oauth::DiscoveredAccount::Output = T
+pub struct relay::x::oauth::XRefresher
+impl core::clone::Clone for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::clone(&self) -> relay::x::oauth::XRefresher
+impl core::fmt::Debug for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl relay::token::Refresher for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Freeze for relay::x::oauth::XRefresher
+impl core::marker::Send for relay::x::oauth::XRefresher
+impl core::marker::Sync for relay::x::oauth::XRefresher
+impl core::marker::Unpin for relay::x::oauth::XRefresher
+impl core::marker::UnsafeUnpin for relay::x::oauth::XRefresher
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::x::oauth::XRefresher
+impl !core::panic::unwind_safe::UnwindSafe for relay::x::oauth::XRefresher
+impl<T, U> core::convert::Into<U> for relay::x::oauth::XRefresher where U: core::convert::From<T>
+pub fn relay::x::oauth::XRefresher::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::oauth::XRefresher where U: core::convert::Into<T>
+pub type relay::x::oauth::XRefresher::Error = core::convert::Infallible
+pub fn relay::x::oauth::XRefresher::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::oauth::XRefresher where U: core::convert::TryFrom<T>
+pub type relay::x::oauth::XRefresher::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::oauth::XRefresher::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::oauth::XRefresher where T: core::clone::Clone
+pub type relay::x::oauth::XRefresher::Owned = T
+pub fn relay::x::oauth::XRefresher::clone_into(&self, &mut T)
+pub fn relay::x::oauth::XRefresher::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::oauth::XRefresher where T: 'static + ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::oauth::XRefresher where T: ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::oauth::XRefresher where T: ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::oauth::XRefresher where T: core::clone::Clone
+pub unsafe fn relay::x::oauth::XRefresher::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::oauth::XRefresher
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::oauth::XRefresher where T: ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::oauth::XRefresher::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::oauth::XRefresher
+impl<T> tracing::instrument::WithSubscriber for relay::x::oauth::XRefresher
+impl<T> typenum::type_operators::Same for relay::x::oauth::XRefresher
+pub type relay::x::oauth::XRefresher::Output = T
+pub const relay::x::oauth::SCOPES: [&str; 5]
+pub fn relay::x::oauth::spec(&relay::x::XEndpoints) -> relay::oauth::OAuthSpec
+pub mod relay::x::post
+pub struct relay::x::post::PostedTweet
+pub relay::x::post::PostedTweet::id: alloc::string::String
+pub relay::x::post::PostedTweet::text: alloc::string::String
+impl core::clone::Clone for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::clone(&self) -> relay::x::post::PostedTweet
+impl core::cmp::Eq for relay::x::post::PostedTweet
+impl core::cmp::PartialEq for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::eq(&self, &relay::x::post::PostedTweet) -> bool
+impl core::fmt::Debug for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::PostedTweet
+impl core::marker::Freeze for relay::x::post::PostedTweet
+impl core::marker::Send for relay::x::post::PostedTweet
+impl core::marker::Sync for relay::x::post::PostedTweet
+impl core::marker::Unpin for relay::x::post::PostedTweet
+impl core::marker::UnsafeUnpin for relay::x::post::PostedTweet
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::PostedTweet
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::PostedTweet
+impl<T, U> core::convert::Into<U> for relay::x::post::PostedTweet where U: core::convert::From<T>
+pub fn relay::x::post::PostedTweet::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::PostedTweet where U: core::convert::Into<T>
+pub type relay::x::post::PostedTweet::Error = core::convert::Infallible
+pub fn relay::x::post::PostedTweet::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::PostedTweet where U: core::convert::TryFrom<T>
+pub type relay::x::post::PostedTweet::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::PostedTweet::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::PostedTweet where T: core::clone::Clone
+pub type relay::x::post::PostedTweet::Owned = T
+pub fn relay::x::post::PostedTweet::clone_into(&self, &mut T)
+pub fn relay::x::post::PostedTweet::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::PostedTweet where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::PostedTweet where T: ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::PostedTweet where T: ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::PostedTweet where T: core::clone::Clone
+pub unsafe fn relay::x::post::PostedTweet::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::PostedTweet
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::PostedTweet where T: ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::PostedTweet::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::PostedTweet
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::PostedTweet
+impl<T> typenum::type_operators::Same for relay::x::post::PostedTweet
+pub type relay::x::post::PostedTweet::Output = T
+pub struct relay::x::post::ThreadFailure
+pub relay::x::post::ThreadFailure::error: relay::error::SdkError
+pub relay::x::post::ThreadFailure::failed_index: usize
+pub relay::x::post::ThreadFailure::posted: alloc::vec::Vec<relay::x::post::PostedTweet>
+impl core::clone::Clone for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::clone(&self) -> relay::x::post::ThreadFailure
+impl core::cmp::Eq for relay::x::post::ThreadFailure
+impl core::cmp::PartialEq for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::eq(&self, &relay::x::post::ThreadFailure) -> bool
+impl core::fmt::Debug for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::ThreadFailure
+impl core::marker::Freeze for relay::x::post::ThreadFailure
+impl core::marker::Send for relay::x::post::ThreadFailure
+impl core::marker::Sync for relay::x::post::ThreadFailure
+impl core::marker::Unpin for relay::x::post::ThreadFailure
+impl core::marker::UnsafeUnpin for relay::x::post::ThreadFailure
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::ThreadFailure
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::ThreadFailure
+impl<T, U> core::convert::Into<U> for relay::x::post::ThreadFailure where U: core::convert::From<T>
+pub fn relay::x::post::ThreadFailure::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::ThreadFailure where U: core::convert::Into<T>
+pub type relay::x::post::ThreadFailure::Error = core::convert::Infallible
+pub fn relay::x::post::ThreadFailure::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::ThreadFailure where U: core::convert::TryFrom<T>
+pub type relay::x::post::ThreadFailure::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::ThreadFailure::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::ThreadFailure where T: core::clone::Clone
+pub type relay::x::post::ThreadFailure::Owned = T
+pub fn relay::x::post::ThreadFailure::clone_into(&self, &mut T)
+pub fn relay::x::post::ThreadFailure::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::ThreadFailure where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::ThreadFailure where T: ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::ThreadFailure where T: ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::ThreadFailure where T: core::clone::Clone
+pub unsafe fn relay::x::post::ThreadFailure::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::ThreadFailure
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::ThreadFailure where T: ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::ThreadFailure::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::ThreadFailure
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::ThreadFailure
+impl<T> typenum::type_operators::Same for relay::x::post::ThreadFailure
+pub type relay::x::post::ThreadFailure::Output = T
+pub struct relay::x::post::XPoll
+pub relay::x::post::XPoll::duration_minutes: u32
+pub relay::x::post::XPoll::options: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::clone(&self) -> relay::x::post::XPoll
+impl core::cmp::Eq for relay::x::post::XPoll
+impl core::cmp::PartialEq for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::eq(&self, &relay::x::post::XPoll) -> bool
+impl core::fmt::Debug for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::XPoll
+impl core::marker::Freeze for relay::x::post::XPoll
+impl core::marker::Send for relay::x::post::XPoll
+impl core::marker::Sync for relay::x::post::XPoll
+impl core::marker::Unpin for relay::x::post::XPoll
+impl core::marker::UnsafeUnpin for relay::x::post::XPoll
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::XPoll
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::XPoll
+impl<T, U> core::convert::Into<U> for relay::x::post::XPoll where U: core::convert::From<T>
+pub fn relay::x::post::XPoll::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::XPoll where U: core::convert::Into<T>
+pub type relay::x::post::XPoll::Error = core::convert::Infallible
+pub fn relay::x::post::XPoll::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::XPoll where U: core::convert::TryFrom<T>
+pub type relay::x::post::XPoll::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::XPoll::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::XPoll where T: core::clone::Clone
+pub type relay::x::post::XPoll::Owned = T
+pub fn relay::x::post::XPoll::clone_into(&self, &mut T)
+pub fn relay::x::post::XPoll::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::XPoll where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::XPoll::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::XPoll where T: ?core::marker::Sized
+pub fn relay::x::post::XPoll::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::XPoll where T: ?core::marker::Sized
+pub fn relay::x::post::XPoll::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::XPoll where T: core::clone::Clone
+pub unsafe fn relay::x::post::XPoll::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::XPoll
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::XPoll where T: ?core::marker::Sized
+pub fn relay::x::post::XPoll::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::XPoll::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::XPoll
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::XPoll
+impl<T> typenum::type_operators::Same for relay::x::post::XPoll
+pub type relay::x::post::XPoll::Output = T
+pub struct relay::x::post::XPost
+pub relay::x::post::XPost::long_text: bool
+pub relay::x::post::XPost::media_ids: alloc::vec::Vec<alloc::string::String>
+pub relay::x::post::XPost::poll: core::option::Option<relay::x::post::XPoll>
+pub relay::x::post::XPost::reply_settings: core::option::Option<alloc::string::String>
+pub relay::x::post::XPost::reply_to: core::option::Option<alloc::string::String>
+pub relay::x::post::XPost::text: alloc::string::String
+impl relay::x::post::XPost
+pub fn relay::x::post::XPost::reply_to(self, &str) -> relay::x::post::XPost
+pub fn relay::x::post::XPost::text(&str) -> relay::x::post::XPost
+pub fn relay::x::post::XPost::to_json(&self) -> serde_json::value::Value
+pub fn relay::x::post::XPost::with_media(self, &[&str]) -> relay::x::post::XPost
+pub fn relay::x::post::XPost::with_poll(self, &[&str], u32) -> relay::x::post::XPost
+impl core::clone::Clone for relay::x::post::XPost
+pub fn relay::x::post::XPost::clone(&self) -> relay::x::post::XPost
+impl core::cmp::Eq for relay::x::post::XPost
+impl core::cmp::PartialEq for relay::x::post::XPost
+pub fn relay::x::post::XPost::eq(&self, &relay::x::post::XPost) -> bool
+impl core::default::Default for relay::x::post::XPost
+pub fn relay::x::post::XPost::default() -> relay::x::post::XPost
+impl core::fmt::Debug for relay::x::post::XPost
+pub fn relay::x::post::XPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::XPost
+impl core::marker::Freeze for relay::x::post::XPost
+impl core::marker::Send for relay::x::post::XPost
+impl core::marker::Sync for relay::x::post::XPost
+impl core::marker::Unpin for relay::x::post::XPost
+impl core::marker::UnsafeUnpin for relay::x::post::XPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::XPost
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::XPost
+impl<T, U> core::convert::Into<U> for relay::x::post::XPost where U: core::convert::From<T>
+pub fn relay::x::post::XPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::XPost where U: core::convert::Into<T>
+pub type relay::x::post::XPost::Error = core::convert::Infallible
+pub fn relay::x::post::XPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::XPost where U: core::convert::TryFrom<T>
+pub type relay::x::post::XPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::XPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::XPost where T: core::clone::Clone
+pub type relay::x::post::XPost::Owned = T
+pub fn relay::x::post::XPost::clone_into(&self, &mut T)
+pub fn relay::x::post::XPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::XPost where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::XPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::XPost where T: ?core::marker::Sized
+pub fn relay::x::post::XPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::XPost where T: ?core::marker::Sized
+pub fn relay::x::post::XPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::XPost where T: core::clone::Clone
+pub unsafe fn relay::x::post::XPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::XPost
+pub fn relay::x::post::XPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::XPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::XPost where T: ?core::marker::Sized
+pub fn relay::x::post::XPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::XPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::XPost
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::XPost
+impl<T> typenum::type_operators::Same for relay::x::post::XPost
+pub type relay::x::post::XPost::Output = T
+pub fn relay::x::post::check_post(&relay::x::post::XPost) -> core::result::Result<(), relay::error::SdkError>
+pub fn relay::x::post::estimated_length(&str) -> usize
+pub mod relay::x::read
+pub struct relay::x::read::XPostInfo
+pub relay::x::read::XPostInfo::conversation_id: alloc::string::String
+pub relay::x::read::XPostInfo::created_at: alloc::string::String
+pub relay::x::read::XPostInfo::id: alloc::string::String
+pub relay::x::read::XPostInfo::metrics: relay::metrics::PostMetrics
+pub relay::x::read::XPostInfo::text: alloc::string::String
+impl core::clone::Clone for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::clone(&self) -> relay::x::read::XPostInfo
+impl core::cmp::Eq for relay::x::read::XPostInfo
+impl core::cmp::PartialEq for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::eq(&self, &relay::x::read::XPostInfo) -> bool
+impl core::fmt::Debug for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::read::XPostInfo
+impl core::marker::Freeze for relay::x::read::XPostInfo
+impl core::marker::Send for relay::x::read::XPostInfo
+impl core::marker::Sync for relay::x::read::XPostInfo
+impl core::marker::Unpin for relay::x::read::XPostInfo
+impl core::marker::UnsafeUnpin for relay::x::read::XPostInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::read::XPostInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::x::read::XPostInfo
+impl<T, U> core::convert::Into<U> for relay::x::read::XPostInfo where U: core::convert::From<T>
+pub fn relay::x::read::XPostInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::read::XPostInfo where U: core::convert::Into<T>
+pub type relay::x::read::XPostInfo::Error = core::convert::Infallible
+pub fn relay::x::read::XPostInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::read::XPostInfo where U: core::convert::TryFrom<T>
+pub type relay::x::read::XPostInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::read::XPostInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::read::XPostInfo where T: core::clone::Clone
+pub type relay::x::read::XPostInfo::Owned = T
+pub fn relay::x::read::XPostInfo::clone_into(&self, &mut T)
+pub fn relay::x::read::XPostInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::read::XPostInfo where T: 'static + ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::read::XPostInfo where T: ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::read::XPostInfo where T: ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::read::XPostInfo where T: core::clone::Clone
+pub unsafe fn relay::x::read::XPostInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::read::XPostInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::read::XPostInfo where T: ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::read::XPostInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::read::XPostInfo
+impl<T> tracing::instrument::WithSubscriber for relay::x::read::XPostInfo
+impl<T> typenum::type_operators::Same for relay::x::read::XPostInfo
+pub type relay::x::read::XPostInfo::Output = T
+pub mod relay::x::rules
+pub const relay::x::rules::GIF_MAX_BYTES: u64
+pub const relay::x::rules::IMAGE_MAX_BYTES: u64
+pub const relay::x::rules::LINK_ESTIMATED_CHARS: usize
+pub const relay::x::rules::MEDIA_PER_POST_MAX: usize
+pub const relay::x::rules::POLL_DURATION_MAX_MINUTES: u32
+pub const relay::x::rules::POLL_DURATION_MIN_MINUTES: u32
+pub const relay::x::rules::POLL_OPTIONS_MAX: usize
+pub const relay::x::rules::POLL_OPTIONS_MIN: usize
+pub const relay::x::rules::POLL_OPTION_MAX_CHARS: usize
+pub const relay::x::rules::POST_MAX_CHARS: usize
+pub const relay::x::rules::UPLOAD_CHUNK_BYTES: usize
+pub const relay::x::rules::VIDEO_MAX_BYTES: u64
+pub enum relay::x::MediaCategory
+pub relay::x::MediaCategory::Gif
+pub relay::x::MediaCategory::Image
+pub relay::x::MediaCategory::Video
+impl core::clone::Clone for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::clone(&self) -> relay::x::media::MediaCategory
+impl core::cmp::Eq for relay::x::media::MediaCategory
+impl core::cmp::PartialEq for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::eq(&self, &relay::x::media::MediaCategory) -> bool
+impl core::fmt::Debug for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::x::media::MediaCategory
+impl core::marker::StructuralPartialEq for relay::x::media::MediaCategory
+impl core::marker::Freeze for relay::x::media::MediaCategory
+impl core::marker::Send for relay::x::media::MediaCategory
+impl core::marker::Sync for relay::x::media::MediaCategory
+impl core::marker::Unpin for relay::x::media::MediaCategory
+impl core::marker::UnsafeUnpin for relay::x::media::MediaCategory
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::media::MediaCategory
+impl core::panic::unwind_safe::UnwindSafe for relay::x::media::MediaCategory
+impl<T, U> core::convert::Into<U> for relay::x::media::MediaCategory where U: core::convert::From<T>
+pub fn relay::x::media::MediaCategory::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::media::MediaCategory where U: core::convert::Into<T>
+pub type relay::x::media::MediaCategory::Error = core::convert::Infallible
+pub fn relay::x::media::MediaCategory::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::media::MediaCategory where U: core::convert::TryFrom<T>
+pub type relay::x::media::MediaCategory::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::media::MediaCategory::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::media::MediaCategory where T: core::clone::Clone
+pub type relay::x::media::MediaCategory::Owned = T
+pub fn relay::x::media::MediaCategory::clone_into(&self, &mut T)
+pub fn relay::x::media::MediaCategory::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::media::MediaCategory where T: 'static + ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::media::MediaCategory where T: ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::media::MediaCategory where T: ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::media::MediaCategory where T: core::clone::Clone
+pub unsafe fn relay::x::media::MediaCategory::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::media::MediaCategory
+pub fn relay::x::media::MediaCategory::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::media::MediaCategory
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::media::MediaCategory where T: ?core::marker::Sized
+pub fn relay::x::media::MediaCategory::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::media::MediaCategory::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::media::MediaCategory
+impl<T> tracing::instrument::WithSubscriber for relay::x::media::MediaCategory
+impl<T> typenum::type_operators::Same for relay::x::media::MediaCategory
+pub type relay::x::media::MediaCategory::Output = T
+pub struct relay::x::DiscoveredAccount
+pub relay::x::DiscoveredAccount::id: alloc::string::String
+pub relay::x::DiscoveredAccount::name: alloc::string::String
+pub relay::x::DiscoveredAccount::username: alloc::string::String
+impl core::clone::Clone for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::clone(&self) -> relay::x::oauth::DiscoveredAccount
+impl core::cmp::Eq for relay::x::oauth::DiscoveredAccount
+impl core::cmp::PartialEq for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::eq(&self, &relay::x::oauth::DiscoveredAccount) -> bool
+impl core::fmt::Debug for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::oauth::DiscoveredAccount
+impl core::marker::Freeze for relay::x::oauth::DiscoveredAccount
+impl core::marker::Send for relay::x::oauth::DiscoveredAccount
+impl core::marker::Sync for relay::x::oauth::DiscoveredAccount
+impl core::marker::Unpin for relay::x::oauth::DiscoveredAccount
+impl core::marker::UnsafeUnpin for relay::x::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::oauth::DiscoveredAccount
+impl core::panic::unwind_safe::UnwindSafe for relay::x::oauth::DiscoveredAccount
+impl<T, U> core::convert::Into<U> for relay::x::oauth::DiscoveredAccount where U: core::convert::From<T>
+pub fn relay::x::oauth::DiscoveredAccount::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::oauth::DiscoveredAccount where U: core::convert::Into<T>
+pub type relay::x::oauth::DiscoveredAccount::Error = core::convert::Infallible
+pub fn relay::x::oauth::DiscoveredAccount::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::oauth::DiscoveredAccount where U: core::convert::TryFrom<T>
+pub type relay::x::oauth::DiscoveredAccount::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::oauth::DiscoveredAccount::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::oauth::DiscoveredAccount where T: core::clone::Clone
+pub type relay::x::oauth::DiscoveredAccount::Owned = T
+pub fn relay::x::oauth::DiscoveredAccount::clone_into(&self, &mut T)
+pub fn relay::x::oauth::DiscoveredAccount::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::oauth::DiscoveredAccount where T: 'static + ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::oauth::DiscoveredAccount where T: core::clone::Clone
+pub unsafe fn relay::x::oauth::DiscoveredAccount::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::oauth::DiscoveredAccount
+pub fn relay::x::oauth::DiscoveredAccount::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::oauth::DiscoveredAccount
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::oauth::DiscoveredAccount where T: ?core::marker::Sized
+pub fn relay::x::oauth::DiscoveredAccount::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::oauth::DiscoveredAccount::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::oauth::DiscoveredAccount
+impl<T> tracing::instrument::WithSubscriber for relay::x::oauth::DiscoveredAccount
+impl<T> typenum::type_operators::Same for relay::x::oauth::DiscoveredAccount
+pub type relay::x::oauth::DiscoveredAccount::Output = T
+pub struct relay::x::MediaId(pub alloc::string::String)
+impl core::clone::Clone for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::clone(&self) -> relay::x::media::MediaId
+impl core::cmp::Eq for relay::x::media::MediaId
+impl core::cmp::PartialEq for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::eq(&self, &relay::x::media::MediaId) -> bool
+impl core::fmt::Debug for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::media::MediaId
+impl core::marker::Freeze for relay::x::media::MediaId
+impl core::marker::Send for relay::x::media::MediaId
+impl core::marker::Sync for relay::x::media::MediaId
+impl core::marker::Unpin for relay::x::media::MediaId
+impl core::marker::UnsafeUnpin for relay::x::media::MediaId
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::media::MediaId
+impl core::panic::unwind_safe::UnwindSafe for relay::x::media::MediaId
+impl<T, U> core::convert::Into<U> for relay::x::media::MediaId where U: core::convert::From<T>
+pub fn relay::x::media::MediaId::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::media::MediaId where U: core::convert::Into<T>
+pub type relay::x::media::MediaId::Error = core::convert::Infallible
+pub fn relay::x::media::MediaId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::media::MediaId where U: core::convert::TryFrom<T>
+pub type relay::x::media::MediaId::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::media::MediaId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::media::MediaId where T: core::clone::Clone
+pub type relay::x::media::MediaId::Owned = T
+pub fn relay::x::media::MediaId::clone_into(&self, &mut T)
+pub fn relay::x::media::MediaId::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::media::MediaId where T: 'static + ?core::marker::Sized
+pub fn relay::x::media::MediaId::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::media::MediaId where T: ?core::marker::Sized
+pub fn relay::x::media::MediaId::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::media::MediaId where T: ?core::marker::Sized
+pub fn relay::x::media::MediaId::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::media::MediaId where T: core::clone::Clone
+pub unsafe fn relay::x::media::MediaId::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::media::MediaId
+pub fn relay::x::media::MediaId::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::media::MediaId
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::media::MediaId where T: ?core::marker::Sized
+pub fn relay::x::media::MediaId::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::media::MediaId::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::media::MediaId
+impl<T> tracing::instrument::WithSubscriber for relay::x::media::MediaId
+impl<T> typenum::type_operators::Same for relay::x::media::MediaId
+pub type relay::x::media::MediaId::Output = T
+pub struct relay::x::PostedTweet
+pub relay::x::PostedTweet::id: alloc::string::String
+pub relay::x::PostedTweet::text: alloc::string::String
+impl core::clone::Clone for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::clone(&self) -> relay::x::post::PostedTweet
+impl core::cmp::Eq for relay::x::post::PostedTweet
+impl core::cmp::PartialEq for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::eq(&self, &relay::x::post::PostedTweet) -> bool
+impl core::fmt::Debug for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::PostedTweet
+impl core::marker::Freeze for relay::x::post::PostedTweet
+impl core::marker::Send for relay::x::post::PostedTweet
+impl core::marker::Sync for relay::x::post::PostedTweet
+impl core::marker::Unpin for relay::x::post::PostedTweet
+impl core::marker::UnsafeUnpin for relay::x::post::PostedTweet
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::PostedTweet
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::PostedTweet
+impl<T, U> core::convert::Into<U> for relay::x::post::PostedTweet where U: core::convert::From<T>
+pub fn relay::x::post::PostedTweet::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::PostedTweet where U: core::convert::Into<T>
+pub type relay::x::post::PostedTweet::Error = core::convert::Infallible
+pub fn relay::x::post::PostedTweet::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::PostedTweet where U: core::convert::TryFrom<T>
+pub type relay::x::post::PostedTweet::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::PostedTweet::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::PostedTweet where T: core::clone::Clone
+pub type relay::x::post::PostedTweet::Owned = T
+pub fn relay::x::post::PostedTweet::clone_into(&self, &mut T)
+pub fn relay::x::post::PostedTweet::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::PostedTweet where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::PostedTweet where T: ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::PostedTweet where T: ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::PostedTweet where T: core::clone::Clone
+pub unsafe fn relay::x::post::PostedTweet::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::PostedTweet
+pub fn relay::x::post::PostedTweet::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::PostedTweet
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::PostedTweet where T: ?core::marker::Sized
+pub fn relay::x::post::PostedTweet::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::PostedTweet::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::PostedTweet
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::PostedTweet
+impl<T> typenum::type_operators::Same for relay::x::post::PostedTweet
+pub type relay::x::post::PostedTweet::Output = T
+pub struct relay::x::PublishWait
+pub relay::x::PublishWait::interval: core::time::Duration
+pub relay::x::PublishWait::max_polls: u32
+impl core::clone::Clone for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::clone(&self) -> relay::meta::PublishWait
+impl core::cmp::Eq for relay::meta::PublishWait
+impl core::cmp::PartialEq for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::eq(&self, &relay::meta::PublishWait) -> bool
+impl core::default::Default for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::default() -> relay::meta::PublishWait
+impl core::fmt::Debug for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::meta::PublishWait
+impl core::marker::StructuralPartialEq for relay::meta::PublishWait
+impl core::marker::Freeze for relay::meta::PublishWait
+impl core::marker::Send for relay::meta::PublishWait
+impl core::marker::Sync for relay::meta::PublishWait
+impl core::marker::Unpin for relay::meta::PublishWait
+impl core::marker::UnsafeUnpin for relay::meta::PublishWait
+impl core::panic::unwind_safe::RefUnwindSafe for relay::meta::PublishWait
+impl core::panic::unwind_safe::UnwindSafe for relay::meta::PublishWait
+impl<T, U> core::convert::Into<U> for relay::meta::PublishWait where U: core::convert::From<T>
+pub fn relay::meta::PublishWait::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::meta::PublishWait where U: core::convert::Into<T>
+pub type relay::meta::PublishWait::Error = core::convert::Infallible
+pub fn relay::meta::PublishWait::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::meta::PublishWait where U: core::convert::TryFrom<T>
+pub type relay::meta::PublishWait::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::meta::PublishWait::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::meta::PublishWait where T: core::clone::Clone
+pub type relay::meta::PublishWait::Owned = T
+pub fn relay::meta::PublishWait::clone_into(&self, &mut T)
+pub fn relay::meta::PublishWait::to_owned(&self) -> T
+impl<T> core::any::Any for relay::meta::PublishWait where T: 'static + ?core::marker::Sized
+pub fn relay::meta::PublishWait::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::meta::PublishWait where T: ?core::marker::Sized
+pub fn relay::meta::PublishWait::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::meta::PublishWait where T: ?core::marker::Sized
+pub fn relay::meta::PublishWait::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::meta::PublishWait where T: core::clone::Clone
+pub unsafe fn relay::meta::PublishWait::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::meta::PublishWait
+pub fn relay::meta::PublishWait::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::meta::PublishWait
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::meta::PublishWait where T: ?core::marker::Sized
+pub fn relay::meta::PublishWait::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::meta::PublishWait::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::meta::PublishWait
+impl<T> tracing::instrument::WithSubscriber for relay::meta::PublishWait
+impl<T> typenum::type_operators::Same for relay::meta::PublishWait
+pub type relay::meta::PublishWait::Output = T
+pub struct relay::x::ThreadFailure
+pub relay::x::ThreadFailure::error: relay::error::SdkError
+pub relay::x::ThreadFailure::failed_index: usize
+pub relay::x::ThreadFailure::posted: alloc::vec::Vec<relay::x::post::PostedTweet>
+impl core::clone::Clone for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::clone(&self) -> relay::x::post::ThreadFailure
+impl core::cmp::Eq for relay::x::post::ThreadFailure
+impl core::cmp::PartialEq for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::eq(&self, &relay::x::post::ThreadFailure) -> bool
+impl core::fmt::Debug for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::ThreadFailure
+impl core::marker::Freeze for relay::x::post::ThreadFailure
+impl core::marker::Send for relay::x::post::ThreadFailure
+impl core::marker::Sync for relay::x::post::ThreadFailure
+impl core::marker::Unpin for relay::x::post::ThreadFailure
+impl core::marker::UnsafeUnpin for relay::x::post::ThreadFailure
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::ThreadFailure
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::ThreadFailure
+impl<T, U> core::convert::Into<U> for relay::x::post::ThreadFailure where U: core::convert::From<T>
+pub fn relay::x::post::ThreadFailure::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::ThreadFailure where U: core::convert::Into<T>
+pub type relay::x::post::ThreadFailure::Error = core::convert::Infallible
+pub fn relay::x::post::ThreadFailure::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::ThreadFailure where U: core::convert::TryFrom<T>
+pub type relay::x::post::ThreadFailure::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::ThreadFailure::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::ThreadFailure where T: core::clone::Clone
+pub type relay::x::post::ThreadFailure::Owned = T
+pub fn relay::x::post::ThreadFailure::clone_into(&self, &mut T)
+pub fn relay::x::post::ThreadFailure::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::ThreadFailure where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::ThreadFailure where T: ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::ThreadFailure where T: ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::ThreadFailure where T: core::clone::Clone
+pub unsafe fn relay::x::post::ThreadFailure::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::ThreadFailure
+pub fn relay::x::post::ThreadFailure::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::ThreadFailure
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::ThreadFailure where T: ?core::marker::Sized
+pub fn relay::x::post::ThreadFailure::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::ThreadFailure::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::ThreadFailure
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::ThreadFailure
+impl<T> typenum::type_operators::Same for relay::x::post::ThreadFailure
+pub type relay::x::post::ThreadFailure::Output = T
+pub struct relay::x::X
+impl relay::x::X
+pub fn relay::x::X::authorize_url(&self, &relay::oauth::OAuthApp, &str, &str, &relay::oauth::Pkce) -> core::result::Result<alloc::string::String, relay::error::SdkError>
+pub async fn relay::x::X::discover(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::x::oauth::DiscoveredAccount, relay::error::SdkError>
+pub async fn relay::x::X::exchange_code(&self, &relay::oauth::OAuthApp, &str, &str, &relay::oauth::Pkce) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
+pub async fn relay::x::X::refresh_token(&self, &relay::oauth::OAuthApp, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
+pub fn relay::x::X::refresher(&self, relay::oauth::OAuthApp) -> relay::x::oauth::XRefresher
+pub fn relay::x::X::spec(&self) -> relay::oauth::OAuthSpec
+impl relay::x::X
+pub async fn relay::x::X::create_post(&self, &relay::secret::Secret<alloc::string::String>, &relay::x::post::XPost) -> core::result::Result<relay::x::post::PostedTweet, relay::error::SdkError>
+pub async fn relay::x::X::delete_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::x::X::publish_thread(&self, &relay::secret::Secret<alloc::string::String>, &[relay::x::post::XPost]) -> core::result::Result<alloc::vec::Vec<relay::x::post::PostedTweet>, alloc::boxed::Box<relay::x::post::ThreadFailure>>
+impl relay::x::X
+pub fn relay::x::X::endpoints(&self) -> &relay::x::XEndpoints
+pub fn relay::x::X::new(relay::http::Http, relay::x::XEndpoints, alloc::sync::Arc<dyn relay::clock::Clock>) -> relay::x::X
+impl relay::x::X
+pub async fn relay::x::X::fetch_post_metrics(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::metrics::MetricsReading, relay::error::SdkError>
+pub async fn relay::x::X::get_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::x::read::XPostInfo, relay::error::SdkError>
+impl relay::x::X
+pub async fn relay::x::X::upload_media(&self, &relay::secret::Secret<alloc::string::String>, relay::x::media::MediaCategory, &str, &[u8], &relay::meta::PublishWait) -> core::result::Result<relay::x::media::MediaId, relay::error::SdkError>
+impl core::clone::Clone for relay::x::X
+pub fn relay::x::X::clone(&self) -> relay::x::X
+impl core::fmt::Debug for relay::x::X
+pub fn relay::x::X::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for relay::x::X
+impl core::marker::Send for relay::x::X
+impl core::marker::Sync for relay::x::X
+impl core::marker::Unpin for relay::x::X
+impl core::marker::UnsafeUnpin for relay::x::X
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::x::X
+impl !core::panic::unwind_safe::UnwindSafe for relay::x::X
+impl<T, U> core::convert::Into<U> for relay::x::X where U: core::convert::From<T>
+pub fn relay::x::X::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::X where U: core::convert::Into<T>
+pub type relay::x::X::Error = core::convert::Infallible
+pub fn relay::x::X::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::X where U: core::convert::TryFrom<T>
+pub type relay::x::X::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::X::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::X where T: core::clone::Clone
+pub type relay::x::X::Owned = T
+pub fn relay::x::X::clone_into(&self, &mut T)
+pub fn relay::x::X::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::X where T: 'static + ?core::marker::Sized
+pub fn relay::x::X::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::X where T: ?core::marker::Sized
+pub fn relay::x::X::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::X where T: ?core::marker::Sized
+pub fn relay::x::X::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::X where T: core::clone::Clone
+pub unsafe fn relay::x::X::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::X
+pub fn relay::x::X::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::X
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::X where T: ?core::marker::Sized
+pub fn relay::x::X::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::X::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::X
+impl<T> tracing::instrument::WithSubscriber for relay::x::X
+impl<T> typenum::type_operators::Same for relay::x::X
+pub type relay::x::X::Output = T
+pub struct relay::x::XEndpoints
+pub relay::x::XEndpoints::api_base: alloc::string::String
+pub relay::x::XEndpoints::authorize_url: alloc::string::String
+pub relay::x::XEndpoints::token_url: alloc::string::String
+impl relay::x::XEndpoints
+pub fn relay::x::XEndpoints::at(&str) -> relay::x::XEndpoints
+pub fn relay::x::XEndpoints::production() -> relay::x::XEndpoints
+impl core::clone::Clone for relay::x::XEndpoints
+pub fn relay::x::XEndpoints::clone(&self) -> relay::x::XEndpoints
+impl core::cmp::Eq for relay::x::XEndpoints
+impl core::cmp::PartialEq for relay::x::XEndpoints
+pub fn relay::x::XEndpoints::eq(&self, &relay::x::XEndpoints) -> bool
+impl core::default::Default for relay::x::XEndpoints
+pub fn relay::x::XEndpoints::default() -> relay::x::XEndpoints
+impl core::fmt::Debug for relay::x::XEndpoints
+pub fn relay::x::XEndpoints::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::XEndpoints
+impl core::marker::Freeze for relay::x::XEndpoints
+impl core::marker::Send for relay::x::XEndpoints
+impl core::marker::Sync for relay::x::XEndpoints
+impl core::marker::Unpin for relay::x::XEndpoints
+impl core::marker::UnsafeUnpin for relay::x::XEndpoints
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::XEndpoints
+impl core::panic::unwind_safe::UnwindSafe for relay::x::XEndpoints
+impl<T, U> core::convert::Into<U> for relay::x::XEndpoints where U: core::convert::From<T>
+pub fn relay::x::XEndpoints::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::XEndpoints where U: core::convert::Into<T>
+pub type relay::x::XEndpoints::Error = core::convert::Infallible
+pub fn relay::x::XEndpoints::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::XEndpoints where U: core::convert::TryFrom<T>
+pub type relay::x::XEndpoints::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::XEndpoints::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::XEndpoints where T: core::clone::Clone
+pub type relay::x::XEndpoints::Owned = T
+pub fn relay::x::XEndpoints::clone_into(&self, &mut T)
+pub fn relay::x::XEndpoints::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::XEndpoints where T: 'static + ?core::marker::Sized
+pub fn relay::x::XEndpoints::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::XEndpoints where T: ?core::marker::Sized
+pub fn relay::x::XEndpoints::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::XEndpoints where T: ?core::marker::Sized
+pub fn relay::x::XEndpoints::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::XEndpoints where T: core::clone::Clone
+pub unsafe fn relay::x::XEndpoints::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::XEndpoints
+pub fn relay::x::XEndpoints::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::XEndpoints
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::XEndpoints where T: ?core::marker::Sized
+pub fn relay::x::XEndpoints::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::XEndpoints::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::XEndpoints
+impl<T> tracing::instrument::WithSubscriber for relay::x::XEndpoints
+impl<T> typenum::type_operators::Same for relay::x::XEndpoints
+pub type relay::x::XEndpoints::Output = T
+pub struct relay::x::XPoll
+pub relay::x::XPoll::duration_minutes: u32
+pub relay::x::XPoll::options: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::clone(&self) -> relay::x::post::XPoll
+impl core::cmp::Eq for relay::x::post::XPoll
+impl core::cmp::PartialEq for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::eq(&self, &relay::x::post::XPoll) -> bool
+impl core::fmt::Debug for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::XPoll
+impl core::marker::Freeze for relay::x::post::XPoll
+impl core::marker::Send for relay::x::post::XPoll
+impl core::marker::Sync for relay::x::post::XPoll
+impl core::marker::Unpin for relay::x::post::XPoll
+impl core::marker::UnsafeUnpin for relay::x::post::XPoll
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::XPoll
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::XPoll
+impl<T, U> core::convert::Into<U> for relay::x::post::XPoll where U: core::convert::From<T>
+pub fn relay::x::post::XPoll::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::XPoll where U: core::convert::Into<T>
+pub type relay::x::post::XPoll::Error = core::convert::Infallible
+pub fn relay::x::post::XPoll::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::XPoll where U: core::convert::TryFrom<T>
+pub type relay::x::post::XPoll::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::XPoll::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::XPoll where T: core::clone::Clone
+pub type relay::x::post::XPoll::Owned = T
+pub fn relay::x::post::XPoll::clone_into(&self, &mut T)
+pub fn relay::x::post::XPoll::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::XPoll where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::XPoll::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::XPoll where T: ?core::marker::Sized
+pub fn relay::x::post::XPoll::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::XPoll where T: ?core::marker::Sized
+pub fn relay::x::post::XPoll::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::XPoll where T: core::clone::Clone
+pub unsafe fn relay::x::post::XPoll::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::XPoll
+pub fn relay::x::post::XPoll::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::XPoll
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::XPoll where T: ?core::marker::Sized
+pub fn relay::x::post::XPoll::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::XPoll::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::XPoll
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::XPoll
+impl<T> typenum::type_operators::Same for relay::x::post::XPoll
+pub type relay::x::post::XPoll::Output = T
+pub struct relay::x::XPost
+pub relay::x::XPost::long_text: bool
+pub relay::x::XPost::media_ids: alloc::vec::Vec<alloc::string::String>
+pub relay::x::XPost::poll: core::option::Option<relay::x::post::XPoll>
+pub relay::x::XPost::reply_settings: core::option::Option<alloc::string::String>
+pub relay::x::XPost::reply_to: core::option::Option<alloc::string::String>
+pub relay::x::XPost::text: alloc::string::String
+impl relay::x::post::XPost
+pub fn relay::x::post::XPost::reply_to(self, &str) -> relay::x::post::XPost
+pub fn relay::x::post::XPost::text(&str) -> relay::x::post::XPost
+pub fn relay::x::post::XPost::to_json(&self) -> serde_json::value::Value
+pub fn relay::x::post::XPost::with_media(self, &[&str]) -> relay::x::post::XPost
+pub fn relay::x::post::XPost::with_poll(self, &[&str], u32) -> relay::x::post::XPost
+impl core::clone::Clone for relay::x::post::XPost
+pub fn relay::x::post::XPost::clone(&self) -> relay::x::post::XPost
+impl core::cmp::Eq for relay::x::post::XPost
+impl core::cmp::PartialEq for relay::x::post::XPost
+pub fn relay::x::post::XPost::eq(&self, &relay::x::post::XPost) -> bool
+impl core::default::Default for relay::x::post::XPost
+pub fn relay::x::post::XPost::default() -> relay::x::post::XPost
+impl core::fmt::Debug for relay::x::post::XPost
+pub fn relay::x::post::XPost::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::post::XPost
+impl core::marker::Freeze for relay::x::post::XPost
+impl core::marker::Send for relay::x::post::XPost
+impl core::marker::Sync for relay::x::post::XPost
+impl core::marker::Unpin for relay::x::post::XPost
+impl core::marker::UnsafeUnpin for relay::x::post::XPost
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::post::XPost
+impl core::panic::unwind_safe::UnwindSafe for relay::x::post::XPost
+impl<T, U> core::convert::Into<U> for relay::x::post::XPost where U: core::convert::From<T>
+pub fn relay::x::post::XPost::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::post::XPost where U: core::convert::Into<T>
+pub type relay::x::post::XPost::Error = core::convert::Infallible
+pub fn relay::x::post::XPost::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::post::XPost where U: core::convert::TryFrom<T>
+pub type relay::x::post::XPost::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::post::XPost::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::post::XPost where T: core::clone::Clone
+pub type relay::x::post::XPost::Owned = T
+pub fn relay::x::post::XPost::clone_into(&self, &mut T)
+pub fn relay::x::post::XPost::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::post::XPost where T: 'static + ?core::marker::Sized
+pub fn relay::x::post::XPost::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::post::XPost where T: ?core::marker::Sized
+pub fn relay::x::post::XPost::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::post::XPost where T: ?core::marker::Sized
+pub fn relay::x::post::XPost::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::post::XPost where T: core::clone::Clone
+pub unsafe fn relay::x::post::XPost::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::post::XPost
+pub fn relay::x::post::XPost::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::post::XPost
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::post::XPost where T: ?core::marker::Sized
+pub fn relay::x::post::XPost::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::post::XPost::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::post::XPost
+impl<T> tracing::instrument::WithSubscriber for relay::x::post::XPost
+impl<T> typenum::type_operators::Same for relay::x::post::XPost
+pub type relay::x::post::XPost::Output = T
+pub struct relay::x::XPostInfo
+pub relay::x::XPostInfo::conversation_id: alloc::string::String
+pub relay::x::XPostInfo::created_at: alloc::string::String
+pub relay::x::XPostInfo::id: alloc::string::String
+pub relay::x::XPostInfo::metrics: relay::metrics::PostMetrics
+pub relay::x::XPostInfo::text: alloc::string::String
+impl core::clone::Clone for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::clone(&self) -> relay::x::read::XPostInfo
+impl core::cmp::Eq for relay::x::read::XPostInfo
+impl core::cmp::PartialEq for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::eq(&self, &relay::x::read::XPostInfo) -> bool
+impl core::fmt::Debug for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::x::read::XPostInfo
+impl core::marker::Freeze for relay::x::read::XPostInfo
+impl core::marker::Send for relay::x::read::XPostInfo
+impl core::marker::Sync for relay::x::read::XPostInfo
+impl core::marker::Unpin for relay::x::read::XPostInfo
+impl core::marker::UnsafeUnpin for relay::x::read::XPostInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::x::read::XPostInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::x::read::XPostInfo
+impl<T, U> core::convert::Into<U> for relay::x::read::XPostInfo where U: core::convert::From<T>
+pub fn relay::x::read::XPostInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::read::XPostInfo where U: core::convert::Into<T>
+pub type relay::x::read::XPostInfo::Error = core::convert::Infallible
+pub fn relay::x::read::XPostInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::read::XPostInfo where U: core::convert::TryFrom<T>
+pub type relay::x::read::XPostInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::read::XPostInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::read::XPostInfo where T: core::clone::Clone
+pub type relay::x::read::XPostInfo::Owned = T
+pub fn relay::x::read::XPostInfo::clone_into(&self, &mut T)
+pub fn relay::x::read::XPostInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::read::XPostInfo where T: 'static + ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::read::XPostInfo where T: ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::read::XPostInfo where T: ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::read::XPostInfo where T: core::clone::Clone
+pub unsafe fn relay::x::read::XPostInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::read::XPostInfo
+pub fn relay::x::read::XPostInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::read::XPostInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::read::XPostInfo where T: ?core::marker::Sized
+pub fn relay::x::read::XPostInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::read::XPostInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::read::XPostInfo
+impl<T> tracing::instrument::WithSubscriber for relay::x::read::XPostInfo
+impl<T> typenum::type_operators::Same for relay::x::read::XPostInfo
+pub type relay::x::read::XPostInfo::Output = T
+pub struct relay::x::XRefresher
+impl core::clone::Clone for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::clone(&self) -> relay::x::oauth::XRefresher
+impl core::fmt::Debug for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl relay::token::Refresher for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::refresh<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 relay::token::Credential) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(relay::token::Credential, relay::token::TokenMeta), relay::error::SdkError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Freeze for relay::x::oauth::XRefresher
+impl core::marker::Send for relay::x::oauth::XRefresher
+impl core::marker::Sync for relay::x::oauth::XRefresher
+impl core::marker::Unpin for relay::x::oauth::XRefresher
+impl core::marker::UnsafeUnpin for relay::x::oauth::XRefresher
+impl !core::panic::unwind_safe::RefUnwindSafe for relay::x::oauth::XRefresher
+impl !core::panic::unwind_safe::UnwindSafe for relay::x::oauth::XRefresher
+impl<T, U> core::convert::Into<U> for relay::x::oauth::XRefresher where U: core::convert::From<T>
+pub fn relay::x::oauth::XRefresher::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::x::oauth::XRefresher where U: core::convert::Into<T>
+pub type relay::x::oauth::XRefresher::Error = core::convert::Infallible
+pub fn relay::x::oauth::XRefresher::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::x::oauth::XRefresher where U: core::convert::TryFrom<T>
+pub type relay::x::oauth::XRefresher::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::x::oauth::XRefresher::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::x::oauth::XRefresher where T: core::clone::Clone
+pub type relay::x::oauth::XRefresher::Owned = T
+pub fn relay::x::oauth::XRefresher::clone_into(&self, &mut T)
+pub fn relay::x::oauth::XRefresher::to_owned(&self) -> T
+impl<T> core::any::Any for relay::x::oauth::XRefresher where T: 'static + ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::x::oauth::XRefresher where T: ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::x::oauth::XRefresher where T: ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::x::oauth::XRefresher where T: core::clone::Clone
+pub unsafe fn relay::x::oauth::XRefresher::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::x::oauth::XRefresher
+pub fn relay::x::oauth::XRefresher::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::x::oauth::XRefresher
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::x::oauth::XRefresher where T: ?core::marker::Sized
+pub fn relay::x::oauth::XRefresher::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::x::oauth::XRefresher::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::x::oauth::XRefresher
+impl<T> tracing::instrument::WithSubscriber for relay::x::oauth::XRefresher
+impl<T> typenum::type_operators::Same for relay::x::oauth::XRefresher
+pub type relay::x::oauth::XRefresher::Output = T
+pub const relay::x::MEDIA_PER_POST_MAX: usize
+pub const relay::x::PLATFORM: &str
+pub const relay::x::POLL_DURATION_MAX_MINUTES: u32
+pub const relay::x::POLL_DURATION_MIN_MINUTES: u32
+pub const relay::x::POST_MAX_CHARS: usize
+pub const relay::x::SCOPES: [&str; 5]
+pub fn relay::x::check_media(relay::x::media::MediaCategory, &str, u64) -> core::result::Result<(), relay::error::SdkError>
+pub fn relay::x::check_post(&relay::x::post::XPost) -> core::result::Result<(), relay::error::SdkError>
 pub mod relay::youtube
 pub mod relay::youtube::comment
 pub struct relay::youtube::comment::CommentId(pub alloc::string::String)

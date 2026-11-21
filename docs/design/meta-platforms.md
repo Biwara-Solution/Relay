@@ -343,3 +343,19 @@ Decisions and findings:
 - Inbound media ids expire after 7 days, uploaded ones after 30; the signature remains unverified over raw bytes.
 
 Not verified: every live answer, the send shape of a quick-reply payload, `referral`, and the `contacts` message (kept raw).
+
+## 14. X (Twitter): built, not checked live (2026-11-21)
+
+`src/x/` (`mod.rs`, `oauth.rs`, `post.rs`, `media.rs`, `read.rs`, `errors.rs`, `rules.rs`), 23 tests against a local fake. This section sits in the Meta design note only because the three clients were built in one round.
+
+Findings that shaped the client:
+
+- **Cost and access.** The pages read describe pay-per-use credits and Enterprise; the Free, Basic and Pro tiers are not there. A post is $0.015 and **$0.20 when it carries a URL**; a post read is $0.005; an empty balance blocks requests. Rate limits per 15 minutes: 100 posts per user (10,000 per day per app), 50 deletes, 900 post reads per user, 500 media uploads per user.
+- **Quote posts are Enterprise-only** (the create-post page), so `quote_tweet_id` is not offered. A thread is a chain of replies; there is no thread endpoint.
+- **The create call answers 201** and the delete call 200 with `{"data":{"deleted":true}}`.
+- **The shared OAuth core could not be used for the token calls:** it always puts the client secret in the form body, while a confidential X client authenticates with an HTTP Basic header. The X module makes its own token calls and uses the shared `Pkce`, `authorize_url` and `TokenGrant`.
+- The authorization code lives **30 seconds**.
+- The docs now call the field list `post.fields`; whether `tweet.fields` still works was not confirmed. Only public metrics are mapped (`impression_count` as views, `reply_count`, `repost_count`, `bookmark_count`); `non_public_metrics` and `organic_metrics` have no field list on the pages read.
+- A `200` can carry an `errors` array for a partial failure; the calls read the `data` they need.
+
+Not verified: the refresh-token rotation (the answer's token is stored, else the old one is kept), the exact `expires_in`, the token-exchange body and the Basic header format (standard assumed), a user-token revoke endpoint, error texts for a duplicate post, a post that is too long and an expired token (none is matched by text), how links and emoji count against the 280 characters (a link is estimated at 23), the Premium length limit (`long_text` leaves it to X), v1.1 media upload, and every live answer. Live check needs a developer app with OAuth 2.0 and the `offline.access` and `media.write` scopes, credits on the account, and the user types the token and the client secret.
