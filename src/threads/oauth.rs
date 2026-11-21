@@ -143,6 +143,17 @@ impl Threads {
         redirect_uri: &str,
         code: &str,
     ) -> Result<TokenGrant, SdkError> {
+        self.exchange_code_inner(app, redirect_uri, code)
+            .await
+            .map_err(crate::meta::code_maybe_spent)
+    }
+
+    async fn exchange_code_inner(
+        &self,
+        app: &OAuthApp,
+        redirect_uri: &str,
+        code: &str,
+    ) -> Result<TokenGrant, SdkError> {
         let secret = app.client_secret.expose();
         let short = self
             .http
@@ -216,6 +227,15 @@ impl Threads {
             scope: Vec::new(),
             open_id: Some(user_id),
         })
+    }
+
+    /// The credential to store for the grant of [`Threads::exchange_code`]: the token and a meta that
+    /// says `refreshable: true`, because the token refreshes itself (there is no refresh token) and
+    /// the token manager must keep it alive. Give that manager [`REFRESH_SKEW`](super::REFRESH_SKEW) so that a refresh
+    /// happens in time: Meta refuses a token younger than 24 hours and cannot refresh an expired one.
+    pub fn credential_from_grant(&self, grant: TokenGrant) -> (Credential, TokenMeta) {
+        let (tokens, meta) = grant.into_self_refreshing(self.clock.now());
+        (Credential::OAuth(tokens), meta)
     }
 
     /// The profile of the member who holds `access`: `GET /me?fields=id,username,name`.
@@ -307,8 +327,11 @@ impl Refresher for ThreadsRefresher {
         let now = self.threads.clock.now();
         let lifetime = seconds(&value, "expires_in");
         let meta = TokenMeta {
-            access_expires_at: lifetime
-                .and_then(|s| now.checked_add_signed(chrono::Duration::seconds(s as i64))),
+            access_expires_at: lifetime.and_then(|s| {
+                now.checked_add_signed(chrono::Duration::seconds(
+                    s.min(crate::meta::MAX_TOKEN_LIFETIME_SECONDS) as i64,
+                ))
+            }),
             refresh_expires_at: None,
             scopes: Vec::new(),
             refreshable: true,

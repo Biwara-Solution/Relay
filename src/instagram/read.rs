@@ -98,7 +98,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{media_id}")),
+                &self.checked_path(media_id.as_ref(), "")?,
             )
             .secret(access.expose())
             .query(&[
@@ -127,7 +127,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{user_id}/media")),
+                &self.checked_path(user_id.as_ref(), "/media")?,
             )
             .secret(access.expose())
             .query(&[
@@ -157,7 +157,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{user_id}/content_publishing_limit")),
+                &self.checked_path(user_id.as_ref(), "/content_publishing_limit")?,
             )
             .secret(access.expose())
             .query(&[

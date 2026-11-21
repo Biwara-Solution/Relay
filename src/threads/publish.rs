@@ -356,7 +356,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Upload,
                 Method::POST,
-                &self.versioned(&format!("/{user_id}/threads")),
+                &self.checked_path(user_id.as_ref(), "/threads")?,
             )
             .secret(access.expose())
             .form(&pairs)
@@ -472,7 +472,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{}", container.0)),
+                &self.checked_path(container.0.as_ref(), "")?,
             )
             .secret(access.expose())
             .query(&[
@@ -518,7 +518,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Commit,
                 Method::POST,
-                &self.versioned(&format!("/{user_id}/threads_publish")),
+                &self.checked_path(user_id.as_ref(), "/threads_publish")?,
             )
             .secret(access.expose())
             .no_retry()
@@ -601,7 +601,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Commit,
                 Method::POST,
-                &self.versioned(&format!("/{post_id}/repost")),
+                &self.checked_path(post_id.as_ref(), "/repost")?,
             )
             .secret(access.expose())
             .no_retry()
@@ -626,7 +626,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Commit,
                 Method::DELETE,
-                &self.versioned(&format!("/{post_id}")),
+                &self.checked_path(post_id.as_ref(), "")?,
             )
             .secret(access.expose())
             .no_retry()

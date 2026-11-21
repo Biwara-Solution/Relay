@@ -48,6 +48,11 @@ pub use rules::{
     LINK_LIMIT, MAX_CAROUSEL_ITEMS, TEXT_MAX_CHARS, TOPIC_TAG_MAX_CHARS, rules, topic_tag_problem,
 };
 
+/// How long before its expiry a Threads token should be refreshed: a `ManagerConfig::skew` of this
+/// keeps the 60-day token alive (the default of five minutes would leave one chance, at the very
+/// end, and an expired token cannot be refreshed).
+pub const REFRESH_SKEW: std::time::Duration = std::time::Duration::from_secs(7 * 24 * 60 * 60);
+
 /// The platform name in errors and logs.
 pub const PLATFORM: &str = "threads";
 
@@ -120,6 +125,12 @@ impl Threads {
     /// The endpoints in use.
     pub fn endpoints(&self) -> &ThreadsEndpoints {
         &self.endpoints
+    }
+
+    /// `/{id}{rest}` under the versioned Graph origin, after the id is checked.
+    pub(crate) fn checked_path(&self, id: &str, rest: &str) -> Result<String, crate::SdkError> {
+        crate::meta::check_graph_id(PLATFORM, id)?;
+        Ok(self.versioned(&format!("/{id}{rest}")))
     }
 
     /// `path` (starting with `/`) under the versioned Graph origin.

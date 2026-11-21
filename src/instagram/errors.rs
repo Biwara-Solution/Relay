@@ -52,13 +52,15 @@ fn subcode_of(body: &[u8]) -> Option<i64> {
 /// Reads an error answer of the Instagram API.
 pub fn read_error(status: u16, body: &[u8]) -> ApiError {
     let mut api = graph_error(status, body);
-    if api.hint == Hint::None
+    if matches!(api.hint, Hint::None | Hint::Unknown)
         && let Some(sub) = subcode_of(body)
     {
         if sub == DAILY_LIMIT {
             api.hint = Hint::RateLimited;
         } else if REFUSED.contains(&sub) {
             api.hint = Hint::Refused;
+        } else if RETRY_SAME.contains(&sub) || RETRY_NEW.contains(&sub) {
+            api.hint = Hint::Unknown;
         }
     }
     api

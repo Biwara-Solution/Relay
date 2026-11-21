@@ -37,7 +37,10 @@ pub const SCOPE_INSIGHTS: &str = "read_insights";
 const POST_FIELDS: &str = "id,message,created_time,permalink_url,status_type,is_published,full_picture,shares,comments.summary(true).limit(0)";
 const COMMENT_FIELDS: &str = "id,message,created_time,from{name},like_count,comment_count";
 const POST_METRICS: &str =
-    "post_media_view,post_total_media_view_unique,post_reactions_by_type_total,post_clicks";
+    "post_media_view,post_total_media_view_unique,post_reactions_by_type_total";
+/// A list of posts does not ask for the comment summary: a hundred of them make Graph answer "reduce the amount of data".
+const LIST_FIELDS: &str =
+    "id,message,created_time,permalink_url,status_type,is_published,full_picture,shares";
 
 /// A post read back.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -52,6 +55,18 @@ pub struct FacebookPostInfo {
     pub is_published: Option<bool>,
     pub shares: Option<i64>,
     pub comment_count: Option<i64>,
+}
+
+/// A video or a Reel read back.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FacebookVideoInfo {
+    pub id: String,
+    pub title: String,
+    pub description: String,
+    pub created_time: String,
+    pub permalink_url: String,
+    /// The `video_status`: `ready`, `processing`, `uploading`, `error`, `expired`, ...
+    pub status: String,
 }
 
 /// One page of the newest posts.
@@ -151,7 +166,11 @@ pub fn parse_insights(data: &[Value]) -> PostMetrics {
     PostMetrics {
         views: metric_number(data, "post_media_view"),
         reach: metric_number(data, "post_total_media_view_unique"),
-        likes: reactions.map(|map| map.values().filter_map(|v| number(Some(v))).sum()),
+        likes: reactions.map(|map| {
+            map.values()
+                .filter_map(|v| number(Some(v)))
+                .fold(0i64, i64::saturating_add)
+        }),
         ..PostMetrics::default()
     }
 }
@@ -169,7 +188,7 @@ impl Facebook {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{post_id}")),
+                &self.checked_path(post_id.as_ref(), "")?,
             )
             .secret(access.expose())
             .query(&[
@@ -180,6 +199,54 @@ impl Facebook {
             .await?;
         let value: Value = answer.json()?;
         post_of(&value).ok_or_else(|| answer.malformed("post_malformed", "the post has no id"))
+    }
+
+    /// A video or a Reel by its video id: `GET /{video}?fields=id,title,description,created_time,
+    /// permalink_url,status`. A video node has none of the fields of a post (`message`,
+    /// `status_type`, `shares`), so [`Facebook::get_post`] does not answer for one. `status` is the
+    /// `video_status` (`ready`, `processing`, `error`, ...).
+    pub async fn get_video(
+        &self,
+        access: &Secret<String>,
+        video_id: &str,
+    ) -> Result<FacebookVideoInfo, SdkError> {
+        let answer = self
+            .http
+            .request(
+                PLATFORM,
+                Phase::Read,
+                Method::GET,
+                &self.checked_path(video_id, "")?,
+            )
+            .secret(access.expose())
+            .query(&[
+                (
+                    "fields",
+                    "id,title,description,created_time,permalink_url,status",
+                ),
+                ("access_token", access.expose().as_str()),
+            ])
+            .send(errors::read_error)
+            .await?;
+        let value: Value = answer.json()?;
+        let id = match value.get("id") {
+            Some(Value::String(s)) if !s.is_empty() => s.clone(),
+            Some(Value::Number(n)) => n.to_string(),
+            _ => return Err(answer.malformed("video_malformed", "the video has no id")),
+        };
+        Ok(FacebookVideoInfo {
+            id,
+            title: text(&value, "title"),
+            description: text(&value, "description"),
+            created_time: text(&value, "created_time"),
+            permalink_url: text(&value, "permalink_url"),
+            status: value
+                .get("status")
+                .and_then(|s| s.get("video_status"))
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_string(),
+        })
     }
 
     /// The newest published posts of a Page, newest first. `limit` is kept between 1 and 100. Use it
@@ -193,7 +260,7 @@ impl Facebook {
     ) -> Result<PostsPage, SdkError> {
         let limit = limit.clamp(1, 100).to_string();
         let mut pairs = vec![
-            ("fields", POST_FIELDS),
+            ("fields", LIST_FIELDS),
             ("limit", limit.as_str()),
             ("access_token", access.expose().as_str()),
         ];
@@ -206,7 +273,7 @@ impl Facebook {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{page_id}/published_posts")),
+                &self.checked_path(page_id.as_ref(), "/published_posts")?,
             )
             .secret(access.expose())
             .query(&pairs)
@@ -237,7 +304,6 @@ impl Facebook {
             ("fields", COMMENT_FIELDS),
             ("limit", limit.as_str()),
             ("filter", if all_levels { "stream" } else { "toplevel" }),
-            ("order", "chronological"),
             ("access_token", access.expose().as_str()),
         ];
         if let Some(after) = after {
@@ -249,7 +315,7 @@ impl Facebook {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{object_id}/comments")),
+                &self.checked_path(object_id.as_ref(), "/comments")?,
             )
             .secret(access.expose())
             .query(&pairs)
@@ -300,7 +366,7 @@ impl Facebook {
                 PLATFORM,
                 Phase::Commit,
                 Method::POST,
-                &self.versioned(&format!("/{object_id}/comments")),
+                &self.checked_path(object_id.as_ref(), "/comments")?,
             )
             .secret(access.expose())
             .no_retry()
@@ -332,7 +398,7 @@ impl Facebook {
                 PLATFORM,
                 Phase::Read,
                 Method::POST,
-                &self.versioned(&format!("/{comment_id}")),
+                &self.checked_path(comment_id.as_ref(), "")?,
             )
             .secret(access.expose())
             .form(&[
@@ -377,7 +443,7 @@ impl Facebook {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{post_id}/insights")),
+                &self.checked_path(post_id.as_ref(), "/insights")?,
             )
             .secret(access.expose())
             .query(&[
@@ -396,7 +462,7 @@ impl Facebook {
                     Some(2_874_008) => {
                         Ok(MetricsReading::Unavailable("page_too_small".to_string()))
                     }
-                    _ if crate::threads::metrics::is_permission_code(&error.code) => {
+                    _ if errors::is_permission_error(&error.code) => {
                         Ok(MetricsReading::Unavailable("scope_missing".to_string()))
                     }
                     _ => Err(error),
@@ -412,6 +478,10 @@ impl Facebook {
             return Ok(MetricsReading::Pending);
         }
         let mut metrics = parse_insights(data);
+        if metrics == PostMetrics::default() {
+            // Metrics with no value (an empty `values` list) are not numbers yet.
+            return Ok(MetricsReading::Pending);
+        }
         // Comments and shares are on the post, not in the insights; a post that cannot be read here
         // keeps the numbers it has.
         if let Ok(info) = self.get_post(access, post_id).await {

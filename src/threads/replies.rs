@@ -213,7 +213,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Commit,
                 Method::POST,
-                &self.versioned(&format!("/{reply_id}/{action}")),
+                &self.checked_path(reply_id.as_ref(), &format!("/{action}"))?,
             )
             .secret(access.expose())
             .no_retry()

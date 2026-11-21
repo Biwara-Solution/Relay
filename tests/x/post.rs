@@ -271,7 +271,7 @@ async fn a_post_is_deleted_and_a_bad_id_sends_no_request() {
             .await
             .expect_err("not deleted")
             .code,
-        "delete_not_confirmed"
+        "post_not_deleted"
     );
     assert_eq!(requests(&server).await.len(), 2);
 }
@@ -362,4 +362,131 @@ async fn a_post_without_numbers_is_pending_and_a_gone_post_is_unavailable() {
         x.get_post(&token(), "a/b").await.expect_err("refused").code,
         "post_id_invalid"
     );
+}
+
+#[test]
+fn the_length_is_weighted_like_x_and_links_count_wherever_they_sit() {
+    let refused = |t: &str| check_post(&XPost::text(t)).is_err();
+    // CJK, kana and emoji weigh 2: 140 fit, 141 do not.
+    assert!(!refused(&"あ".repeat(140)));
+    assert!(refused(&"あ".repeat(141)));
+    assert!(refused(&format!("{}x", "😀".repeat(140))));
+    assert!(!refused(&"é".repeat(280)));
+    // A 60-character link in parentheses, after a colon, or in capitals is one link of 23.
+    let url = format!("https://example.com/{}", "a".repeat(40));
+    for text in [
+        format!("{} ({url})", "x".repeat(250)),
+        format!("{} see:{url}", "x".repeat(250)),
+        format!("{} {}", "x".repeat(250), url.to_uppercase()),
+    ] {
+        assert!(!refused(&text), "{text}");
+    }
+    // The punctuation that closes a link counts on its own, and two links count twice.
+    assert!(refused(&format!("{} {url} {url}", "x".repeat(240))));
+}
+
+#[tokio::test]
+async fn an_empty_thread_is_refused_and_a_definite_not_deleted_is_not_unknown() {
+    let server = MockServer::start().await;
+    let failure = client(&server)
+        .publish_thread(&token(), &[])
+        .await
+        .expect_err("empty");
+    assert_eq!(failure.error.code, "thread_empty");
+    assert!(requests(&server).await.is_empty());
+    mount(
+        &server,
+        "DELETE",
+        "/2/tweets/9",
+        json(200, json!({"data":{"deleted":false}})),
+    )
+    .await;
+    let error = client(&server)
+        .delete_post(&token(), "9")
+        .await
+        .expect_err("not deleted");
+    assert_eq!(error.class, ErrorClass::RuleRefused);
+}
+
+#[tokio::test]
+async fn a_post_that_is_gone_is_unavailable_and_a_forbidden_app_is_an_error() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        "/2/tweets/20",
+        json(
+            200,
+            json!({"errors":[{"title":"Not Found Error","type":"https://api.x.com/2/problems/resource-not-found",
+                              "detail":"Could not find post with id: [20]."}]}),
+        ),
+    )
+    .await;
+    mount(
+        &server,
+        "GET",
+        "/2/tweets/21",
+        json(
+            403,
+            json!({"title":"Client Forbidden","type":"https://api.x.com/2/problems/client-forbidden",
+                   "detail":"Your client app is not enrolled","status":403}),
+        ),
+    )
+    .await;
+    mount(
+        &server,
+        "GET",
+        "/2/tweets/22",
+        json(
+            403,
+            json!({"title":"Authorization Error","type":"https://api.x.com/2/problems/not-authorized-for-resource",
+                   "detail":"Sorry, you are not authorized to see the Post","status":403}),
+        ),
+    )
+    .await;
+    mount(
+        &server,
+        "GET",
+        "/2/tweets/23",
+        json(
+            200,
+            json!({"errors":[{"type":"https://api.x.com/2/problems/resource-unavailable","detail":"suspended"}]}),
+        ),
+    )
+    .await;
+    let x = client(&server);
+    for gone in ["20", "22", "23"] {
+        assert_eq!(
+            x.fetch_post_metrics(&token(), gone).await.expect("reading"),
+            MetricsReading::Unavailable("post_unavailable".to_string()),
+            "{gone}"
+        );
+    }
+    // A forbidden app is a configuration problem and must not read as "this post is gone".
+    let error = x
+        .fetch_post_metrics(&token(), "21")
+        .await
+        .expect_err("forbidden");
+    assert_eq!(error.code, "client_forbidden");
+    assert_eq!(
+        x.get_post(&token(), "20").await.expect_err("gone").code,
+        "resource_not_found"
+    );
+}
+
+#[tokio::test]
+async fn payment_required_is_a_limit_not_a_permanent_refusal() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "POST",
+        "/2/tweets",
+        json(402, json!({"title":"Payment Required","detail":"no credits","type":"about:blank","status":402})),
+    )
+    .await;
+    let error = client(&server)
+        .create_post(&token(), &XPost::text("x"))
+        .await
+        .expect_err("402");
+    assert_eq!(error.class, ErrorClass::RateLimited);
 }

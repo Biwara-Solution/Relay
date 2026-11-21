@@ -221,3 +221,42 @@ async fn the_profile_is_read_with_a_bearer_token() {
         format!("Bearer {TOKEN}")
     );
 }
+
+#[tokio::test]
+async fn a_dead_refresh_token_asks_the_member_to_connect_again() {
+    use relay::token::Refresher;
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "POST",
+        "/2/oauth2/token",
+        json(400, json!({"error":"invalid_request","error_description":"Value passed for the token was invalid."})),
+    )
+    .await;
+    let current = Credential::OAuth(OAuthTokens {
+        access_token: token(),
+        refresh_token: Some(relay::secret::Secret::new("RT-DEAD".to_string())),
+        open_id: None,
+    });
+    let error = client(&server)
+        .refresher(app())
+        .refresh(&current)
+        .await
+        .expect_err("dead");
+    assert_eq!(error.class, ErrorClass::AuthExpired);
+    // The same answer to a code exchange is the app's or the request's fault, not a dead grant.
+    let error = client(&server)
+        .exchange_code(&app(), REDIRECT, "c", &Pkce::from_verifier("v"))
+        .await
+        .expect_err("bad request");
+    assert_eq!(error.class, ErrorClass::RuleRefused);
+    assert_eq!(
+        requests(&server).await[0]
+            .headers
+            .get("accept")
+            .unwrap()
+            .to_str()
+            .unwrap(),
+        "application/json"
+    );
+}

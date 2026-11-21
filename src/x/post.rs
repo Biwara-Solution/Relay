@@ -18,7 +18,7 @@ use serde_json::{Map, Value, json};
 
 use super::rules::*;
 use super::{PLATFORM, X, errors};
-use crate::error::{Phase, SdkError};
+use crate::error::{ErrorClass, Phase, SdkError};
 use crate::secret::Secret;
 
 /// A poll.
@@ -120,16 +120,36 @@ fn refuse(code: &str, message: &str) -> SdkError {
     SdkError::refused(PLATFORM, Phase::Read, code, message)
 }
 
-/// The length X is likely to count: every `http(s)://` word counts as 23 characters (an estimate:
-/// the pages read do not say how links count).
+/// The weight of one character as X has long counted it (twitter-text): Latin and the common
+/// punctuation ranges weigh 1, every other character (CJK, Hangul, kana, emoji) weighs 2.
+fn char_weight(c: char) -> usize {
+    match c as u32 {
+        0x0000..=0x10FF | 0x2000..=0x200D | 0x2010..=0x201F | 0x2032..=0x2037 => 1,
+        _ => 2,
+    }
+}
+
+fn weight_of(text: &str) -> usize {
+    text.chars().map(char_weight).sum()
+}
+
+/// The length X is likely to count, as weighted characters. A link counts as 23 wherever it sits in
+/// a word (`(https://x.com/a)`, `see:https://x.com`, `HTTPS://X.COM`), with the punctuation that
+/// closes it counted on its own. The pages read do not state the counting rules, so this is an
+/// estimate of the twitter-text rules: it is used to refuse only what is surely too long.
 pub fn estimated_length(text: &str) -> usize {
     let mut total = 0;
     let mut word = String::new();
     let flush = |word: &mut String, total: &mut usize| {
-        if word.starts_with("http://") || word.starts_with("https://") {
-            *total += LINK_ESTIMATED_CHARS;
-        } else {
-            *total += word.chars().count();
+        let lower = word.to_ascii_lowercase();
+        let start = lower.find("https://").or_else(|| lower.find("http://"));
+        match start {
+            Some(start) => {
+                let (before, rest) = word.split_at(start);
+                let link = rest.trim_end_matches(|c: char| ".,;:!?)]}'\"".contains(c));
+                *total += weight_of(before) + LINK_ESTIMATED_CHARS + weight_of(&rest[link.len()..]);
+            }
+            None => *total += weight_of(word),
         }
         word.clear();
     };
@@ -250,6 +270,13 @@ impl X {
         access: &Secret<String>,
         posts: &[XPost],
     ) -> Result<Vec<PostedTweet>, Box<ThreadFailure>> {
+        if posts.is_empty() {
+            return Err(Box::new(ThreadFailure {
+                posted: Vec::new(),
+                failed_index: 0,
+                error: refuse("thread_empty", "a thread needs at least one post"),
+            }));
+        }
         for (index, post) in posts.iter().enumerate() {
             check_post(post).map_err(|error| {
                 Box::new(ThreadFailure {
@@ -305,7 +332,24 @@ impl X {
         {
             Ok(())
         } else {
-            Err(answer.malformed("delete_not_confirmed", "the answer does not say deleted"))
+            // A definite "not deleted" is a refusal, not an unknown outcome.
+            let said_false = value
+                .get("data")
+                .and_then(|d| d.get("deleted"))
+                .and_then(Value::as_bool)
+                == Some(false);
+            if said_false {
+                Err(SdkError::new(
+                    PLATFORM,
+                    Phase::Commit,
+                    ErrorClass::RuleRefused,
+                    "post_not_deleted",
+                    "X answered that the post was not deleted",
+                    &[],
+                ))
+            } else {
+                Err(answer.malformed("delete_not_confirmed", "the answer does not say deleted"))
+            }
         }
     }
 }

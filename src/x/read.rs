@@ -65,6 +65,32 @@ impl X {
             .await?;
         let value: Value = answer.json()?;
         let Some(data) = value.get("data") else {
+            // A post that is gone is a 200 with an `errors` list (`resource-not-found`,
+            // `resource-unavailable`), not a 404: say so, as a refusal that names the problem.
+            if let Some(problem) = value
+                .get("errors")
+                .and_then(Value::as_array)
+                .and_then(|list| list.first())
+            {
+                let kind = problem
+                    .get("type")
+                    .and_then(Value::as_str)
+                    .and_then(|t| t.rsplit('/').next())
+                    .filter(|k| !k.is_empty())
+                    .unwrap_or("post_error");
+                let detail = problem
+                    .get("detail")
+                    .and_then(Value::as_str)
+                    .unwrap_or("the post could not be read");
+                return Err(SdkError::new(
+                    PLATFORM,
+                    Phase::Read,
+                    ErrorClass::RuleRefused,
+                    kind,
+                    detail,
+                    &[],
+                ));
+            }
             return Err(answer.malformed("post_malformed", "the answer has no data"));
         };
         let text = |key: &str| {
@@ -97,7 +123,8 @@ impl X {
     /// The public numbers of a post.
     ///
     /// - a post without `public_metrics` in the answer: `Pending`;
-    /// - a post that is gone or private (`404`, `403`): `Unavailable("post_unavailable")`;
+    /// - a post that is gone or not visible (`404`, `resource-not-found`, `resource-unavailable`,
+    ///   `not-authorized-for-resource`): `Unavailable("post_unavailable")`;
     /// - a rate limit, an expired token and transport trouble are errors.
     pub async fn fetch_post_metrics(
         &self,
@@ -112,9 +139,18 @@ impl X {
                     Ok(MetricsReading::Metrics(info.metrics))
                 }
             }
+            // Gone (a 404, or a 200 with `resource-not-found` / `resource-unavailable`) or not visible
+            // to this member. Any other refusal (a missing scope, an app that is not enrolled, an
+            // IP block) is an error, so its real cause is not hidden.
             Err(error)
                 if error.class == ErrorClass::RuleRefused
-                    && matches!(error.status, Some(403 | 404)) =>
+                    && (error.status == Some(404)
+                        || matches!(
+                            error.code.as_str(),
+                            "resource_not_found"
+                                | "resource_unavailable"
+                                | "not_authorized_for_resource"
+                        )) =>
             {
                 Ok(MetricsReading::Unavailable("post_unavailable".to_string()))
             }

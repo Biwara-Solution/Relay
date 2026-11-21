@@ -15,6 +15,7 @@ mod oauth;
 mod publish;
 mod read;
 mod replies;
+mod review;
 mod rules_check;
 
 use std::collections::BTreeMap;

@@ -46,6 +46,11 @@ pub use publish::{
 pub use read::{InstagramMediaInfo, PublishingQuota};
 pub use rules::{CAPTION_MAX_CHARS, CAROUSEL_MAX_ITEMS, HASHTAG_LIMIT, MENTION_LIMIT, rules};
 
+/// How long before its expiry an Instagram Login token should be refreshed: a `ManagerConfig::skew`
+/// of this keeps the 60-day token alive (the default of five minutes would leave one chance, at the
+/// very end, and an expired token cannot be refreshed).
+pub const REFRESH_SKEW: std::time::Duration = std::time::Duration::from_secs(7 * 24 * 60 * 60);
+
 /// The platform name in errors and logs.
 pub const PLATFORM: &str = "instagram";
 
@@ -60,6 +65,8 @@ pub struct InstagramEndpoints {
     pub api_base: String,
     /// The API version in the path. The reference pages show `v27.0` as the latest.
     pub version: String,
+    /// True for Unified login (graph.facebook.com): there is no code exchange or self-refresh.
+    pub unified: bool,
 }
 
 impl InstagramEndpoints {
@@ -70,6 +77,7 @@ impl InstagramEndpoints {
             token_url: "https://api.instagram.com/oauth/access_token".to_string(),
             api_base: "https://graph.instagram.com".to_string(),
             version: "v27.0".to_string(),
+            unified: false,
         }
     }
 
@@ -88,6 +96,7 @@ impl InstagramEndpoints {
             token_url: "https://graph.facebook.com/v27.0/oauth/access_token".to_string(),
             api_base: "https://graph.facebook.com".to_string(),
             version: "v27.0".to_string(),
+            unified: true,
         }
     }
 
@@ -99,6 +108,7 @@ impl InstagramEndpoints {
             token_url: format!("{origin}/api/oauth/access_token"),
             api_base: origin.to_string(),
             version: "v27.0".to_string(),
+            unified: false,
         }
     }
 }
@@ -138,6 +148,12 @@ impl Instagram {
     /// The endpoints in use.
     pub fn endpoints(&self) -> &InstagramEndpoints {
         &self.endpoints
+    }
+
+    /// `/{id}{rest}` under the versioned Graph origin, after the id is checked.
+    pub(crate) fn checked_path(&self, id: &str, rest: &str) -> Result<String, crate::SdkError> {
+        crate::meta::check_graph_id(PLATFORM, id)?;
+        Ok(self.versioned(&format!("/{id}{rest}")))
     }
 
     /// `path` (starting with `/`) under the versioned Graph origin.

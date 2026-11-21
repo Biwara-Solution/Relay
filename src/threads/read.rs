@@ -116,7 +116,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{post_id}")),
+                &self.checked_path(post_id.as_ref(), "")?,
             )
             .secret(access.expose())
             .query(&[
@@ -144,7 +144,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{user_id}/threads")),
+                &self.checked_path(user_id.as_ref(), "/threads")?,
             )
             .secret(access.expose())
             .query(&[
@@ -193,7 +193,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{user_id}/threads_publishing_limit")),
+                &self.checked_path(user_id.as_ref(), "/threads_publishing_limit")?,
             )
             .secret(access.expose())
             .query(&[

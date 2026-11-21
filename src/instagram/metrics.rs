@@ -28,6 +28,9 @@ use crate::secret::Secret;
 
 const FULL_SET: &str = "views,reach,likes,comments,saved,shares";
 const COMMON_SET: &str = "reach,likes,comments,saved,shares";
+/// What a story offers (`views`, `reach`, `shares`, `total_interactions`, `replies`, `navigation`): it
+/// has no `likes`, `comments` or `saved`, so both sets above are refused for a story.
+const STORY_SET: &str = "views,reach,shares";
 
 fn metric(data: &[Value], name: &str) -> Option<i64> {
     let item = data
@@ -74,7 +77,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{media_id}/insights")),
+                &self.checked_path(media_id.as_ref(), "/insights")?,
             )
             .secret(access.expose())
             .query(&[
@@ -102,6 +105,12 @@ impl Instagram {
             && error.code.starts_with("meta_100")
         {
             result = self.insights_call(access, media_id, COMMON_SET).await;
+        }
+        if let Err(error) = &result
+            && error.class == ErrorClass::RuleRefused
+            && error.code.starts_with("meta_100")
+        {
+            result = self.insights_call(access, media_id, STORY_SET).await;
         }
         let answer = match result {
             Ok(answer) => answer,

@@ -1130,6 +1130,7 @@ pub relay::error::Hint::AuthExpired
 pub relay::error::Hint::None
 pub relay::error::Hint::RateLimited
 pub relay::error::Hint::Refused
+pub relay::error::Hint::Unknown
 impl core::clone::Clone for relay::error::Hint
 pub fn relay::error::Hint::clone(&self) -> relay::error::Hint
 impl core::cmp::Eq for relay::error::Hint
@@ -1361,6 +1362,7 @@ pub fn relay::error::redact(&str, &[&str]) -> alloc::string::String
 pub fn relay::error::snake_case(&str) -> alloc::string::String
 pub mod relay::facebook
 pub mod relay::facebook::errors
+pub fn relay::facebook::errors::is_permission_error(&str) -> bool
 pub fn relay::facebook::errors::read_error(u16, &[u8]) -> relay::http::ApiError
 pub fn relay::facebook::errors::subcode_of(&str) -> core::option::Option<i64>
 pub mod relay::facebook::pages
@@ -1623,6 +1625,59 @@ impl<T> tracing::instrument::Instrument for relay::facebook::publish::PublishedR
 impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::PublishedReel
 impl<T> typenum::type_operators::Same for relay::facebook::publish::PublishedReel
 pub type relay::facebook::publish::PublishedReel::Output = T
+pub struct relay::facebook::publish::ReelFailure
+pub relay::facebook::publish::ReelFailure::error: relay::error::SdkError
+pub relay::facebook::publish::ReelFailure::video_id: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::clone(&self) -> relay::facebook::publish::ReelFailure
+impl core::cmp::Eq for relay::facebook::publish::ReelFailure
+impl core::cmp::PartialEq for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::eq(&self, &relay::facebook::publish::ReelFailure) -> bool
+impl core::error::Error for relay::facebook::publish::ReelFailure
+impl core::fmt::Debug for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::ReelFailure
+impl core::marker::Freeze for relay::facebook::publish::ReelFailure
+impl core::marker::Send for relay::facebook::publish::ReelFailure
+impl core::marker::Sync for relay::facebook::publish::ReelFailure
+impl core::marker::Unpin for relay::facebook::publish::ReelFailure
+impl core::marker::UnsafeUnpin for relay::facebook::publish::ReelFailure
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::ReelFailure
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::ReelFailure
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::ReelFailure where U: core::convert::From<T>
+pub fn relay::facebook::publish::ReelFailure::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::ReelFailure where U: core::convert::Into<T>
+pub type relay::facebook::publish::ReelFailure::Error = core::convert::Infallible
+pub fn relay::facebook::publish::ReelFailure::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::ReelFailure where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::ReelFailure::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::ReelFailure::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::ReelFailure where T: core::clone::Clone
+pub type relay::facebook::publish::ReelFailure::Owned = T
+pub fn relay::facebook::publish::ReelFailure::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::ReelFailure::to_owned(&self) -> T
+impl<T> alloc::string::ToString for relay::facebook::publish::ReelFailure where T: core::fmt::Display + ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::to_string(&self) -> alloc::string::String
+impl<T> core::any::Any for relay::facebook::publish::ReelFailure where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::ReelFailure where T: ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::ReelFailure where T: ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::ReelFailure where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::ReelFailure::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::ReelFailure
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::ReelFailure where T: ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::ReelFailure::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::ReelFailure
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::ReelFailure
+impl<T> typenum::type_operators::Same for relay::facebook::publish::ReelFailure
+pub type relay::facebook::publish::ReelFailure::Output = T
 pub const relay::facebook::publish::REEL_MAX_PER_DAY: u32
 pub fn relay::facebook::publish::check_post(&relay::facebook::publish::FacebookPost, i64) -> core::result::Result<(), relay::error::SdkError>
 pub mod relay::facebook::read
@@ -1780,6 +1835,58 @@ impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookPostI
 impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookPostInfo
 impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookPostInfo
 pub type relay::facebook::read::FacebookPostInfo::Output = T
+pub struct relay::facebook::read::FacebookVideoInfo
+pub relay::facebook::read::FacebookVideoInfo::created_time: alloc::string::String
+pub relay::facebook::read::FacebookVideoInfo::description: alloc::string::String
+pub relay::facebook::read::FacebookVideoInfo::id: alloc::string::String
+pub relay::facebook::read::FacebookVideoInfo::permalink_url: alloc::string::String
+pub relay::facebook::read::FacebookVideoInfo::status: alloc::string::String
+pub relay::facebook::read::FacebookVideoInfo::title: alloc::string::String
+impl core::clone::Clone for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::clone(&self) -> relay::facebook::read::FacebookVideoInfo
+impl core::cmp::Eq for relay::facebook::read::FacebookVideoInfo
+impl core::cmp::PartialEq for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::eq(&self, &relay::facebook::read::FacebookVideoInfo) -> bool
+impl core::fmt::Debug for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Freeze for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Send for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Sync for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Unpin for relay::facebook::read::FacebookVideoInfo
+impl core::marker::UnsafeUnpin for relay::facebook::read::FacebookVideoInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::FacebookVideoInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::FacebookVideoInfo
+impl<T, U> core::convert::Into<U> for relay::facebook::read::FacebookVideoInfo where U: core::convert::From<T>
+pub fn relay::facebook::read::FacebookVideoInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::FacebookVideoInfo where U: core::convert::Into<T>
+pub type relay::facebook::read::FacebookVideoInfo::Error = core::convert::Infallible
+pub fn relay::facebook::read::FacebookVideoInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::FacebookVideoInfo where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::FacebookVideoInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::FacebookVideoInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::FacebookVideoInfo where T: core::clone::Clone
+pub type relay::facebook::read::FacebookVideoInfo::Owned = T
+pub fn relay::facebook::read::FacebookVideoInfo::clone_into(&self, &mut T)
+pub fn relay::facebook::read::FacebookVideoInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::FacebookVideoInfo where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::FacebookVideoInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::FacebookVideoInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::FacebookVideoInfo where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::FacebookVideoInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::FacebookVideoInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::FacebookVideoInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::FacebookVideoInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookVideoInfo
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookVideoInfo
+impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookVideoInfo
+pub type relay::facebook::read::FacebookVideoInfo::Output = T
 pub struct relay::facebook::read::PostsPage
 pub relay::facebook::read::PostsPage::next_cursor: core::option::Option<alloc::string::String>
 pub relay::facebook::read::PostsPage::posts: alloc::vec::Vec<relay::facebook::read::FacebookPostInfo>
@@ -1947,13 +2054,14 @@ pub async fn relay::facebook::Facebook::create_comment(&self, &relay::secret::Se
 pub async fn relay::facebook::Facebook::delete_comment(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<(), relay::error::SdkError>
 pub async fn relay::facebook::Facebook::fetch_post_metrics(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::metrics::MetricsReading, relay::error::SdkError>
 pub async fn relay::facebook::Facebook::get_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::facebook::read::FacebookPostInfo, relay::error::SdkError>
+pub async fn relay::facebook::Facebook::get_video(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::facebook::read::FacebookVideoInfo, relay::error::SdkError>
 pub async fn relay::facebook::Facebook::hide_comment(&self, &relay::secret::Secret<alloc::string::String>, &str, bool) -> core::result::Result<(), relay::error::SdkError>
 pub async fn relay::facebook::Facebook::list_comments(&self, &relay::secret::Secret<alloc::string::String>, &str, u32, core::option::Option<&str>, bool) -> core::result::Result<relay::facebook::read::CommentsPage, relay::error::SdkError>
 pub async fn relay::facebook::Facebook::recent_posts(&self, &relay::secret::Secret<alloc::string::String>, &str, u32, core::option::Option<&str>) -> core::result::Result<relay::facebook::read::PostsPage, relay::error::SdkError>
 impl relay::facebook::Facebook
 pub async fn relay::facebook::Facebook::delete_post(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<(), relay::error::SdkError>
 pub async fn relay::facebook::Facebook::publish(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::facebook::publish::FacebookPost) -> core::result::Result<relay::facebook::publish::PublishedPost, relay::error::SdkError>
-pub async fn relay::facebook::Facebook::publish_reel(&self, &relay::secret::Secret<alloc::string::String>, &str, &str, &str, &relay::meta::PublishWait) -> core::result::Result<relay::facebook::publish::PublishedReel, relay::error::SdkError>
+pub async fn relay::facebook::Facebook::publish_reel(&self, &relay::secret::Secret<alloc::string::String>, &str, &str, &str, &relay::meta::PublishWait) -> core::result::Result<relay::facebook::publish::PublishedReel, relay::facebook::publish::ReelFailure>
 impl relay::facebook::Facebook
 pub fn relay::facebook::Facebook::endpoints(&self) -> &relay::facebook::FacebookEndpoints
 pub fn relay::facebook::Facebook::new(relay::http::Http, relay::facebook::FacebookEndpoints, alloc::sync::Arc<dyn relay::clock::Clock>) -> relay::facebook::Facebook
@@ -2264,6 +2372,58 @@ impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookPostI
 impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookPostInfo
 impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookPostInfo
 pub type relay::facebook::read::FacebookPostInfo::Output = T
+pub struct relay::facebook::FacebookVideoInfo
+pub relay::facebook::FacebookVideoInfo::created_time: alloc::string::String
+pub relay::facebook::FacebookVideoInfo::description: alloc::string::String
+pub relay::facebook::FacebookVideoInfo::id: alloc::string::String
+pub relay::facebook::FacebookVideoInfo::permalink_url: alloc::string::String
+pub relay::facebook::FacebookVideoInfo::status: alloc::string::String
+pub relay::facebook::FacebookVideoInfo::title: alloc::string::String
+impl core::clone::Clone for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::clone(&self) -> relay::facebook::read::FacebookVideoInfo
+impl core::cmp::Eq for relay::facebook::read::FacebookVideoInfo
+impl core::cmp::PartialEq for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::eq(&self, &relay::facebook::read::FacebookVideoInfo) -> bool
+impl core::fmt::Debug for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Freeze for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Send for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Sync for relay::facebook::read::FacebookVideoInfo
+impl core::marker::Unpin for relay::facebook::read::FacebookVideoInfo
+impl core::marker::UnsafeUnpin for relay::facebook::read::FacebookVideoInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::read::FacebookVideoInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::read::FacebookVideoInfo
+impl<T, U> core::convert::Into<U> for relay::facebook::read::FacebookVideoInfo where U: core::convert::From<T>
+pub fn relay::facebook::read::FacebookVideoInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::read::FacebookVideoInfo where U: core::convert::Into<T>
+pub type relay::facebook::read::FacebookVideoInfo::Error = core::convert::Infallible
+pub fn relay::facebook::read::FacebookVideoInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::read::FacebookVideoInfo where U: core::convert::TryFrom<T>
+pub type relay::facebook::read::FacebookVideoInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::read::FacebookVideoInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::read::FacebookVideoInfo where T: core::clone::Clone
+pub type relay::facebook::read::FacebookVideoInfo::Owned = T
+pub fn relay::facebook::read::FacebookVideoInfo::clone_into(&self, &mut T)
+pub fn relay::facebook::read::FacebookVideoInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::facebook::read::FacebookVideoInfo where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::read::FacebookVideoInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::read::FacebookVideoInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::read::FacebookVideoInfo where T: core::clone::Clone
+pub unsafe fn relay::facebook::read::FacebookVideoInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::read::FacebookVideoInfo
+pub fn relay::facebook::read::FacebookVideoInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::read::FacebookVideoInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::read::FacebookVideoInfo where T: ?core::marker::Sized
+pub fn relay::facebook::read::FacebookVideoInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::read::FacebookVideoInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::read::FacebookVideoInfo
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::read::FacebookVideoInfo
+impl<T> typenum::type_operators::Same for relay::facebook::read::FacebookVideoInfo
+pub type relay::facebook::read::FacebookVideoInfo::Output = T
 pub struct relay::facebook::PostsPage
 pub relay::facebook::PostsPage::next_cursor: core::option::Option<alloc::string::String>
 pub relay::facebook::PostsPage::posts: alloc::vec::Vec<relay::facebook::read::FacebookPostInfo>
@@ -2458,6 +2618,59 @@ impl<T> tracing::instrument::Instrument for relay::facebook::publish::PublishedR
 impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::PublishedReel
 impl<T> typenum::type_operators::Same for relay::facebook::publish::PublishedReel
 pub type relay::facebook::publish::PublishedReel::Output = T
+pub struct relay::facebook::ReelFailure
+pub relay::facebook::ReelFailure::error: relay::error::SdkError
+pub relay::facebook::ReelFailure::video_id: core::option::Option<alloc::string::String>
+impl core::clone::Clone for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::clone(&self) -> relay::facebook::publish::ReelFailure
+impl core::cmp::Eq for relay::facebook::publish::ReelFailure
+impl core::cmp::PartialEq for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::eq(&self, &relay::facebook::publish::ReelFailure) -> bool
+impl core::error::Error for relay::facebook::publish::ReelFailure
+impl core::fmt::Debug for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::facebook::publish::ReelFailure
+impl core::marker::Freeze for relay::facebook::publish::ReelFailure
+impl core::marker::Send for relay::facebook::publish::ReelFailure
+impl core::marker::Sync for relay::facebook::publish::ReelFailure
+impl core::marker::Unpin for relay::facebook::publish::ReelFailure
+impl core::marker::UnsafeUnpin for relay::facebook::publish::ReelFailure
+impl core::panic::unwind_safe::RefUnwindSafe for relay::facebook::publish::ReelFailure
+impl core::panic::unwind_safe::UnwindSafe for relay::facebook::publish::ReelFailure
+impl<T, U> core::convert::Into<U> for relay::facebook::publish::ReelFailure where U: core::convert::From<T>
+pub fn relay::facebook::publish::ReelFailure::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::facebook::publish::ReelFailure where U: core::convert::Into<T>
+pub type relay::facebook::publish::ReelFailure::Error = core::convert::Infallible
+pub fn relay::facebook::publish::ReelFailure::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::facebook::publish::ReelFailure where U: core::convert::TryFrom<T>
+pub type relay::facebook::publish::ReelFailure::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::facebook::publish::ReelFailure::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::facebook::publish::ReelFailure where T: core::clone::Clone
+pub type relay::facebook::publish::ReelFailure::Owned = T
+pub fn relay::facebook::publish::ReelFailure::clone_into(&self, &mut T)
+pub fn relay::facebook::publish::ReelFailure::to_owned(&self) -> T
+impl<T> alloc::string::ToString for relay::facebook::publish::ReelFailure where T: core::fmt::Display + ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::to_string(&self) -> alloc::string::String
+impl<T> core::any::Any for relay::facebook::publish::ReelFailure where T: 'static + ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::facebook::publish::ReelFailure where T: ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::facebook::publish::ReelFailure where T: ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::facebook::publish::ReelFailure where T: core::clone::Clone
+pub unsafe fn relay::facebook::publish::ReelFailure::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::facebook::publish::ReelFailure
+pub fn relay::facebook::publish::ReelFailure::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::facebook::publish::ReelFailure
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::facebook::publish::ReelFailure where T: ?core::marker::Sized
+pub fn relay::facebook::publish::ReelFailure::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::facebook::publish::ReelFailure::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::facebook::publish::ReelFailure
+impl<T> tracing::instrument::WithSubscriber for relay::facebook::publish::ReelFailure
+impl<T> typenum::type_operators::Same for relay::facebook::publish::ReelFailure
+pub type relay::facebook::publish::ReelFailure::Output = T
 pub const relay::facebook::PLATFORM: &str
 pub const relay::facebook::REEL_MAX_PER_DAY: u32
 pub const relay::facebook::SCOPE_ENGAGEMENT: &str
@@ -4517,6 +4730,7 @@ pub struct relay::instagram::Instagram
 impl relay::instagram::Instagram
 pub fn relay::instagram::Instagram::authorize_url(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<alloc::string::String, relay::error::SdkError>
 pub async fn relay::instagram::Instagram::connected_accounts(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<alloc::vec::Vec<relay::instagram::oauth::DiscoveredAccount>, relay::error::SdkError>
+pub fn relay::instagram::Instagram::credential_from_grant(&self, relay::oauth::TokenGrant) -> (relay::token::Credential, relay::token::TokenMeta)
 pub async fn relay::instagram::Instagram::discover(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::instagram::oauth::DiscoveredAccount, relay::error::SdkError>
 pub async fn relay::instagram::Instagram::discover_account(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::instagram::oauth::DiscoveredAccount, relay::error::SdkError>
 pub async fn relay::instagram::Instagram::exchange_code(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
@@ -4583,6 +4797,7 @@ pub struct relay::instagram::InstagramEndpoints
 pub relay::instagram::InstagramEndpoints::api_base: alloc::string::String
 pub relay::instagram::InstagramEndpoints::authorize_url: alloc::string::String
 pub relay::instagram::InstagramEndpoints::token_url: alloc::string::String
+pub relay::instagram::InstagramEndpoints::unified: bool
 pub relay::instagram::InstagramEndpoints::version: alloc::string::String
 impl relay::instagram::InstagramEndpoints
 pub fn relay::instagram::InstagramEndpoints::at(&str) -> relay::instagram::InstagramEndpoints
@@ -5139,6 +5354,7 @@ pub const relay::instagram::CAROUSEL_MAX_ITEMS: usize
 pub const relay::instagram::HASHTAG_LIMIT: usize
 pub const relay::instagram::MENTION_LIMIT: usize
 pub const relay::instagram::PLATFORM: &str
+pub const relay::instagram::REFRESH_SKEW: core::time::Duration
 pub const relay::instagram::SCOPES: [&str; 4]
 pub const relay::instagram::SCOPE_BASIC: &str
 pub const relay::instagram::SCOPE_CONTENT_PUBLISH: &str
@@ -6703,6 +6919,8 @@ pub relay::oauth::TokenGrant::refresh_expires_in: core::option::Option<u64>
 pub relay::oauth::TokenGrant::refresh_token: core::option::Option<relay::secret::Secret<alloc::string::String>>
 pub relay::oauth::TokenGrant::scope: alloc::vec::Vec<alloc::string::String>
 impl relay::oauth::TokenGrant
+pub fn relay::oauth::TokenGrant::into_self_refreshing(self, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> (relay::token::OAuthTokens, relay::token::TokenMeta)
+impl relay::oauth::TokenGrant
 pub fn relay::oauth::TokenGrant::into_tokens(self, chrono::datetime::DateTime<chrono::offset::utc::Utc>, core::option::Option<&relay::token::OAuthTokens>) -> (relay::token::OAuthTokens, relay::token::TokenMeta)
 impl core::clone::Clone for relay::oauth::TokenGrant
 pub fn relay::oauth::TokenGrant::clone(&self) -> relay::oauth::TokenGrant
@@ -7192,6 +7410,8 @@ pub mod relay::threads::chain
 pub relay::threads::chain::ChainFailure::failed_index: usize
 pub relay::threads::chain::ChainFailure::failure: relay::threads::publish::PublishFailure
 pub relay::threads::chain::ChainFailure::published: alloc::vec::Vec<relay::threads::publish::PublishedPost>
+impl relay::threads::chain::ChainFailure
+pub fn relay::threads::chain::ChainFailure::outcome_unknown(&self) -> bool
 impl core::clone::Clone for relay::threads::chain::ChainFailure
 pub fn relay::threads::chain::ChainFailure::clone(&self) -> relay::threads::chain::ChainFailure
 impl core::cmp::Eq for relay::threads::chain::ChainFailure
@@ -8502,6 +8722,8 @@ pub type relay::threads::publish::ThreadsMedia::Output = T
 pub relay::threads::ChainFailure::failed_index: usize
 pub relay::threads::ChainFailure::failure: relay::threads::publish::PublishFailure
 pub relay::threads::ChainFailure::published: alloc::vec::Vec<relay::threads::publish::PublishedPost>
+impl relay::threads::chain::ChainFailure
+pub fn relay::threads::chain::ChainFailure::outcome_unknown(&self) -> bool
 impl core::clone::Clone for relay::threads::chain::ChainFailure
 pub fn relay::threads::chain::ChainFailure::clone(&self) -> relay::threads::chain::ChainFailure
 impl core::cmp::Eq for relay::threads::chain::ChainFailure
@@ -9201,6 +9423,7 @@ pub async fn relay::threads::Threads::list_pending_replies(&self, &relay::secret
 pub async fn relay::threads::Threads::list_replies(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::threads::replies::PageRequest) -> core::result::Result<relay::threads::replies::RepliesPage, relay::error::SdkError>
 impl relay::threads::Threads
 pub fn relay::threads::Threads::authorize_url(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<alloc::string::String, relay::error::SdkError>
+pub fn relay::threads::Threads::credential_from_grant(&self, relay::oauth::TokenGrant) -> (relay::token::Credential, relay::token::TokenMeta)
 pub async fn relay::threads::Threads::discover(&self, &relay::secret::Secret<alloc::string::String>) -> core::result::Result<relay::threads::oauth::DiscoveredAccount, relay::error::SdkError>
 pub async fn relay::threads::Threads::exchange_code(&self, &relay::oauth::OAuthApp, &str, &str) -> core::result::Result<relay::oauth::TokenGrant, relay::error::SdkError>
 pub fn relay::threads::Threads::refresher(&self) -> relay::threads::oauth::ThreadsRefresher
@@ -9594,6 +9817,7 @@ pub type relay::threads::replies::ThreadsReply::Output = T
 pub const relay::threads::LINK_LIMIT: usize
 pub const relay::threads::MAX_CAROUSEL_ITEMS: usize
 pub const relay::threads::PLATFORM: &str
+pub const relay::threads::REFRESH_SKEW: core::time::Duration
 pub const relay::threads::SCOPES: [&str; 6]
 pub const relay::threads::SCOPE_BASIC: &str
 pub const relay::threads::SCOPE_CONTENT_PUBLISH: &str
@@ -16155,6 +16379,7 @@ pub relay::Hint::AuthExpired
 pub relay::Hint::None
 pub relay::Hint::RateLimited
 pub relay::Hint::Refused
+pub relay::Hint::Unknown
 impl core::clone::Clone for relay::error::Hint
 pub fn relay::error::Hint::clone(&self) -> relay::error::Hint
 impl core::cmp::Eq for relay::error::Hint

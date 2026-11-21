@@ -217,6 +217,27 @@ impl TokenGrant {
     }
 }
 
+impl TokenGrant {
+    /// The tokens and metadata for a platform whose access token **refreshes itself** (Threads,
+    /// Instagram Login): there is no refresh token, so [`TokenGrant::into_tokens`] would store the
+    /// credential as not refreshable and the token manager would let it die at its expiry. Here
+    /// `refreshable` is `true`.
+    pub fn into_self_refreshing(self, now: DateTime<Utc>) -> (OAuthTokens, TokenMeta) {
+        let meta = TokenMeta {
+            access_expires_at: expiry(now, self.expires_in),
+            refresh_expires_at: None,
+            scopes: self.scope,
+            refreshable: true,
+        };
+        let tokens = OAuthTokens {
+            access_token: self.access_token,
+            refresh_token: None,
+            open_id: self.open_id,
+        };
+        (tokens, meta)
+    }
+}
+
 /// The standard OAuth error codes, then the platform's hint.
 fn token_api_error(extra: fn(u16, &[u8]) -> Hint, status: u16, body: &[u8]) -> ApiError {
     let value: Value = serde_json::from_slice(body).unwrap_or(Value::Null);

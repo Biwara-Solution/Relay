@@ -389,7 +389,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Upload,
                 Method::POST,
-                &self.versioned(&format!("/{user_id}/media")),
+                &self.checked_path(user_id.as_ref(), "/media")?,
             )
             .secret(access.expose())
             .form(&pairs)
@@ -404,11 +404,27 @@ impl Instagram {
 
     /// Makes the container of a post (a carousel: its item containers first, then the parent). A
     /// post Instagram would refuse is refused here, before any request ([`check_post`]).
+    ///
+    /// The parent of a carousel is made right after its items. A **video** item is processed by
+    /// Instagram for a while, and a parent made over an item that is not `FINISHED` is refused: wait
+    /// for the items yourself (`container_status`), or use [`Instagram::publish`] and
+    /// [`Instagram::publish_saved`], which wait for each video item.
     pub async fn create_container(
         &self,
         access: &Secret<String>,
         user_id: &str,
         post: &InstagramPost,
+    ) -> Result<ContainerId, SdkError> {
+        self.create_container_with(access, user_id, post, None)
+            .await
+    }
+
+    async fn create_container_with(
+        &self,
+        access: &Secret<String>,
+        user_id: &str,
+        post: &InstagramPost,
+        child_wait: Option<&PublishWait>,
     ) -> Result<ContainerId, SdkError> {
         check_post(post)?;
         let mut common: Vec<(&'static str, String)> = Vec::new();
@@ -480,7 +496,11 @@ impl Instagram {
                             fields.push(("video_url", url.clone()));
                         }
                     }
-                    children.push(self.post_container(access, user_id, fields).await?.0);
+                    let child = self.post_container(access, user_id, fields).await?;
+                    if let (CarouselItem::Video { .. }, Some(wait)) = (item, child_wait) {
+                        self.wait_until_ready(access, &child, wait).await?;
+                    }
+                    children.push(child.0);
                 }
                 vec![
                     ("media_type", "CAROUSEL".to_string()),
@@ -505,7 +525,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{}", container.0)),
+                &self.checked_path(container.0.as_ref(), "")?,
             )
             .secret(access.expose())
             .query(&[
@@ -547,7 +567,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Commit,
                 Method::POST,
-                &self.versioned(&format!("/{user_id}/media_publish")),
+                &self.checked_path(user_id.as_ref(), "/media_publish")?,
             )
             .secret(access.expose())
             .no_retry()
@@ -632,7 +652,7 @@ impl Instagram {
         sink: &dyn ContainerSink,
     ) -> Result<PublishedPost, PublishFailure> {
         let container = self
-            .create_container(access, user_id, post)
+            .create_container_with(access, user_id, post, Some(wait))
             .await
             .map_err(|error| PublishFailure {
                 error,

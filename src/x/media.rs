@@ -159,6 +159,8 @@ impl X {
                     &self.url(&format!("/2/media/upload/{id}/append")),
                 )
                 .bearer(access)
+                // A chunk of 4 MiB on a slow uplink takes longer than the default timeout.
+                .timeout(Duration::from_secs(180))
                 .bytes(
                     body.into(),
                     &format!("multipart/form-data; boundary={boundary}"),
@@ -208,7 +210,13 @@ impl X {
                     &[],
                 ));
             }
-            tokio::time::sleep(wait.interval.max(Duration::from_millis(1))).await;
+            // The server says when to look again; never wait longer than the caller's interval.
+            let asked = current
+                .get("check_after_secs")
+                .and_then(Value::as_u64)
+                .map(Duration::from_secs)
+                .unwrap_or(wait.interval);
+            tokio::time::sleep(asked.min(wait.interval).max(Duration::from_millis(1))).await;
             let answer = self
                 .http
                 .request(

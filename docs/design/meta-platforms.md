@@ -373,3 +373,43 @@ A fresh reviewer (no access to the reasoning) read `src/whatsapp/` and found, an
 - Template variables must be exactly `{{1}}` (no spaces, signs or leading zeros), quick-reply buttons must be grouped, reply-button ids must be unique, and the multipart boundary is random and absent from the content.
 
 Not changed: a URL button with an example but no variable is not refused (the reviewer's rule came from memory), `hub.challenge` must be answered as `text/plain` by the HTTP caller, and the BSUID field names (`from_user_id`, `user_id`, `recipient_user_id`) rest on the documentation pages read.
+
+## 15. Independent review of Facebook, Instagram, Threads and X (2026-11-21)
+
+Four fresh reviewers read the four clients without access to the reasoning and checked them against the official documentation. Fixed (each with a regression test):
+
+**Shared**
+
+- **A "maybe" is not "nothing created".** Graph answers a publish with code `1` (unknown), code `2` (temporary) or `is_transient: true` after the post may exist, and Instagram's retry subcodes (`2207001`, `2207003`, `2207008`, `2207027`, `2207032`, `2207020`, `2207053`) say the same. They fell through to a plain `400`, which the class table reads as a refusal, so a caller trusting `nothing_created()` would post twice. There is a new `Hint::Unknown`: retryable before the commit, **unknown outcome while committing**.
+- **Ids in paths.** `page_id`, `post_id`, `object_id`, `comment_id`, `user_id`, container and media ids were put into the path as given, so `../v1.0/x`, `me/accounts?x` or `123#` retargeted the call the token was sent to. Every id of the Facebook, Instagram and Threads clients goes through `meta::check_graph_id` (letters, digits and `_`); a failing id is refused before any request.
+- A self-refreshing token (Threads, Instagram Login) had no way to be stored as refreshable: `TokenGrant::into_tokens` says `refreshable: false` without a refresh token, so the token manager let the account die at day 60. `Threads::credential_from_grant` and `Instagram::credential_from_grant` store it right. The token manager refreshes only in the last five minutes by default, and Meta cannot refresh an expired token, so each module exports `REFRESH_SKEW` (7 days) to put in the manager's `skew`.
+- A failed code exchange (a 5xx or timeout after the code was sent, or a failure on the second leg) was `Retryable`, which invites a retry with a spent code; it is now an unknown outcome. Unified-login Instagram refuses `exchange_code` and the refresher (`not_for_unified_login`).
+- Token lifetimes are capped at ten years before they reach `chrono`.
+
+**Facebook**
+
+- After a Reel's finish call succeeds the Reel exists. A failing poll or a Reel still processing used to come out as `Retryable`, so a retry posted a second Reel and the video id was lost. `publish_reel` now returns a `ReelFailure` with the `video_id`, and everything after the finish is an unknown outcome (except a definite `reel_failed`). The upload step's answer is checked (a `3xx` or `success:false` stops before the finish), the undocumented `offset` header is gone, and a failed upload, processing or publishing phase ends the wait at once.
+- A video node has none of a post's fields, so `get_post` cannot read a Reel; `get_video` reads one by id.
+- The page-task error (code `1`, subcode `2853006`) and code `3` are `scope_missing` for numbers; `post_clicks`, which nothing read and which could fail the whole call, is dropped; metrics with empty values are `Pending`; the reaction sum saturates; lists no longer ask for the comment summary; the comment list no longer sends `order`.
+
+**Instagram**
+
+- A carousel parent is made only after each **video** item is `FINISHED` (`publish` and `publish_saved` wait; the bare `create_container` documents that it does not).
+- Story insights: after the full and the common metric sets are refused, a story is asked for `views,reach,shares`.
+
+**Threads**
+
+- `ChainFailure::outcome_unknown()` says when the failed item may exist although `published` does not list it; the docs say to republish its container first.
+
+**X**
+
+- A deleted or unavailable post is a `200` with an `errors` list (`resource-not-found`, `resource-unavailable`), not a `404`: it is `Unavailable`, and only that or `not-authorized-for-resource` is; any other `403` (a forbidden app, a missing scope) is an error with its real code.
+- A refresh answered `400 invalid_request` is a dead grant (`AuthExpired`); a `402` is a limit; a definite `deleted:false` is a refusal; an empty thread is refused; the token call asks for JSON.
+- The 280-character check counts weighted characters (CJK, kana and emoji weigh 2) and finds a link anywhere in a word.
+- An upload chunk has its own 180-second timeout and `check_after_secs` is honoured (never longer than the caller's interval).
+
+**Not changed, on purpose**
+
+- X: the field list is still `post.fields` (live check), `x-rate-limit-reset` is not read, the media rule of one GIF or video per post is not checked (the ids carry no type), and the Basic header is not form-encoded (harmless for X's credentials).
+- Instagram and Threads: the hashtag, mention and link counting is word-based, text length counts characters while Meta may count bytes for emoji, and Threads allows a quote-only post; Meta enforces these and the failure is a refused container. `count_prefixed` and the 20-item carousel cap remain as documented.
+- Facebook: tokens still travel in the query string or form body, which Graph accepts (the client never logs URLs).

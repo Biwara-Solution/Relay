@@ -319,3 +319,97 @@ async fn an_expired_token_and_a_rate_limit_are_errors_when_reading_numbers() {
         assert_eq!(error.class, class);
     }
 }
+
+#[tokio::test]
+async fn a_video_is_read_by_its_id_with_its_status() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        "/v27.0/vid1",
+        json(
+            200,
+            json!({"id":"vid1","title":"T","description":"D","created_time":"t",
+                   "permalink_url":"/reel/1","status":{"video_status":"ready"}}),
+        ),
+    )
+    .await;
+    let video = client(&server)
+        .get_video(&token(), "vid1")
+        .await
+        .expect("video");
+    assert_eq!(video.status, "ready");
+    assert_eq!(video.title, "T");
+    assert!(query(&requests(&server).await[0])["fields"].contains("status"));
+}
+
+#[tokio::test]
+async fn a_missing_page_task_is_scope_missing_and_empty_values_are_pending() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        &format!("/v27.0/{POST}/insights"),
+        json(
+            400,
+            json!({"error":{"message":"p","type":"OAuthException","code":1,"error_subcode":2853006}}),
+        ),
+    )
+    .await;
+    assert_eq!(
+        client(&server)
+            .fetch_post_metrics(&token(), POST)
+            .await
+            .expect("reading"),
+        MetricsReading::Unavailable("scope_missing".to_string())
+    );
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        &format!("/v27.0/{POST}/insights"),
+        json(
+            200,
+            json!({"data":[{"name":"post_media_view","period":"lifetime","values":[]}]}),
+        ),
+    )
+    .await;
+    assert_eq!(
+        client(&server)
+            .fetch_post_metrics(&token(), POST)
+            .await
+            .expect("reading"),
+        MetricsReading::Pending
+    );
+}
+
+#[tokio::test]
+async fn huge_reaction_counts_do_not_overflow() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        &format!("/v27.0/{POST}/insights"),
+        json(
+            200,
+            json!({"data":[{"name":"post_reactions_by_type_total","period":"lifetime",
+                            "values":[{"value":{"like":9223372036854775807i64,"love":5}}]}]}),
+        ),
+    )
+    .await;
+    mount(
+        &server,
+        "GET",
+        &format!("/v27.0/{POST}"),
+        json(200, json!({"id":POST})),
+    )
+    .await;
+    match client(&server)
+        .fetch_post_metrics(&token(), POST)
+        .await
+        .expect("reading")
+    {
+        MetricsReading::Metrics(m) => assert_eq!(m.likes, Some(i64::MAX)),
+        other => panic!("{other:?}"),
+    }
+}

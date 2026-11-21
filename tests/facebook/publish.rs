@@ -365,7 +365,8 @@ async fn a_reel_is_started_pulled_by_url_finished_and_awaited() {
 }
 
 #[tokio::test]
-async fn a_reel_still_processing_is_retryable_and_a_failed_one_is_refused() {
+async fn a_reel_that_exists_but_is_not_ready_is_an_unknown_outcome_with_its_id_and_a_failed_one_is_refused()
+ {
     let server = MockServer::start().await;
     mount_reel(
         &server,
@@ -382,8 +383,9 @@ async fn a_reel_still_processing_is_retryable_and_a_failed_one_is_refused() {
         )
         .await
         .expect_err("not ready");
-    assert_eq!(error.class, ErrorClass::Retryable);
-    assert_eq!(error.code, "reel_not_ready");
+    assert_eq!(error.error.class, ErrorClass::OutcomeUnknown);
+    assert_eq!(error.error.code, "reel_not_ready");
+    assert_eq!(error.video_id.as_deref(), Some("reel1"));
 
     let server = MockServer::start().await;
     mount_reel(&server, json!({"status":{"video_status":"error"}})).await;
@@ -397,8 +399,8 @@ async fn a_reel_still_processing_is_retryable_and_a_failed_one_is_refused() {
         )
         .await
         .expect_err("failed");
-    assert_eq!(error.class, ErrorClass::RuleRefused);
-    assert_eq!(error.code, "reel_failed");
+    assert_eq!(error.error.class, ErrorClass::RuleRefused);
+    assert_eq!(error.error.code, "reel_failed");
 }
 
 #[tokio::test]
@@ -425,6 +427,169 @@ async fn an_upload_url_on_a_foreign_host_is_refused() {
         )
         .await
         .expect_err("untrusted");
-    assert_eq!(error.class, ErrorClass::RuleRefused);
+    assert_eq!(error.error.class, ErrorClass::RuleRefused);
     assert_eq!(requests(&server).await.len(), 1);
+}
+
+#[tokio::test]
+async fn a_poll_that_fails_after_the_finish_is_an_unknown_outcome_not_a_retry() {
+    use wiremock::Mock;
+    use wiremock::matchers::{body_string_contains, method, path};
+    let server = MockServer::start().await;
+    let origin = server.uri();
+    Mock::given(method("POST"))
+        .and(path(format!("/v27.0/{PAGE}/video_reels")))
+        .and(body_string_contains("upload_phase=start"))
+        .respond_with(json(
+            200,
+            json!({"video_id":"reel9","upload_url": format!("{origin}/video-upload/reel9")}),
+        ))
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path(format!("/v27.0/{PAGE}/video_reels")))
+        .and(body_string_contains("upload_phase=finish"))
+        .respond_with(json(200, json!({"success": true})))
+        .mount(&server)
+        .await;
+    mount(
+        &server,
+        "POST",
+        "/video-upload/reel9",
+        json(200, json!({"success": true})),
+    )
+    .await;
+    mount(
+        &server,
+        "GET",
+        "/v27.0/reel9",
+        json(
+            503,
+            json!({"error":{"message":"x","type":"OAuthException","code":2}}),
+        ),
+    )
+    .await;
+    let error = client(&server)
+        .publish_reel(
+            &token(),
+            PAGE,
+            "https://example.com/r.mp4",
+            "",
+            &quick_wait(),
+        )
+        .await
+        .expect_err("poll failed");
+    assert_eq!(error.error.class, ErrorClass::OutcomeUnknown);
+    assert_eq!(error.video_id.as_deref(), Some("reel9"));
+}
+
+#[tokio::test]
+async fn an_upload_step_that_does_not_confirm_stops_before_the_finish() {
+    use wiremock::Mock;
+    use wiremock::matchers::{body_string_contains, method, path};
+    let server = MockServer::start().await;
+    let origin = server.uri();
+    Mock::given(method("POST"))
+        .and(path(format!("/v27.0/{PAGE}/video_reels")))
+        .and(body_string_contains("upload_phase=start"))
+        .respond_with(json(
+            200,
+            json!({"video_id":"reel8","upload_url": format!("{origin}/video-upload/reel8")}),
+        ))
+        .mount(&server)
+        .await;
+    mount(
+        &server,
+        "POST",
+        "/video-upload/reel8",
+        json(200, json!({"success": false})),
+    )
+    .await;
+    let error = client(&server)
+        .publish_reel(
+            &token(),
+            PAGE,
+            "https://example.com/r.mp4",
+            "",
+            &quick_wait(),
+        )
+        .await
+        .expect_err("not accepted");
+    assert_eq!(error.error.code, "reel_upload_not_confirmed");
+    assert_eq!(error.video_id.as_deref(), Some("reel8"));
+    assert_eq!(requests(&server).await.len(), 2);
+}
+
+#[tokio::test]
+async fn a_failed_phase_ends_the_wait_at_once() {
+    let server = MockServer::start().await;
+    mount_reel(
+        &server,
+        json!({"status":{"video_status":"processing",
+                         "processing_phase":{"status":"error"},
+                         "publishing_phase":{"publish_status":"draft"}}}),
+    )
+    .await;
+    let error = client(&server)
+        .publish_reel(
+            &token(),
+            PAGE,
+            "https://example.com/r.mp4",
+            "",
+            &quick_wait(),
+        )
+        .await
+        .expect_err("failed");
+    assert_eq!(error.error.code, "reel_failed");
+    // The start, the upload, the finish and one poll: it did not poll to the end.
+    assert_eq!(requests(&server).await.len(), 4);
+}
+
+#[tokio::test]
+async fn an_id_that_could_retarget_the_call_is_refused_before_any_request() {
+    let server = MockServer::start().await;
+    let facebook = client(&server);
+    for bad in ["../v1.0/1", "123?fields=x", "me/accounts", "123#", ""] {
+        assert_eq!(
+            facebook
+                .delete_post(&token(), bad)
+                .await
+                .expect_err("refused")
+                .code,
+            "id_invalid",
+            "{bad}"
+        );
+        assert_eq!(
+            facebook
+                .publish(&token(), bad, &FacebookPost::text("x"))
+                .await
+                .expect_err("refused")
+                .code,
+            "id_invalid",
+            "{bad}"
+        );
+    }
+    assert!(requests(&server).await.is_empty());
+}
+
+#[tokio::test]
+async fn code_one_or_two_while_publishing_is_an_unknown_outcome() {
+    for code in [1, 2] {
+        let server = MockServer::start().await;
+        mount(
+            &server,
+            "POST",
+            &feed(),
+            json(
+                400,
+                json!({"error":{"message":"x","type":"OAuthException","code":code,"is_transient":true}}),
+            ),
+        )
+        .await;
+        let error = client(&server)
+            .publish(&token(), PAGE, &FacebookPost::text("x"))
+            .await
+            .expect_err("error");
+        assert_eq!(error.class, ErrorClass::OutcomeUnknown, "{code}");
+    }
 }

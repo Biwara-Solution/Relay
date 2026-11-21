@@ -139,11 +139,29 @@ pub struct PublishedPost {
     pub photo_id: Option<String>,
 }
 
-/// What a Reel publish made. The post id of a Reel is not in the answer: read the video.
+/// What a Reel publish made. The post id of a Reel is not in the answer: read the video with
+/// [`Facebook::get_video`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PublishedReel {
     pub video_id: String,
 }
+
+/// A Reel publish that did not finish. `video_id` is the Reel's id once the start call answered: from
+/// the finish call on the Reel exists, and `error.class` is `OutcomeUnknown` for anything that
+/// happens after it, so read the Reel by this id before publishing again.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReelFailure {
+    pub error: SdkError,
+    pub video_id: Option<String>,
+}
+
+impl std::fmt::Display for ReelFailure {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.error.fmt(f)
+    }
+}
+
+impl std::error::Error for ReelFailure {}
 
 fn refuse(code: &str, message: &str) -> SdkError {
     SdkError::refused(PLATFORM, Phase::Read, code, message)
@@ -258,7 +276,7 @@ impl Facebook {
                     .post_form(
                         access,
                         Phase::Commit,
-                        &self.versioned(&format!("/{page_id}/feed")),
+                        &self.checked_path(page_id.as_ref(), "/feed")?,
                         pairs,
                     )
                     .await?;
@@ -277,7 +295,7 @@ impl Facebook {
                     .post_form(
                         access,
                         Phase::Commit,
-                        &self.versioned(&format!("/{page_id}/photos")),
+                        &self.checked_path(page_id.as_ref(), "/photos")?,
                         pairs,
                     )
                     .await?;
@@ -300,7 +318,7 @@ impl Facebook {
                         .post_form(
                             access,
                             Phase::Upload,
-                            &self.versioned(&format!("/{page_id}/photos")),
+                            &self.checked_path(page_id.as_ref(), "/photos")?,
                             pairs,
                         )
                         .await?;
@@ -327,7 +345,7 @@ impl Facebook {
                     .post_form(
                         access,
                         Phase::Commit,
-                        &self.versioned(&format!("/{page_id}/feed")),
+                        &self.checked_path(page_id.as_ref(), "/feed")?,
                         pairs,
                     )
                     .await?;
@@ -353,7 +371,7 @@ impl Facebook {
                     .post_form(
                         access,
                         Phase::Commit,
-                        &self.video(&format!("/{page_id}/videos")),
+                        &self.checked_video_path(page_id.as_ref(), "/videos")?,
                         pairs,
                     )
                     .await?;
@@ -383,7 +401,7 @@ impl Facebook {
                 PLATFORM,
                 Phase::Commit,
                 Method::DELETE,
-                &self.versioned(&format!("/{id}")),
+                &self.checked_path(id.as_ref(), "")?,
             )
             .secret(access.expose())
             .no_retry()
@@ -400,9 +418,11 @@ impl Facebook {
 
     /// Publishes a **Reel** from a public video URL and waits until it is published.
     ///
-    /// The three steps (start, hand Meta the URL, finish) are made once each. The wait reads the
-    /// video until its publishing phase says `published`; one still processing when `wait` ends is
-    /// retryable (the Reel is not lost: read it with [`Facebook::get_post`] using the video id).
+    /// The three steps (start, hand Meta the URL, finish) are made once each. **Once the finish call
+    /// has succeeded the Reel exists**: any later failure (a poll that fails, a Reel still processing
+    /// when `wait` ends) is an unknown outcome, never a retryable error, and the
+    /// [`ReelFailure`] carries the `video_id`: read it with [`Facebook::get_video`] instead of
+    /// publishing again.
     pub async fn publish_reel(
         &self,
         access: &Secret<String>,
@@ -410,9 +430,15 @@ impl Facebook {
         video_url: &str,
         description: &str,
         wait: &PublishWait,
-    ) -> Result<PublishedReel, SdkError> {
-        https(video_url, "video_not_https")?;
-        let reels = self.versioned(&format!("/{page_id}/video_reels"));
+    ) -> Result<PublishedReel, ReelFailure> {
+        let fail = |error: SdkError, video_id: Option<&str>| ReelFailure {
+            error,
+            video_id: video_id.map(str::to_string),
+        };
+        https(video_url, "video_not_https").map_err(|e| fail(e, None))?;
+        let reels = self
+            .checked_path(page_id, "/video_reels")
+            .map_err(|e| fail(e, None))?;
         let answer = self
             .post_form(
                 access,
@@ -420,30 +446,52 @@ impl Facebook {
                 &reels,
                 vec![("upload_phase".to_string(), "start".to_string())],
             )
-            .await?;
-        let value: Value = answer.json()?;
+            .await
+            .map_err(|e| fail(e, None))?;
+        let value: Value = answer.json().map_err(|e| fail(e, None))?;
         let (Some(video_id), Some(upload_url)) = (
             id_of(&value, "video_id"),
             value.get("upload_url").and_then(Value::as_str),
         ) else {
-            return Err(answer.malformed(
-                "reel_start_malformed",
-                "the start answer has no video id or upload URL",
+            return Err(fail(
+                answer.malformed(
+                    "reel_start_malformed",
+                    "the start answer has no video id or upload URL",
+                ),
+                None,
             ));
         };
+        crate::meta::check_graph_id(PLATFORM, &video_id).map_err(|e| fail(e, None))?;
         if !self.upload_url_ok(upload_url) {
-            return Err(crate::http::untrusted_upload_url(PLATFORM, Phase::Upload));
+            return Err(fail(
+                crate::http::untrusted_upload_url(PLATFORM, Phase::Upload),
+                Some(&video_id),
+            ));
         }
         // Meta pulls the file itself: the URL travels in a header, the body is empty.
         let oauth = Secret::new(format!("OAuth {}", access.expose()));
-        self.http
+        let uploaded = self
+            .http
             .request(PLATFORM, Phase::Upload, Method::POST, upload_url)
             .secret_header("authorization", &oauth)
             .secret(access.expose())
-            .header("offset", "0")
             .header("file_url", video_url)
             .send(errors::read_error)
-            .await?;
+            .await
+            .map_err(|e| fail(e, Some(&video_id)))?;
+        // Redirects are never followed, so a 3xx is not an upload; the answer says `success`.
+        let value: Value = uploaded.json().unwrap_or(Value::Null);
+        if !(200..300).contains(&uploaded.status)
+            || value.get("success").and_then(Value::as_bool) == Some(false)
+        {
+            return Err(fail(
+                refuse(
+                    "reel_upload_not_confirmed",
+                    "Facebook did not accept the video URL",
+                ),
+                Some(&video_id),
+            ));
+        }
         let mut pairs = vec![
             ("upload_phase".to_string(), "finish".to_string()),
             ("video_id".to_string(), video_id.clone()),
@@ -452,16 +500,30 @@ impl Facebook {
         if !description.is_empty() {
             pairs.push(("description".to_string(), description.to_string()));
         }
-        let answer = self.post_form(access, Phase::Commit, &reels, pairs).await?;
-        let value: Value = answer.json()?;
+        let answer = self
+            .post_form(access, Phase::Commit, &reels, pairs)
+            .await
+            .map_err(|e| fail(e, Some(&video_id)))?;
+        let value: Value = answer.json().map_err(|e| fail(e, Some(&video_id)))?;
         if value.get("success").and_then(Value::as_bool) != Some(true) {
-            return Err(answer.malformed(
-                "reel_finish_not_confirmed",
-                "the finish answer does not say success",
+            return Err(fail(
+                answer.malformed(
+                    "reel_finish_not_confirmed",
+                    "the finish answer does not say success",
+                ),
+                Some(&video_id),
             ));
         }
-        self.wait_reel_published(access, &video_id, wait).await?;
-        Ok(PublishedReel { video_id })
+        // From here the Reel exists.
+        match self.wait_reel_published(access, &video_id, wait).await {
+            Ok(()) => Ok(PublishedReel { video_id }),
+            Err(mut error) => {
+                if error.code != "reel_failed" {
+                    error.class = ErrorClass::OutcomeUnknown;
+                }
+                Err(fail(error, Some(&video_id)))
+            }
+        }
     }
 
     /// True for an https URL on a Meta upload host, or exactly the API origin (a local fake).
@@ -483,7 +545,7 @@ impl Facebook {
                     PLATFORM,
                     Phase::Read,
                     Method::GET,
-                    &self.versioned(&format!("/{video_id}")),
+                    &self.checked_path(video_id.as_ref(), "")?,
                 )
                 .secret(access.expose())
                 .query(&[
@@ -503,8 +565,23 @@ impl Facebook {
                 .and_then(|p| p.get("publish_status"))
                 .and_then(Value::as_str)
                 .unwrap_or("");
+            let phase_failed = ["uploading_phase", "processing_phase", "publishing_phase"]
+                .iter()
+                .any(|phase| {
+                    status
+                        .and_then(|s| s.get(*phase))
+                        .and_then(|p| p.get("status"))
+                        .and_then(Value::as_str)
+                        == Some("error")
+                });
             match (video_status, publish_status) {
                 (_, "published") => return Ok(()),
+                _ if phase_failed => {
+                    return Err(refuse(
+                        "reel_failed",
+                        "Facebook could not process or publish the Reel",
+                    ));
+                }
                 ("error" | "upload_failed" | "expired", _) | (_, "error") => {
                     return Err(refuse(
                         "reel_failed",
@@ -520,9 +597,9 @@ impl Facebook {
         Err(SdkError::new(
             PLATFORM,
             Phase::Upload,
-            ErrorClass::Retryable,
+            ErrorClass::OutcomeUnknown,
             "reel_not_ready",
-            "the Reel was still being processed when the wait ended",
+            "the Reel was still being processed when the wait ended: it exists, read it by its video id",
             &[],
         ))
     }

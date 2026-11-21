@@ -42,7 +42,7 @@ fn numbers_of(code: &str) -> (Option<i64>, Option<i64>) {
 /// Reads an error answer of the Pages API.
 pub fn read_error(status: u16, body: &[u8]) -> ApiError {
     let mut api = graph_error(status, body);
-    if api.hint == Hint::None {
+    if matches!(api.hint, Hint::None | Hint::Unknown) {
         let (code, sub) = numbers_of(&api.code);
         if code.is_some_and(|c| REFUSED.contains(&c))
             || sub.is_some_and(|s| REFUSED_SUBCODES.contains(&s))
@@ -51,6 +51,13 @@ pub fn read_error(status: u16, body: &[u8]) -> ApiError {
         }
     }
     api
+}
+
+/// True when the error says a permission or a Page task is missing: code 3, 10, 200..299, or the
+/// Page-task subcode `2853006`.
+pub fn is_permission_error(code: &str) -> bool {
+    let (code, sub) = numbers_of(code);
+    code.is_some_and(|c| matches!(c, 3 | 10) || (200..=299).contains(&c)) || sub == Some(2_853_006)
 }
 
 /// The subcode of an error code (`meta_100_2932001` -> `2932001`), if it has one.

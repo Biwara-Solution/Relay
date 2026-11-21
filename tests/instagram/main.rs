@@ -11,6 +11,7 @@ mod support;
 mod oauth;
 mod publish;
 mod read;
+mod review;
 mod rules_check;
 mod unified;
 

@@ -85,6 +85,16 @@ impl std::fmt::Display for ChainFailure {
     }
 }
 
+impl ChainFailure {
+    /// True when the failed item may nevertheless exist (the publish call ended with an unknown
+    /// outcome): `published` then does not list it. Republish `failure.container_id` first (Meta
+    /// answered the same post id for a container published twice) and read the account's newest
+    /// posts before making a new container, or the post is made twice.
+    pub fn outcome_unknown(&self) -> bool {
+        self.failure.error.class == crate::ErrorClass::OutcomeUnknown
+    }
+}
+
 impl std::error::Error for ChainFailure {}
 
 impl Threads {

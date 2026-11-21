@@ -275,3 +275,55 @@ async fn a_refused_file_or_a_hostile_media_id_sends_nothing_further() {
     assert_eq!(error.code, "media_id_missing");
     assert_eq!(requests(&server).await.len(), 1);
 }
+
+#[tokio::test]
+async fn the_server_hint_is_honoured_but_never_beyond_the_callers_interval() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "POST",
+        "/2/media/upload/initialize",
+        json(200, json!({"data":{"id":"v4"}})),
+    )
+    .await;
+    mount(
+        &server,
+        "POST",
+        "/2/media/upload/v4/append",
+        json(200, json!({})),
+    )
+    .await;
+    mount(
+        &server,
+        "POST",
+        "/2/media/upload/v4/finalize",
+        json(
+            200,
+            json!({"data":{"processing_info":{"state":"pending","check_after_secs":3600}}}),
+        ),
+    )
+    .await;
+    mount(
+        &server,
+        "GET",
+        "/2/media/upload",
+        json(
+            200,
+            json!({"data":{"processing_info":{"state":"succeeded"}}}),
+        ),
+    )
+    .await;
+    let started = std::time::Instant::now();
+    client(&server)
+        .upload_media(
+            &token(),
+            MediaCategory::Video,
+            "video/mp4",
+            b"MP4",
+            &quick_wait(),
+        )
+        .await
+        .expect("uploaded");
+    // check_after_secs of an hour is capped by the 1 ms interval of the test wait.
+    assert!(started.elapsed() < std::time::Duration::from_secs(5));
+}

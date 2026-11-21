@@ -65,6 +65,8 @@ pub fn read_error(status: u16, body: &[u8]) -> ApiError {
     let hint = match kind.as_deref() {
         Some("rate-limit-exceeded" | "usage-capped") => Hint::RateLimited,
         _ if legacy_code.as_deref() == Some("88") => Hint::RateLimited,
+        // Payment required: the credit balance or the plan's quota is used up (retry after a top-up).
+        _ if status == 402 => Hint::RateLimited,
         _ => Hint::None,
     };
     ApiError {

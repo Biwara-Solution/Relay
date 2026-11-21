@@ -86,7 +86,7 @@ impl Threads {
                 PLATFORM,
                 Phase::Read,
                 Method::GET,
-                &self.versioned(&format!("/{post_id}/insights")),
+                &self.checked_path(post_id.as_ref(), "/insights")?,
             )
             .secret(access.expose())
             .query(&[
@@ -210,7 +210,7 @@ impl Threads {
         if let Some(until) = until {
             query.push(("until", until));
         }
-        let path = self.versioned(&format!("/{user_id}/threads_insights"));
+        let path = self.checked_path(user_id.as_ref(), "/threads_insights")?;
         let answer = self
             .http
             .request(PLATFORM, Phase::Read, Method::GET, &path)

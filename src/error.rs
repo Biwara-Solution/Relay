@@ -82,6 +82,9 @@ pub enum Hint {
     AuthExpired,
     RateLimited,
     Refused,
+    /// The platform says the call may or may not have worked (a temporary or unknown error): a
+    /// retryable error before anything is committed, an unknown outcome while committing.
+    Unknown,
 }
 
 /// What happened to a request.
@@ -123,6 +126,7 @@ pub fn classify(phase: Phase, seen: Seen) -> ErrorClass {
             Hint::AuthExpired => AuthExpired,
             Hint::RateLimited => RateLimited,
             Hint::Refused => RuleRefused,
+            Hint::Unknown => unsure(phase),
             Hint::None => match status {
                 401 => AuthExpired,
                 429 => RateLimited,

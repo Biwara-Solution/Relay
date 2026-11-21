@@ -27,7 +27,7 @@
 //! | `130429`, `131056` | WhatsApp throughput and pair limits | rate limited |
 //! | `3`, `10`, `200`..`299` | a permission is missing | refused |
 //! | `100`, `368`, `131047`, `131026`, ... | the request or the account is not allowed | refused |
-//! | `1`, `2` | an unknown or temporary error | decided by the status and the phase |
+//! | `1`, `2`, or `is_transient` | an unknown or temporary error | retryable; **unknown outcome** while committing |
 //!
 //! Nothing here reads a token: an error text never carries one (the HTTP layer redacts what the
 //! call registered as a secret, and Meta does not echo a token in its answer).
@@ -105,6 +105,35 @@ pub(crate) fn multipart_boundary(content: &[u8]) -> String {
     }
 }
 
+/// Refuses an id that is not a plain Graph id (digits, and `_` between the parts of a post id)
+/// before it is put into a request path: `../v1.0/x`, `me/accounts?x` and `123#` would otherwise
+/// retarget the call the token is sent to.
+pub(crate) fn check_graph_id(platform: &'static str, id: &str) -> Result<(), crate::SdkError> {
+    if id.is_empty() || id.len() > 64 || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+    {
+        return Err(crate::SdkError::refused(
+            platform,
+            crate::error::Phase::Read,
+            "id_invalid",
+            "an id is made of letters, digits and _ only",
+        ));
+    }
+    Ok(())
+}
+
+/// The error of a code exchange that may have spent the code: a retryable failure after the code was
+/// sent is an unknown outcome, because the same code would only be answered "already used" and the
+/// token it bought (an hour long) is lost. The caller starts a new authorization.
+pub(crate) fn code_maybe_spent(mut error: crate::SdkError) -> crate::SdkError {
+    if error.class == crate::ErrorClass::Retryable {
+        error.class = crate::ErrorClass::OutcomeUnknown;
+    }
+    error
+}
+
+/// The longest lifetime that is believed for a token: ten years, in seconds.
+pub(crate) const MAX_TOKEN_LIFETIME_SECONDS: u64 = 315_360_000;
+
 /// The codes of an expired or revoked credential.
 const AUTH_EXPIRED_CODES: [i64; 2] = [190, 102];
 
@@ -155,12 +184,16 @@ pub fn graph_error(status: u16, body: &[u8]) -> ApiError {
         .or_else(|| text(source.get("error_message")))
         .or_else(|| text(value.get("error").filter(|e| e.is_string())))
         .unwrap_or_default();
+    // `is_transient` is Graph's own word for "try again": the call may still have worked.
+    let transient = source.get("is_transient").and_then(Value::as_bool) == Some(true);
     let hint = match numeric {
         Some(n) if AUTH_EXPIRED_CODES.contains(&n) => Hint::AuthExpired,
         Some(n) if RATE_LIMITED_CODES.contains(&n) || (80_000..=80_014).contains(&n) => {
             Hint::RateLimited
         }
         Some(n) if REFUSED_CODES.contains(&n) || (200..=299).contains(&n) => Hint::Refused,
+        Some(1 | 2) => Hint::Unknown,
+        _ if transient => Hint::Unknown,
         _ => Hint::None,
     };
     ApiError {
@@ -274,13 +307,62 @@ mod tests {
             (200, Hint::Refused),
             (299, Hint::Refused),
             (100, Hint::Refused),
-            (1, Hint::None),
-            (2, Hint::None),
+            (1, Hint::Unknown),
+            (2, Hint::Unknown),
             (190, Hint::AuthExpired),
             (102, Hint::AuthExpired),
         ] {
             let body = format!(r#"{{"error":{{"message":"m","code":{code}}}}}"#);
             assert_eq!(read(400, &body).hint, hint, "code {code}");
+        }
+    }
+
+    #[test]
+    fn a_transient_flag_or_code_one_or_two_is_an_unknown_outcome_while_committing() {
+        use crate::error::{ErrorClass, Phase, SdkError};
+        for body in [
+            r#"{"error":{"message":"m","code":2,"is_transient":true}}"#,
+            r#"{"error":{"message":"m","code":1}}"#,
+            r#"{"error":{"message":"m","code":9999,"is_transient":true}}"#,
+        ] {
+            let api = read(400, body);
+            assert_eq!(api.hint, Hint::Unknown, "{body}");
+            let commit =
+                SdkError::from_answer("meta", Phase::Commit, 400, api.hint, &api.code, "m", &[]);
+            assert_eq!(commit.class, ErrorClass::OutcomeUnknown, "{body}");
+            let read_phase =
+                SdkError::from_answer("meta", Phase::Read, 400, api.hint, &api.code, "m", &[]);
+            assert_eq!(read_phase.class, ErrorClass::Retryable, "{body}");
+        }
+        // A limit or a permission code is never softened by the flag.
+        let api = read(
+            400,
+            r#"{"error":{"message":"m","code":4,"is_transient":true}}"#,
+        );
+        assert_eq!(api.hint, Hint::RateLimited);
+    }
+
+    #[test]
+    fn only_plain_graph_ids_may_go_into_a_path() {
+        for ok in [
+            "1",
+            "m1",
+            "17841400000000000",
+            "100000000000001_200000000000002",
+        ] {
+            assert!(check_graph_id("meta", ok).is_ok(), "{ok}");
+        }
+        for bad in [
+            "",
+            "../v1.0/1",
+            "me/accounts?x",
+            "123#",
+            "123/feed",
+            "1 2",
+            "1%2f2",
+            &"1".repeat(65),
+        ] {
+            assert!(check_graph_id("meta", bad).is_err(), "{bad}");
         }
     }
 

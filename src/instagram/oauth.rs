@@ -150,6 +150,25 @@ impl Instagram {
         redirect_uri: &str,
         code: &str,
     ) -> Result<TokenGrant, SdkError> {
+        if self.endpoints.unified {
+            return Err(SdkError::refused(
+                PLATFORM,
+                Phase::Read,
+                "not_for_unified_login",
+                "Unified login has no code exchange here: the system-user token comes from the Meta dashboard",
+            ));
+        }
+        self.exchange_code_inner(app, redirect_uri, code)
+            .await
+            .map_err(crate::meta::code_maybe_spent)
+    }
+
+    async fn exchange_code_inner(
+        &self,
+        app: &OAuthApp,
+        redirect_uri: &str,
+        code: &str,
+    ) -> Result<TokenGrant, SdkError> {
         let secret = app.client_secret.expose();
         let short = self
             .http
@@ -231,6 +250,16 @@ impl Instagram {
         })
     }
 
+    /// The credential to store for the grant of [`Instagram::exchange_code`]: the token and a meta that
+    /// says `refreshable: true`, because the token refreshes itself (there is no refresh token) and
+    /// the token manager must keep it alive. Give that manager [`REFRESH_SKEW`](super::REFRESH_SKEW)
+    /// so that a refresh happens in time: Meta refuses a token younger than 24 hours and cannot
+    /// refresh an expired one.
+    pub fn credential_from_grant(&self, grant: TokenGrant) -> (Credential, TokenMeta) {
+        let (tokens, meta) = grant.into_self_refreshing(self.clock.now());
+        (Credential::OAuth(tokens), meta)
+    }
+
     /// The profile of the member who holds `access`: `GET /me?fields=user_id,username,name,account_type`.
     pub async fn discover(&self, access: &Secret<String>) -> Result<DiscoveredAccount, SdkError> {
         let answer = self
@@ -281,7 +310,7 @@ impl Instagram {
                 PLATFORM,
                 Phase::Read,
                 reqwest::Method::GET,
-                &self.versioned(&format!("/{ig_user_id}")),
+                &self.checked_path(ig_user_id.as_ref(), "")?,
             )
             .secret(access.expose())
             .query(&[
@@ -372,6 +401,14 @@ pub struct InstagramRefresher {
 #[async_trait]
 impl Refresher for InstagramRefresher {
     async fn refresh(&self, current: &Credential) -> Result<(Credential, TokenMeta), SdkError> {
+        if self.instagram.endpoints.unified {
+            return Err(SdkError::refused(
+                PLATFORM,
+                Phase::Read,
+                "not_for_unified_login",
+                "a Unified-login system-user token does not refresh",
+            ));
+        }
         let Credential::OAuth(tokens) = current else {
             return Err(SdkError::refused(
                 PLATFORM,
@@ -409,8 +446,11 @@ impl Refresher for InstagramRefresher {
         };
         let now = self.instagram.clock.now();
         let meta = TokenMeta {
-            access_expires_at: seconds(&value, "expires_in")
-                .and_then(|s| now.checked_add_signed(chrono::Duration::seconds(s as i64))),
+            access_expires_at: seconds(&value, "expires_in").and_then(|s| {
+                now.checked_add_signed(chrono::Duration::seconds(
+                    s.min(crate::meta::MAX_TOKEN_LIFETIME_SECONDS) as i64,
+                ))
+            }),
             refresh_expires_at: None,
             scopes: Vec::new(),
             refreshable: true,

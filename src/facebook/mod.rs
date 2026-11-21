@@ -39,11 +39,12 @@ use crate::http::Http;
 
 pub use pages::FacebookPage;
 pub use publish::{
-    FacebookContent, FacebookPost, PublishedPost, PublishedReel, REEL_MAX_PER_DAY, check_post,
+    FacebookContent, FacebookPost, PublishedPost, PublishedReel, REEL_MAX_PER_DAY, ReelFailure,
+    check_post,
 };
 pub use read::{
-    CommentsPage, FacebookComment, FacebookPostInfo, PostsPage, SCOPE_ENGAGEMENT, SCOPE_INSIGHTS,
-    SCOPE_MANAGE_ENGAGEMENT, SCOPE_MANAGE_POSTS, SCOPE_SHOW_LIST,
+    CommentsPage, FacebookComment, FacebookPostInfo, FacebookVideoInfo, PostsPage,
+    SCOPE_ENGAGEMENT, SCOPE_INSIGHTS, SCOPE_MANAGE_ENGAGEMENT, SCOPE_MANAGE_POSTS, SCOPE_SHOW_LIST,
 };
 
 pub use crate::meta::PublishWait;
@@ -118,6 +119,22 @@ impl Facebook {
     /// The endpoints in use.
     pub fn endpoints(&self) -> &FacebookEndpoints {
         &self.endpoints
+    }
+
+    /// `/{id}{rest}` under the versioned Graph origin, after the id is checked.
+    pub(crate) fn checked_path(&self, id: &str, rest: &str) -> Result<String, crate::SdkError> {
+        crate::meta::check_graph_id(PLATFORM, id)?;
+        Ok(self.versioned(&format!("/{id}{rest}")))
+    }
+
+    /// `/{id}{rest}` under the versioned video host, after the id is checked.
+    pub(crate) fn checked_video_path(
+        &self,
+        id: &str,
+        rest: &str,
+    ) -> Result<String, crate::SdkError> {
+        crate::meta::check_graph_id(PLATFORM, id)?;
+        Ok(self.video(&format!("/{id}{rest}")))
     }
 
     /// `path` (starting with `/`) under the versioned Graph origin.

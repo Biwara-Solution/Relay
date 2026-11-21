@@ -146,6 +146,7 @@ impl X {
                 Method::POST,
                 &self.endpoints.token_url,
             )
+            .header("accept", "application/json")
             .secret_header("authorization", &basic(app))
             .secret(app.client_secret.expose())
             // Never repeated: a code is spent by the first request and a refresh token may rotate.
@@ -211,6 +212,14 @@ impl X {
         ];
         self.token_call(app, form, &[refresh_token.expose().as_str()])
             .await
+            .map_err(|mut error| {
+                // A used, rotated or revoked refresh token may be answered `invalid_request`: the
+                // member's grant is gone and they must connect again.
+                if error.status == Some(400) && error.code == "invalid_request" {
+                    error.class = crate::ErrorClass::AuthExpired;
+                }
+                error
+            })
     }
 
     /// The profile of the member who holds `access`: `GET /2/users/me`.

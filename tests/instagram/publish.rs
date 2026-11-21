@@ -143,7 +143,7 @@ async fn i6_a_story_has_no_caption_and_names_its_media_type() {
 #[tokio::test]
 async fn i6_a_carousel_is_a_container_per_item_and_a_parent_with_the_caption() {
     let server = MockServer::start().await;
-    for (needle, id) in [("img-one", "child-1"), ("vid-two", "child-2")] {
+    for (needle, id) in [("img-one", "child1"), ("vid-two", "child2")] {
         Mock::given(method("POST"))
             .and(path(CONTAINERS))
             .and(body_string_contains(needle))
@@ -157,6 +157,13 @@ async fn i6_a_carousel_is_a_container_per_item_and_a_parent_with_the_caption() {
         .respond_with(json(200, json!({"id":"parent"})))
         .mount(&server)
         .await;
+    mount(
+        &server,
+        "GET",
+        "/v27.0/child2",
+        json(200, json!({"status_code":"FINISHED"})),
+    )
+    .await;
     mount(
         &server,
         "GET",
@@ -198,8 +205,22 @@ async fn i6_a_carousel_is_a_container_per_item_and_a_parent_with_the_caption() {
     assert_eq!(creations[1]["media_type"], "VIDEO");
     assert!(!creations[0].contains_key("caption") && !creations[1].contains_key("caption"));
     assert_eq!(creations[2]["media_type"], "CAROUSEL");
-    assert_eq!(creations[2]["children"], "child-1,child-2");
+    assert_eq!(creations[2]["children"], "child1,child2");
     assert_eq!(creations[2]["caption"], "two things");
+    // The video item is awaited before the parent is made over it.
+    let order: Vec<String> = requests
+        .iter()
+        .map(|r| format!("{} {}", r.method, r.url.path()))
+        .collect();
+    let child_status = order
+        .iter()
+        .position(|r| r == "GET /v27.0/child2")
+        .expect("child polled");
+    let parent_made = order
+        .iter()
+        .rposition(|r| r == &format!("POST {CONTAINERS}"))
+        .expect("parent made");
+    assert!(child_status < parent_made, "{order:?}");
 }
 
 #[tokio::test]
