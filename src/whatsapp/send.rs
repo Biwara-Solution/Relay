@@ -642,15 +642,19 @@ fn footer_check(footer: &Option<String>) -> Result<(), SdkError> {
     Ok(())
 }
 
-/// The sender id goes into the path, so it must be a plain number.
-fn sender_check(phone_number_id: &str) -> Result<(), SdkError> {
-    if phone_number_id.is_empty() || !phone_number_id.chars().all(|c| c.is_ascii_digit()) {
+/// An id that goes into a path must be a plain number (the sender, an account, a media, a template).
+pub(crate) fn numeric_id(id: &str, code: &str) -> Result<(), SdkError> {
+    if id.is_empty() || !id.chars().all(|c| c.is_ascii_digit()) {
         return Err(refuse(
-            "phone_number_id_invalid",
-            "the phone number id is the numeric id of the sender in the Meta dashboard",
+            code,
+            "the id is the numeric id from the Meta dashboard or from a previous answer",
         ));
     }
     Ok(())
+}
+
+fn sender_check(phone_number_id: &str) -> Result<(), SdkError> {
+    numeric_id(phone_number_id, "phone_number_id_invalid")
 }
 
 impl WhatsApp {

@@ -330,3 +330,16 @@ Findings that shaped the client:
 - A `5xx` while publishing is an unknown outcome: read `recent_posts` before posting again (Meta also refuses a duplicate in a row, `506`).
 
 Not verified: the maximum number of photos in one post, the message length limit, error `220`, the resumable-upload route for local video files (the client takes a public URL), whether `DELETE` of a post needs more than the Page token (one summary said "only select developers", not confirmed), and every live answer. Live check needs a Page you administer, a user token with the permissions above (the user types it) and, for the Unified-login Instagram route, the same Page linked to the Instagram account: not set up while the Meta account is restricted.
+
+### 12.1 WhatsApp round two (2026-11-21)
+
+Added `media.rs`, `templates.rs` and `number.rs`, and typed the inbound payloads and the template notifications in `webhook.rs` (40 tests in all). Read on 21 Nov 2026: the media pages and media API reference, the template API reference, `templates/components` and `template-management`, the `message_template_status_update`, `message_template_quality_update`, `phone_number_quality_update`, `account_update` and `account_alerts` webhook pages, and the inbound `image`, `audio`, `video`, `document`, `sticker`, `button`, `reaction`, `location` and `contacts` pages.
+
+Decisions and findings:
+
+- The shared HTTP layer reads at most 1 MiB of an answer, so `download_media` refuses a larger file with `media_too_large_for_inline_download`; `media_info` gives the URL (valid 5 minutes) and the size, and the caller downloads big files with the URL and the token. A streaming download in `Http` would lift this.
+- Template list filters: only `status` (lower case) is documented; none by name, language or category is offered. Variables are positional only; editing a template and header media (`header_handle` of the Resumable Upload API) are not offered.
+- The `phone_number_quality_update` webhook is about throughput and tier changes, not the quality rating; it is not typed. `account_update` and `account_alerts` are not typed either (their shapes were read, nothing consumes them yet).
+- Inbound media ids expire after 7 days, uploaded ones after 30; the signature remains unverified over raw bytes.
+
+Not verified: every live answer, the send shape of a quick-reply payload, `referral`, and the `contacts` message (kept raw).

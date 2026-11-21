@@ -18,11 +18,12 @@
 //! A user with a username may have no phone number: `from` and `wa_id` can be absent, and
 //! `from_user_id` (the business-scoped id) is then the only key.
 //!
-//! Read and typed here: `text`, the `interactive` replies (`button_reply`, `list_reply`),
-//! `unsupported` (with its `errors`), and every status. **Not read in the research round** (their
-//! pages were not fetched): the inbound `image`, `audio`, `video`, `document`, `sticker`, `button`
-//! (a template quick reply), `reaction`, `location` and `contacts` shapes. Those arrive as
-//! [`InboundKind::Other`] with the raw JSON of the message, so nothing is lost.
+//! Read and typed here: `text`, the `interactive` replies (`button_reply`, `list_reply`), `image`,
+//! `video`, `audio`, `document`, `sticker`, a template quick-reply `button`, `reaction`, `location`,
+//! `unsupported` (with its `errors`), and every status, plus the account-level
+//! `message_template_status_update` and `message_template_quality_update` notifications. A message
+//! of another type (`contacts`, ...) arrives as [`InboundKind::Other`] with the raw JSON of the
+//! message, so nothing is lost. The `referral` object of a click-to-WhatsApp ad is not read.
 
 use serde_json::Value;
 
@@ -63,7 +64,57 @@ pub enum InboundKind {
         what: String,
         errors: Vec<WebhookError>,
     },
-    /// Any other type, with the message object as it came.
+    /// An image, with the id to download it by ([`WhatsApp::media_info`](super::WhatsApp)).
+    Image {
+        id: String,
+        mime_type: String,
+        sha256: String,
+        caption: Option<String>,
+    },
+    Video {
+        id: String,
+        mime_type: String,
+        sha256: String,
+        caption: Option<String>,
+    },
+    /// `voice` is true for a voice note.
+    Audio {
+        id: String,
+        mime_type: String,
+        sha256: String,
+        voice: bool,
+    },
+    Document {
+        id: String,
+        mime_type: String,
+        sha256: String,
+        filename: Option<String>,
+        caption: Option<String>,
+    },
+    Sticker {
+        id: String,
+        mime_type: String,
+        sha256: String,
+        animated: bool,
+    },
+    /// The user tapped a quick-reply button of a template; `context_message_id` names the template
+    /// message that held it.
+    TemplateReply {
+        payload: String,
+        text: String,
+    },
+    /// A reaction to the message `message_id`; `emoji` is `None` when the user removed it.
+    Reaction {
+        message_id: String,
+        emoji: Option<String>,
+    },
+    Location {
+        latitude: f64,
+        longitude: f64,
+        name: Option<String>,
+        address: Option<String>,
+    },
+    /// Any other type (`contacts`, ...), with the message object as it came.
     Other {
         kind: String,
         raw: Value,
@@ -130,6 +181,36 @@ pub struct StatusUpdate {
 pub enum WebhookEvent {
     Message(InboundMessage),
     Status(StatusUpdate),
+    /// A template was approved, rejected, paused, disabled, ... (`message_template_status_update`).
+    TemplateStatus(TemplateStatusUpdate),
+    /// A template's quality score changed (`message_template_quality_update`).
+    TemplateQuality(TemplateQualityUpdate),
+}
+
+/// A template changed status (`message_template_status_update`, read 21 Nov 2026).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TemplateStatusUpdate {
+    /// The WhatsApp Business Account id (`entry.id`).
+    pub account_id: String,
+    /// `APPROVED`, `REJECTED`, `PENDING`, `PAUSED`, `DISABLED`, `FLAGGED`, `IN_APPEAL`, ...
+    pub event: String,
+    pub template_id: String,
+    pub template_name: String,
+    pub language: String,
+    pub category: Option<String>,
+    /// The rejection reason (`INVALID_FORMAT`, `PROMOTIONAL`, ...); `None` for `NONE` or absent.
+    pub reason: Option<String>,
+}
+
+/// A template's quality score changed (`GREEN`, `YELLOW`, `RED`, `UNKNOWN`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TemplateQualityUpdate {
+    pub account_id: String,
+    pub template_id: String,
+    pub template_name: String,
+    pub language: String,
+    pub previous_quality: String,
+    pub new_quality: String,
 }
 
 impl WebhookEvent {
@@ -138,6 +219,10 @@ impl WebhookEvent {
     pub fn dedupe_key(&self) -> String {
         match self {
             WebhookEvent::Message(m) => m.id.clone(),
+            WebhookEvent::TemplateStatus(t) => format!("template:{}:{}", t.template_id, t.event),
+            WebhookEvent::TemplateQuality(t) => {
+                format!("template:{}:quality:{}", t.template_id, t.new_quality)
+            }
             WebhookEvent::Status(s) => format!(
                 "{}:{}",
                 s.id,
@@ -216,6 +301,88 @@ fn kind_of(message: &Value) -> InboundKind {
                 };
             }
         }
+        "image" | "video" | "audio" | "document" | "sticker" => {
+            if let Some(media) = message.get(kind.as_str())
+                && let Some(id) = text(media, "id")
+            {
+                let mime_type = text(media, "mime_type").unwrap_or_default();
+                let sha256 = text(media, "sha256").unwrap_or_default();
+                let caption = text(media, "caption");
+                return match kind.as_str() {
+                    "image" => InboundKind::Image {
+                        id,
+                        mime_type,
+                        sha256,
+                        caption,
+                    },
+                    "video" => InboundKind::Video {
+                        id,
+                        mime_type,
+                        sha256,
+                        caption,
+                    },
+                    "audio" => InboundKind::Audio {
+                        id,
+                        mime_type,
+                        sha256,
+                        voice: media.get("voice").and_then(Value::as_bool).unwrap_or(false),
+                    },
+                    "document" => InboundKind::Document {
+                        id,
+                        mime_type,
+                        sha256,
+                        filename: text(media, "filename"),
+                        caption,
+                    },
+                    _ => InboundKind::Sticker {
+                        id,
+                        mime_type,
+                        sha256,
+                        animated: media
+                            .get("animated")
+                            .and_then(Value::as_bool)
+                            .unwrap_or(false),
+                    },
+                };
+            }
+        }
+        "button" => {
+            if let Some(button) = message.get("button") {
+                return InboundKind::TemplateReply {
+                    payload: text(button, "payload").unwrap_or_default(),
+                    text: text(button, "text").unwrap_or_default(),
+                };
+            }
+        }
+        "reaction" => {
+            if let Some(reaction) = message.get("reaction")
+                && let Some(message_id) = text(reaction, "message_id")
+            {
+                return InboundKind::Reaction {
+                    message_id,
+                    emoji: text(reaction, "emoji"),
+                };
+            }
+        }
+        "location" => {
+            if let Some(location) = message.get("location") {
+                let coordinate = |key: &str| match location.get(key) {
+                    Some(Value::Number(n)) => n.as_f64(),
+                    Some(Value::String(s)) => s.trim().parse().ok(),
+                    _ => None,
+                };
+                if let (Some(latitude), Some(longitude)) =
+                    (coordinate("latitude"), coordinate("longitude"))
+                {
+                    return InboundKind::Location {
+                        latitude,
+                        longitude,
+                        name: text(location, "name"),
+                        address: text(location, "address"),
+                    };
+                }
+            }
+        }
         "unsupported" => {
             return InboundKind::Unsupported {
                 what: message
@@ -254,12 +421,41 @@ pub fn parse(body: &[u8]) -> Result<Vec<WebhookEvent>, SdkError> {
         let account_id = text(entry, "id").unwrap_or_default();
         let changes = entry.get("changes").and_then(Value::as_array);
         for change in changes.into_iter().flatten() {
-            if change.get("field").and_then(Value::as_str) != Some("messages") {
-                continue;
-            }
             let Some(value) = change.get("value") else {
                 continue;
             };
+            match change.get("field").and_then(Value::as_str) {
+                Some("messages") => {}
+                Some("message_template_status_update") => {
+                    if let Some(template_id) = text(value, "message_template_id") {
+                        events.push(WebhookEvent::TemplateStatus(TemplateStatusUpdate {
+                            account_id: account_id.clone(),
+                            event: text(value, "event").unwrap_or_default(),
+                            template_id,
+                            template_name: text(value, "message_template_name").unwrap_or_default(),
+                            language: text(value, "message_template_language").unwrap_or_default(),
+                            category: text(value, "message_template_category"),
+                            reason: text(value, "reason").filter(|r| r != "NONE"),
+                        }));
+                    }
+                    continue;
+                }
+                Some("message_template_quality_update") => {
+                    if let Some(template_id) = text(value, "message_template_id") {
+                        events.push(WebhookEvent::TemplateQuality(TemplateQualityUpdate {
+                            account_id: account_id.clone(),
+                            template_id,
+                            template_name: text(value, "message_template_name").unwrap_or_default(),
+                            language: text(value, "message_template_language").unwrap_or_default(),
+                            previous_quality: text(value, "previous_quality_score")
+                                .unwrap_or_default(),
+                            new_quality: text(value, "new_quality_score").unwrap_or_default(),
+                        }));
+                    }
+                    continue;
+                }
+                _ => continue,
+            }
             let metadata = value.get("metadata");
             let phone_number_id = metadata
                 .and_then(|m| text(m, "phone_number_id"))

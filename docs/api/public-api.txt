@@ -11308,6 +11308,115 @@ pub mod relay::whatsapp
 pub mod relay::whatsapp::errors
 pub fn relay::whatsapp::errors::read_error(u16, &[u8]) -> relay::http::ApiError
 pub fn relay::whatsapp::errors::retag(relay::error::SdkError) -> relay::error::SdkError
+pub mod relay::whatsapp::media
+pub struct relay::whatsapp::media::MediaInfo
+pub relay::whatsapp::media::MediaInfo::file_size: core::option::Option<u64>
+pub relay::whatsapp::media::MediaInfo::id: alloc::string::String
+pub relay::whatsapp::media::MediaInfo::mime_type: alloc::string::String
+pub relay::whatsapp::media::MediaInfo::sha256: alloc::string::String
+pub relay::whatsapp::media::MediaInfo::url: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::clone(&self) -> relay::whatsapp::media::MediaInfo
+impl core::cmp::Eq for relay::whatsapp::media::MediaInfo
+impl core::cmp::PartialEq for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::eq(&self, &relay::whatsapp::media::MediaInfo) -> bool
+impl core::fmt::Debug for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::media::MediaInfo
+impl core::marker::Freeze for relay::whatsapp::media::MediaInfo
+impl core::marker::Send for relay::whatsapp::media::MediaInfo
+impl core::marker::Sync for relay::whatsapp::media::MediaInfo
+impl core::marker::Unpin for relay::whatsapp::media::MediaInfo
+impl core::marker::UnsafeUnpin for relay::whatsapp::media::MediaInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::media::MediaInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::media::MediaInfo
+impl<T, U> core::convert::Into<U> for relay::whatsapp::media::MediaInfo where U: core::convert::From<T>
+pub fn relay::whatsapp::media::MediaInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::media::MediaInfo where U: core::convert::Into<T>
+pub type relay::whatsapp::media::MediaInfo::Error = core::convert::Infallible
+pub fn relay::whatsapp::media::MediaInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::media::MediaInfo where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::media::MediaInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::media::MediaInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::media::MediaInfo where T: core::clone::Clone
+pub type relay::whatsapp::media::MediaInfo::Owned = T
+pub fn relay::whatsapp::media::MediaInfo::clone_into(&self, &mut T)
+pub fn relay::whatsapp::media::MediaInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::media::MediaInfo where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::media::MediaInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::media::MediaInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::media::MediaInfo where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::media::MediaInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::media::MediaInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::media::MediaInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::media::MediaInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::media::MediaInfo
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::media::MediaInfo
+impl<T> typenum::type_operators::Same for relay::whatsapp::media::MediaInfo
+pub type relay::whatsapp::media::MediaInfo::Output = T
+pub fn relay::whatsapp::media::check_upload(&str, u64) -> core::result::Result<(), relay::error::SdkError>
+pub fn relay::whatsapp::media::media_limit(&str) -> core::option::Option<u64>
+pub mod relay::whatsapp::number
+pub struct relay::whatsapp::number::PhoneNumberInfo
+pub relay::whatsapp::number::PhoneNumberInfo::code_verification_status: alloc::string::String
+pub relay::whatsapp::number::PhoneNumberInfo::display_phone_number: alloc::string::String
+pub relay::whatsapp::number::PhoneNumberInfo::id: alloc::string::String
+pub relay::whatsapp::number::PhoneNumberInfo::name_status: alloc::string::String
+pub relay::whatsapp::number::PhoneNumberInfo::quality_rating: alloc::string::String
+pub relay::whatsapp::number::PhoneNumberInfo::verified_name: alloc::string::String
+impl relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::quality_is_red(&self) -> bool
+impl core::clone::Clone for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::clone(&self) -> relay::whatsapp::number::PhoneNumberInfo
+impl core::cmp::Eq for relay::whatsapp::number::PhoneNumberInfo
+impl core::cmp::PartialEq for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::eq(&self, &relay::whatsapp::number::PhoneNumberInfo) -> bool
+impl core::fmt::Debug for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Freeze for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Send for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Sync for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Unpin for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::UnsafeUnpin for relay::whatsapp::number::PhoneNumberInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::number::PhoneNumberInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::number::PhoneNumberInfo
+impl<T, U> core::convert::Into<U> for relay::whatsapp::number::PhoneNumberInfo where U: core::convert::From<T>
+pub fn relay::whatsapp::number::PhoneNumberInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::number::PhoneNumberInfo where U: core::convert::Into<T>
+pub type relay::whatsapp::number::PhoneNumberInfo::Error = core::convert::Infallible
+pub fn relay::whatsapp::number::PhoneNumberInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::number::PhoneNumberInfo where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::number::PhoneNumberInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::number::PhoneNumberInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::number::PhoneNumberInfo where T: core::clone::Clone
+pub type relay::whatsapp::number::PhoneNumberInfo::Owned = T
+pub fn relay::whatsapp::number::PhoneNumberInfo::clone_into(&self, &mut T)
+pub fn relay::whatsapp::number::PhoneNumberInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::number::PhoneNumberInfo where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::number::PhoneNumberInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::number::PhoneNumberInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::number::PhoneNumberInfo where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::number::PhoneNumberInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::number::PhoneNumberInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::number::PhoneNumberInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::number::PhoneNumberInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::number::PhoneNumberInfo
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::number::PhoneNumberInfo
+impl<T> typenum::type_operators::Same for relay::whatsapp::number::PhoneNumberInfo
+pub type relay::whatsapp::number::PhoneNumberInfo::Output = T
 pub mod relay::whatsapp::rules
 pub const relay::whatsapp::rules::BUTTON_ID_MAX: usize
 pub const relay::whatsapp::rules::BUTTON_TITLE_MAX: usize
@@ -11808,6 +11917,322 @@ impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::send::TemplateC
 impl<T> typenum::type_operators::Same for relay::whatsapp::send::TemplateComponent
 pub type relay::whatsapp::send::TemplateComponent::Output = T
 pub fn relay::whatsapp::send::check_message(&relay::whatsapp::send::OutgoingMessage) -> core::result::Result<(), relay::error::SdkError>
+pub mod relay::whatsapp::templates
+pub enum relay::whatsapp::templates::TemplateButton
+pub relay::whatsapp::templates::TemplateButton::PhoneNumber
+pub relay::whatsapp::templates::TemplateButton::PhoneNumber::phone_number: alloc::string::String
+pub relay::whatsapp::templates::TemplateButton::PhoneNumber::text: alloc::string::String
+pub relay::whatsapp::templates::TemplateButton::QuickReply
+pub relay::whatsapp::templates::TemplateButton::QuickReply::text: alloc::string::String
+pub relay::whatsapp::templates::TemplateButton::Url
+pub relay::whatsapp::templates::TemplateButton::Url::example: core::option::Option<alloc::string::String>
+pub relay::whatsapp::templates::TemplateButton::Url::text: alloc::string::String
+pub relay::whatsapp::templates::TemplateButton::Url::url: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::clone(&self) -> relay::whatsapp::templates::TemplateButton
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateButton
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::eq(&self, &relay::whatsapp::templates::TemplateButton) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateButton
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateButton
+impl core::marker::Send for relay::whatsapp::templates::TemplateButton
+impl core::marker::Sync for relay::whatsapp::templates::TemplateButton
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateButton
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateButton
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateButton
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateButton
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateButton where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateButton::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateButton where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateButton::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateButton::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateButton where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateButton::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateButton::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateButton where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateButton::Owned = T
+pub fn relay::whatsapp::templates::TemplateButton::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateButton::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateButton where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateButton where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateButton where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateButton where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateButton::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateButton
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateButton where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateButton::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateButton
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateButton
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateButton
+pub type relay::whatsapp::templates::TemplateButton::Output = T
+pub enum relay::whatsapp::templates::TemplateCategory
+pub relay::whatsapp::templates::TemplateCategory::Authentication
+pub relay::whatsapp::templates::TemplateCategory::Marketing
+pub relay::whatsapp::templates::TemplateCategory::Utility
+impl core::clone::Clone for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::clone(&self) -> relay::whatsapp::templates::TemplateCategory
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateCategory
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::eq(&self, &relay::whatsapp::templates::TemplateCategory) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::whatsapp::templates::TemplateCategory
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Send for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Sync for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateCategory
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateCategory
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateCategory
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateCategory
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateCategory where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateCategory::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateCategory where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateCategory::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateCategory::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateCategory where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateCategory::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateCategory::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateCategory where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateCategory::Owned = T
+pub fn relay::whatsapp::templates::TemplateCategory::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateCategory::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateCategory where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateCategory where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateCategory where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateCategory where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateCategory::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateCategory
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateCategory where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateCategory::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateCategory
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateCategory
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateCategory
+pub type relay::whatsapp::templates::TemplateCategory::Output = T
+pub struct relay::whatsapp::templates::TemplateCreated
+pub relay::whatsapp::templates::TemplateCreated::category: alloc::string::String
+pub relay::whatsapp::templates::TemplateCreated::id: alloc::string::String
+pub relay::whatsapp::templates::TemplateCreated::status: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::clone(&self) -> relay::whatsapp::templates::TemplateCreated
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateCreated
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::eq(&self, &relay::whatsapp::templates::TemplateCreated) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Send for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Sync for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateCreated
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateCreated
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateCreated
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateCreated
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateCreated where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateCreated::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateCreated where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateCreated::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateCreated::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateCreated where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateCreated::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateCreated::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateCreated where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateCreated::Owned = T
+pub fn relay::whatsapp::templates::TemplateCreated::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateCreated::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateCreated where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateCreated where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateCreated where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateCreated where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateCreated::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateCreated
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateCreated where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateCreated::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateCreated
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateCreated
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateCreated
+pub type relay::whatsapp::templates::TemplateCreated::Output = T
+pub struct relay::whatsapp::templates::TemplateDraft
+pub relay::whatsapp::templates::TemplateDraft::allow_category_change: bool
+pub relay::whatsapp::templates::TemplateDraft::body: alloc::string::String
+pub relay::whatsapp::templates::TemplateDraft::body_examples: alloc::vec::Vec<alloc::string::String>
+pub relay::whatsapp::templates::TemplateDraft::buttons: alloc::vec::Vec<relay::whatsapp::templates::TemplateButton>
+pub relay::whatsapp::templates::TemplateDraft::category: relay::whatsapp::templates::TemplateCategory
+pub relay::whatsapp::templates::TemplateDraft::footer: core::option::Option<alloc::string::String>
+pub relay::whatsapp::templates::TemplateDraft::header_text: core::option::Option<alloc::string::String>
+pub relay::whatsapp::templates::TemplateDraft::language: alloc::string::String
+pub relay::whatsapp::templates::TemplateDraft::name: alloc::string::String
+impl relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::to_json(&self) -> serde_json::value::Value
+impl core::clone::Clone for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::clone(&self) -> relay::whatsapp::templates::TemplateDraft
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateDraft
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::eq(&self, &relay::whatsapp::templates::TemplateDraft) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Send for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Sync for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateDraft
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateDraft
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateDraft
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateDraft
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateDraft where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateDraft::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateDraft where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateDraft::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateDraft::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateDraft where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateDraft::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateDraft::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateDraft where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateDraft::Owned = T
+pub fn relay::whatsapp::templates::TemplateDraft::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateDraft::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateDraft where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateDraft where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateDraft where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateDraft where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateDraft::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateDraft
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateDraft where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateDraft::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateDraft
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateDraft
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateDraft
+pub type relay::whatsapp::templates::TemplateDraft::Output = T
+pub struct relay::whatsapp::templates::TemplateInfo
+pub relay::whatsapp::templates::TemplateInfo::category: alloc::string::String
+pub relay::whatsapp::templates::TemplateInfo::components: serde_json::value::Value
+pub relay::whatsapp::templates::TemplateInfo::id: alloc::string::String
+pub relay::whatsapp::templates::TemplateInfo::language: alloc::string::String
+pub relay::whatsapp::templates::TemplateInfo::name: alloc::string::String
+pub relay::whatsapp::templates::TemplateInfo::quality: core::option::Option<alloc::string::String>
+pub relay::whatsapp::templates::TemplateInfo::rejected_reason: core::option::Option<alloc::string::String>
+pub relay::whatsapp::templates::TemplateInfo::status: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::clone(&self) -> relay::whatsapp::templates::TemplateInfo
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::eq(&self, &relay::whatsapp::templates::TemplateInfo) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Send for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Sync for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateInfo
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateInfo
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateInfo where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateInfo where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateInfo::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateInfo where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateInfo where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateInfo::Owned = T
+pub fn relay::whatsapp::templates::TemplateInfo::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateInfo where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateInfo where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateInfo
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateInfo
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateInfo
+pub type relay::whatsapp::templates::TemplateInfo::Output = T
+pub struct relay::whatsapp::templates::TemplatesPage
+pub relay::whatsapp::templates::TemplatesPage::next_cursor: core::option::Option<alloc::string::String>
+pub relay::whatsapp::templates::TemplatesPage::templates: alloc::vec::Vec<relay::whatsapp::templates::TemplateInfo>
+impl core::clone::Clone for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::clone(&self) -> relay::whatsapp::templates::TemplatesPage
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::eq(&self, &relay::whatsapp::templates::TemplatesPage) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Freeze for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Send for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Sync for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Unpin for relay::whatsapp::templates::TemplatesPage
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplatesPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplatesPage
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplatesPage
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplatesPage where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplatesPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplatesPage where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplatesPage::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplatesPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplatesPage where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplatesPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplatesPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplatesPage where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplatesPage::Owned = T
+pub fn relay::whatsapp::templates::TemplatesPage::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplatesPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplatesPage where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplatesPage where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplatesPage where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplatesPage where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplatesPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplatesPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplatesPage where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplatesPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplatesPage
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplatesPage
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplatesPage
+pub type relay::whatsapp::templates::TemplatesPage::Output = T
+pub const relay::whatsapp::templates::TEMPLATE_BODY_MAX: usize
+pub const relay::whatsapp::templates::TEMPLATE_BUTTON_TEXT_MAX: usize
+pub const relay::whatsapp::templates::TEMPLATE_HEADER_MAX: usize
+pub fn relay::whatsapp::templates::check_template(&relay::whatsapp::templates::TemplateDraft) -> core::result::Result<(), relay::error::SdkError>
 pub mod relay::whatsapp::webhook
 pub enum relay::whatsapp::webhook::DeliveryStatus
 pub relay::whatsapp::webhook::DeliveryStatus::Delivered
@@ -11862,21 +12287,58 @@ impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::webhook::Delive
 impl<T> typenum::type_operators::Same for relay::whatsapp::webhook::DeliveryStatus
 pub type relay::whatsapp::webhook::DeliveryStatus::Output = T
 pub enum relay::whatsapp::webhook::InboundKind
+pub relay::whatsapp::webhook::InboundKind::Audio
+pub relay::whatsapp::webhook::InboundKind::Audio::id: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Audio::mime_type: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Audio::sha256: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Audio::voice: bool
 pub relay::whatsapp::webhook::InboundKind::ButtonReply
 pub relay::whatsapp::webhook::InboundKind::ButtonReply::id: alloc::string::String
 pub relay::whatsapp::webhook::InboundKind::ButtonReply::title: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Document
+pub relay::whatsapp::webhook::InboundKind::Document::caption: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::InboundKind::Document::filename: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::InboundKind::Document::id: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Document::mime_type: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Document::sha256: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Image
+pub relay::whatsapp::webhook::InboundKind::Image::caption: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::InboundKind::Image::id: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Image::mime_type: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Image::sha256: alloc::string::String
 pub relay::whatsapp::webhook::InboundKind::ListReply
 pub relay::whatsapp::webhook::InboundKind::ListReply::description: core::option::Option<alloc::string::String>
 pub relay::whatsapp::webhook::InboundKind::ListReply::id: alloc::string::String
 pub relay::whatsapp::webhook::InboundKind::ListReply::title: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Location
+pub relay::whatsapp::webhook::InboundKind::Location::address: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::InboundKind::Location::latitude: f64
+pub relay::whatsapp::webhook::InboundKind::Location::longitude: f64
+pub relay::whatsapp::webhook::InboundKind::Location::name: core::option::Option<alloc::string::String>
 pub relay::whatsapp::webhook::InboundKind::Other
 pub relay::whatsapp::webhook::InboundKind::Other::kind: alloc::string::String
 pub relay::whatsapp::webhook::InboundKind::Other::raw: serde_json::value::Value
+pub relay::whatsapp::webhook::InboundKind::Reaction
+pub relay::whatsapp::webhook::InboundKind::Reaction::emoji: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::InboundKind::Reaction::message_id: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Sticker
+pub relay::whatsapp::webhook::InboundKind::Sticker::animated: bool
+pub relay::whatsapp::webhook::InboundKind::Sticker::id: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Sticker::mime_type: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Sticker::sha256: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::TemplateReply
+pub relay::whatsapp::webhook::InboundKind::TemplateReply::payload: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::TemplateReply::text: alloc::string::String
 pub relay::whatsapp::webhook::InboundKind::Text
 pub relay::whatsapp::webhook::InboundKind::Text::body: alloc::string::String
 pub relay::whatsapp::webhook::InboundKind::Unsupported
 pub relay::whatsapp::webhook::InboundKind::Unsupported::errors: alloc::vec::Vec<relay::whatsapp::webhook::WebhookError>
 pub relay::whatsapp::webhook::InboundKind::Unsupported::what: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Video
+pub relay::whatsapp::webhook::InboundKind::Video::caption: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::InboundKind::Video::id: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Video::mime_type: alloc::string::String
+pub relay::whatsapp::webhook::InboundKind::Video::sha256: alloc::string::String
 impl core::clone::Clone for relay::whatsapp::webhook::InboundKind
 pub fn relay::whatsapp::webhook::InboundKind::clone(&self) -> relay::whatsapp::webhook::InboundKind
 impl core::cmp::PartialEq for relay::whatsapp::webhook::InboundKind
@@ -11924,6 +12386,8 @@ pub type relay::whatsapp::webhook::InboundKind::Output = T
 pub enum relay::whatsapp::webhook::WebhookEvent
 pub relay::whatsapp::webhook::WebhookEvent::Message(relay::whatsapp::webhook::InboundMessage)
 pub relay::whatsapp::webhook::WebhookEvent::Status(relay::whatsapp::webhook::StatusUpdate)
+pub relay::whatsapp::webhook::WebhookEvent::TemplateQuality(relay::whatsapp::webhook::TemplateQualityUpdate)
+pub relay::whatsapp::webhook::WebhookEvent::TemplateStatus(relay::whatsapp::webhook::TemplateStatusUpdate)
 impl relay::whatsapp::webhook::WebhookEvent
 pub fn relay::whatsapp::webhook::WebhookEvent::dedupe_key(&self) -> alloc::string::String
 impl core::clone::Clone for relay::whatsapp::webhook::WebhookEvent
@@ -12081,6 +12545,111 @@ impl<T> tracing::instrument::Instrument for relay::whatsapp::webhook::StatusUpda
 impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::webhook::StatusUpdate
 impl<T> typenum::type_operators::Same for relay::whatsapp::webhook::StatusUpdate
 pub type relay::whatsapp::webhook::StatusUpdate::Output = T
+pub struct relay::whatsapp::webhook::TemplateQualityUpdate
+pub relay::whatsapp::webhook::TemplateQualityUpdate::account_id: alloc::string::String
+pub relay::whatsapp::webhook::TemplateQualityUpdate::language: alloc::string::String
+pub relay::whatsapp::webhook::TemplateQualityUpdate::new_quality: alloc::string::String
+pub relay::whatsapp::webhook::TemplateQualityUpdate::previous_quality: alloc::string::String
+pub relay::whatsapp::webhook::TemplateQualityUpdate::template_id: alloc::string::String
+pub relay::whatsapp::webhook::TemplateQualityUpdate::template_name: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::webhook::TemplateQualityUpdate
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::clone(&self) -> relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::cmp::Eq for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::cmp::PartialEq for relay::whatsapp::webhook::TemplateQualityUpdate
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::eq(&self, &relay::whatsapp::webhook::TemplateQualityUpdate) -> bool
+impl core::fmt::Debug for relay::whatsapp::webhook::TemplateQualityUpdate
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::marker::Freeze for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::marker::Send for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::marker::Sync for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::marker::Unpin for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::marker::UnsafeUnpin for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::webhook::TemplateQualityUpdate
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::webhook::TemplateQualityUpdate
+impl<T, U> core::convert::Into<U> for relay::whatsapp::webhook::TemplateQualityUpdate where U: core::convert::From<T>
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::webhook::TemplateQualityUpdate where U: core::convert::Into<T>
+pub type relay::whatsapp::webhook::TemplateQualityUpdate::Error = core::convert::Infallible
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::webhook::TemplateQualityUpdate where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::webhook::TemplateQualityUpdate::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::webhook::TemplateQualityUpdate where T: core::clone::Clone
+pub type relay::whatsapp::webhook::TemplateQualityUpdate::Owned = T
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::clone_into(&self, &mut T)
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::webhook::TemplateQualityUpdate where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::webhook::TemplateQualityUpdate where T: ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::webhook::TemplateQualityUpdate where T: ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::webhook::TemplateQualityUpdate where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::webhook::TemplateQualityUpdate::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::webhook::TemplateQualityUpdate
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::webhook::TemplateQualityUpdate
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::webhook::TemplateQualityUpdate where T: ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::webhook::TemplateQualityUpdate::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::webhook::TemplateQualityUpdate
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::webhook::TemplateQualityUpdate
+impl<T> typenum::type_operators::Same for relay::whatsapp::webhook::TemplateQualityUpdate
+pub type relay::whatsapp::webhook::TemplateQualityUpdate::Output = T
+pub struct relay::whatsapp::webhook::TemplateStatusUpdate
+pub relay::whatsapp::webhook::TemplateStatusUpdate::account_id: alloc::string::String
+pub relay::whatsapp::webhook::TemplateStatusUpdate::category: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::TemplateStatusUpdate::event: alloc::string::String
+pub relay::whatsapp::webhook::TemplateStatusUpdate::language: alloc::string::String
+pub relay::whatsapp::webhook::TemplateStatusUpdate::reason: core::option::Option<alloc::string::String>
+pub relay::whatsapp::webhook::TemplateStatusUpdate::template_id: alloc::string::String
+pub relay::whatsapp::webhook::TemplateStatusUpdate::template_name: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::webhook::TemplateStatusUpdate
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::clone(&self) -> relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::cmp::Eq for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::cmp::PartialEq for relay::whatsapp::webhook::TemplateStatusUpdate
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::eq(&self, &relay::whatsapp::webhook::TemplateStatusUpdate) -> bool
+impl core::fmt::Debug for relay::whatsapp::webhook::TemplateStatusUpdate
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::marker::Freeze for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::marker::Send for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::marker::Sync for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::marker::Unpin for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::marker::UnsafeUnpin for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::webhook::TemplateStatusUpdate
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::webhook::TemplateStatusUpdate
+impl<T, U> core::convert::Into<U> for relay::whatsapp::webhook::TemplateStatusUpdate where U: core::convert::From<T>
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::webhook::TemplateStatusUpdate where U: core::convert::Into<T>
+pub type relay::whatsapp::webhook::TemplateStatusUpdate::Error = core::convert::Infallible
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::webhook::TemplateStatusUpdate where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::webhook::TemplateStatusUpdate::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::webhook::TemplateStatusUpdate where T: core::clone::Clone
+pub type relay::whatsapp::webhook::TemplateStatusUpdate::Owned = T
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::clone_into(&self, &mut T)
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::webhook::TemplateStatusUpdate where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::webhook::TemplateStatusUpdate where T: ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::webhook::TemplateStatusUpdate where T: ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::webhook::TemplateStatusUpdate where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::webhook::TemplateStatusUpdate::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::webhook::TemplateStatusUpdate
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::webhook::TemplateStatusUpdate
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::webhook::TemplateStatusUpdate where T: ?core::marker::Sized
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::webhook::TemplateStatusUpdate::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::webhook::TemplateStatusUpdate
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::webhook::TemplateStatusUpdate
+impl<T> typenum::type_operators::Same for relay::whatsapp::webhook::TemplateStatusUpdate
+pub type relay::whatsapp::webhook::TemplateStatusUpdate::Output = T
 pub struct relay::whatsapp::webhook::WebhookError
 pub relay::whatsapp::webhook::WebhookError::code: i64
 pub relay::whatsapp::webhook::WebhookError::details: core::option::Option<alloc::string::String>
@@ -12265,6 +12834,111 @@ impl<T> tracing::instrument::Instrument for relay::whatsapp::send::MessageConten
 impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::send::MessageContent
 impl<T> typenum::type_operators::Same for relay::whatsapp::send::MessageContent
 pub type relay::whatsapp::send::MessageContent::Output = T
+pub enum relay::whatsapp::TemplateButton
+pub relay::whatsapp::TemplateButton::PhoneNumber
+pub relay::whatsapp::TemplateButton::PhoneNumber::phone_number: alloc::string::String
+pub relay::whatsapp::TemplateButton::PhoneNumber::text: alloc::string::String
+pub relay::whatsapp::TemplateButton::QuickReply
+pub relay::whatsapp::TemplateButton::QuickReply::text: alloc::string::String
+pub relay::whatsapp::TemplateButton::Url
+pub relay::whatsapp::TemplateButton::Url::example: core::option::Option<alloc::string::String>
+pub relay::whatsapp::TemplateButton::Url::text: alloc::string::String
+pub relay::whatsapp::TemplateButton::Url::url: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::clone(&self) -> relay::whatsapp::templates::TemplateButton
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateButton
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::eq(&self, &relay::whatsapp::templates::TemplateButton) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateButton
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateButton
+impl core::marker::Send for relay::whatsapp::templates::TemplateButton
+impl core::marker::Sync for relay::whatsapp::templates::TemplateButton
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateButton
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateButton
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateButton
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateButton
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateButton where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateButton::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateButton where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateButton::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateButton::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateButton where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateButton::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateButton::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateButton where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateButton::Owned = T
+pub fn relay::whatsapp::templates::TemplateButton::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateButton::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateButton where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateButton where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateButton where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateButton where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateButton::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateButton
+pub fn relay::whatsapp::templates::TemplateButton::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateButton
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateButton where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateButton::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateButton::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateButton
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateButton
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateButton
+pub type relay::whatsapp::templates::TemplateButton::Output = T
+pub enum relay::whatsapp::TemplateCategory
+pub relay::whatsapp::TemplateCategory::Authentication
+pub relay::whatsapp::TemplateCategory::Marketing
+pub relay::whatsapp::TemplateCategory::Utility
+impl core::clone::Clone for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::clone(&self) -> relay::whatsapp::templates::TemplateCategory
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateCategory
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::eq(&self, &relay::whatsapp::templates::TemplateCategory) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for relay::whatsapp::templates::TemplateCategory
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Send for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Sync for relay::whatsapp::templates::TemplateCategory
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateCategory
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateCategory
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateCategory
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateCategory
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateCategory where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateCategory::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateCategory where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateCategory::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateCategory::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateCategory where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateCategory::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateCategory::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateCategory where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateCategory::Owned = T
+pub fn relay::whatsapp::templates::TemplateCategory::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateCategory::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateCategory where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateCategory where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateCategory where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateCategory where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateCategory::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateCategory
+pub fn relay::whatsapp::templates::TemplateCategory::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateCategory
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateCategory where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCategory::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateCategory::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateCategory
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateCategory
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateCategory
+pub type relay::whatsapp::templates::TemplateCategory::Output = T
 pub enum relay::whatsapp::TemplateParam
 pub relay::whatsapp::TemplateParam::Raw(serde_json::value::Value)
 pub relay::whatsapp::TemplateParam::Text
@@ -12461,6 +13135,57 @@ impl<T> tracing::instrument::Instrument for relay::whatsapp::send::ListSection
 impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::send::ListSection
 impl<T> typenum::type_operators::Same for relay::whatsapp::send::ListSection
 pub type relay::whatsapp::send::ListSection::Output = T
+pub struct relay::whatsapp::MediaInfo
+pub relay::whatsapp::MediaInfo::file_size: core::option::Option<u64>
+pub relay::whatsapp::MediaInfo::id: alloc::string::String
+pub relay::whatsapp::MediaInfo::mime_type: alloc::string::String
+pub relay::whatsapp::MediaInfo::sha256: alloc::string::String
+pub relay::whatsapp::MediaInfo::url: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::clone(&self) -> relay::whatsapp::media::MediaInfo
+impl core::cmp::Eq for relay::whatsapp::media::MediaInfo
+impl core::cmp::PartialEq for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::eq(&self, &relay::whatsapp::media::MediaInfo) -> bool
+impl core::fmt::Debug for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::media::MediaInfo
+impl core::marker::Freeze for relay::whatsapp::media::MediaInfo
+impl core::marker::Send for relay::whatsapp::media::MediaInfo
+impl core::marker::Sync for relay::whatsapp::media::MediaInfo
+impl core::marker::Unpin for relay::whatsapp::media::MediaInfo
+impl core::marker::UnsafeUnpin for relay::whatsapp::media::MediaInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::media::MediaInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::media::MediaInfo
+impl<T, U> core::convert::Into<U> for relay::whatsapp::media::MediaInfo where U: core::convert::From<T>
+pub fn relay::whatsapp::media::MediaInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::media::MediaInfo where U: core::convert::Into<T>
+pub type relay::whatsapp::media::MediaInfo::Error = core::convert::Infallible
+pub fn relay::whatsapp::media::MediaInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::media::MediaInfo where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::media::MediaInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::media::MediaInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::media::MediaInfo where T: core::clone::Clone
+pub type relay::whatsapp::media::MediaInfo::Owned = T
+pub fn relay::whatsapp::media::MediaInfo::clone_into(&self, &mut T)
+pub fn relay::whatsapp::media::MediaInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::media::MediaInfo where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::media::MediaInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::media::MediaInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::media::MediaInfo where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::media::MediaInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::media::MediaInfo
+pub fn relay::whatsapp::media::MediaInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::media::MediaInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::media::MediaInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::media::MediaInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::media::MediaInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::media::MediaInfo
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::media::MediaInfo
+impl<T> typenum::type_operators::Same for relay::whatsapp::media::MediaInfo
+pub type relay::whatsapp::media::MediaInfo::Output = T
 pub struct relay::whatsapp::OutgoingMessage
 pub relay::whatsapp::OutgoingMessage::content: relay::whatsapp::send::MessageContent
 pub relay::whatsapp::OutgoingMessage::reply_to: core::option::Option<alloc::string::String>
@@ -12515,6 +13240,60 @@ impl<T> tracing::instrument::Instrument for relay::whatsapp::send::OutgoingMessa
 impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::send::OutgoingMessage
 impl<T> typenum::type_operators::Same for relay::whatsapp::send::OutgoingMessage
 pub type relay::whatsapp::send::OutgoingMessage::Output = T
+pub struct relay::whatsapp::PhoneNumberInfo
+pub relay::whatsapp::PhoneNumberInfo::code_verification_status: alloc::string::String
+pub relay::whatsapp::PhoneNumberInfo::display_phone_number: alloc::string::String
+pub relay::whatsapp::PhoneNumberInfo::id: alloc::string::String
+pub relay::whatsapp::PhoneNumberInfo::name_status: alloc::string::String
+pub relay::whatsapp::PhoneNumberInfo::quality_rating: alloc::string::String
+pub relay::whatsapp::PhoneNumberInfo::verified_name: alloc::string::String
+impl relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::quality_is_red(&self) -> bool
+impl core::clone::Clone for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::clone(&self) -> relay::whatsapp::number::PhoneNumberInfo
+impl core::cmp::Eq for relay::whatsapp::number::PhoneNumberInfo
+impl core::cmp::PartialEq for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::eq(&self, &relay::whatsapp::number::PhoneNumberInfo) -> bool
+impl core::fmt::Debug for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Freeze for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Send for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Sync for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::Unpin for relay::whatsapp::number::PhoneNumberInfo
+impl core::marker::UnsafeUnpin for relay::whatsapp::number::PhoneNumberInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::number::PhoneNumberInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::number::PhoneNumberInfo
+impl<T, U> core::convert::Into<U> for relay::whatsapp::number::PhoneNumberInfo where U: core::convert::From<T>
+pub fn relay::whatsapp::number::PhoneNumberInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::number::PhoneNumberInfo where U: core::convert::Into<T>
+pub type relay::whatsapp::number::PhoneNumberInfo::Error = core::convert::Infallible
+pub fn relay::whatsapp::number::PhoneNumberInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::number::PhoneNumberInfo where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::number::PhoneNumberInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::number::PhoneNumberInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::number::PhoneNumberInfo where T: core::clone::Clone
+pub type relay::whatsapp::number::PhoneNumberInfo::Owned = T
+pub fn relay::whatsapp::number::PhoneNumberInfo::clone_into(&self, &mut T)
+pub fn relay::whatsapp::number::PhoneNumberInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::number::PhoneNumberInfo where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::number::PhoneNumberInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::number::PhoneNumberInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::number::PhoneNumberInfo where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::number::PhoneNumberInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::number::PhoneNumberInfo
+pub fn relay::whatsapp::number::PhoneNumberInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::number::PhoneNumberInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::number::PhoneNumberInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::number::PhoneNumberInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::number::PhoneNumberInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::number::PhoneNumberInfo
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::number::PhoneNumberInfo
+impl<T> typenum::type_operators::Same for relay::whatsapp::number::PhoneNumberInfo
+pub type relay::whatsapp::number::PhoneNumberInfo::Output = T
 pub struct relay::whatsapp::SentMessage
 pub relay::whatsapp::SentMessage::message_id: alloc::string::String
 pub relay::whatsapp::SentMessage::status: core::option::Option<alloc::string::String>
@@ -12615,13 +13394,231 @@ impl<T> tracing::instrument::Instrument for relay::whatsapp::send::TemplateCompo
 impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::send::TemplateComponent
 impl<T> typenum::type_operators::Same for relay::whatsapp::send::TemplateComponent
 pub type relay::whatsapp::send::TemplateComponent::Output = T
+pub struct relay::whatsapp::TemplateCreated
+pub relay::whatsapp::TemplateCreated::category: alloc::string::String
+pub relay::whatsapp::TemplateCreated::id: alloc::string::String
+pub relay::whatsapp::TemplateCreated::status: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::clone(&self) -> relay::whatsapp::templates::TemplateCreated
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateCreated
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::eq(&self, &relay::whatsapp::templates::TemplateCreated) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Send for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Sync for relay::whatsapp::templates::TemplateCreated
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateCreated
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateCreated
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateCreated
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateCreated
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateCreated where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateCreated::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateCreated where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateCreated::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateCreated::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateCreated where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateCreated::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateCreated::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateCreated where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateCreated::Owned = T
+pub fn relay::whatsapp::templates::TemplateCreated::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateCreated::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateCreated where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateCreated where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateCreated where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateCreated where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateCreated::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateCreated
+pub fn relay::whatsapp::templates::TemplateCreated::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateCreated
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateCreated where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateCreated::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateCreated::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateCreated
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateCreated
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateCreated
+pub type relay::whatsapp::templates::TemplateCreated::Output = T
+pub struct relay::whatsapp::TemplateDraft
+pub relay::whatsapp::TemplateDraft::allow_category_change: bool
+pub relay::whatsapp::TemplateDraft::body: alloc::string::String
+pub relay::whatsapp::TemplateDraft::body_examples: alloc::vec::Vec<alloc::string::String>
+pub relay::whatsapp::TemplateDraft::buttons: alloc::vec::Vec<relay::whatsapp::templates::TemplateButton>
+pub relay::whatsapp::TemplateDraft::category: relay::whatsapp::templates::TemplateCategory
+pub relay::whatsapp::TemplateDraft::footer: core::option::Option<alloc::string::String>
+pub relay::whatsapp::TemplateDraft::header_text: core::option::Option<alloc::string::String>
+pub relay::whatsapp::TemplateDraft::language: alloc::string::String
+pub relay::whatsapp::TemplateDraft::name: alloc::string::String
+impl relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::to_json(&self) -> serde_json::value::Value
+impl core::clone::Clone for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::clone(&self) -> relay::whatsapp::templates::TemplateDraft
+impl core::cmp::Eq for relay::whatsapp::templates::TemplateDraft
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::eq(&self, &relay::whatsapp::templates::TemplateDraft) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Send for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Sync for relay::whatsapp::templates::TemplateDraft
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateDraft
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateDraft
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateDraft
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateDraft
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateDraft where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateDraft::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateDraft where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateDraft::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateDraft::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateDraft where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateDraft::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateDraft::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateDraft where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateDraft::Owned = T
+pub fn relay::whatsapp::templates::TemplateDraft::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateDraft::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateDraft where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateDraft where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateDraft where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateDraft where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateDraft::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateDraft
+pub fn relay::whatsapp::templates::TemplateDraft::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateDraft
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateDraft where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateDraft::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateDraft::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateDraft
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateDraft
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateDraft
+pub type relay::whatsapp::templates::TemplateDraft::Output = T
+pub struct relay::whatsapp::TemplateInfo
+pub relay::whatsapp::TemplateInfo::category: alloc::string::String
+pub relay::whatsapp::TemplateInfo::components: serde_json::value::Value
+pub relay::whatsapp::TemplateInfo::id: alloc::string::String
+pub relay::whatsapp::TemplateInfo::language: alloc::string::String
+pub relay::whatsapp::TemplateInfo::name: alloc::string::String
+pub relay::whatsapp::TemplateInfo::quality: core::option::Option<alloc::string::String>
+pub relay::whatsapp::TemplateInfo::rejected_reason: core::option::Option<alloc::string::String>
+pub relay::whatsapp::TemplateInfo::status: alloc::string::String
+impl core::clone::Clone for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::clone(&self) -> relay::whatsapp::templates::TemplateInfo
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::eq(&self, &relay::whatsapp::templates::TemplateInfo) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Freeze for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Send for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Sync for relay::whatsapp::templates::TemplateInfo
+impl core::marker::Unpin for relay::whatsapp::templates::TemplateInfo
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplateInfo
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplateInfo
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplateInfo
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplateInfo where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplateInfo::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplateInfo where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplateInfo::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplateInfo::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplateInfo where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplateInfo::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplateInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplateInfo where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplateInfo::Owned = T
+pub fn relay::whatsapp::templates::TemplateInfo::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplateInfo::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplateInfo where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplateInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplateInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplateInfo where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplateInfo::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplateInfo
+pub fn relay::whatsapp::templates::TemplateInfo::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplateInfo
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplateInfo where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplateInfo::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplateInfo::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplateInfo
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplateInfo
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateInfo
+pub type relay::whatsapp::templates::TemplateInfo::Output = T
+pub struct relay::whatsapp::TemplatesPage
+pub relay::whatsapp::TemplatesPage::next_cursor: core::option::Option<alloc::string::String>
+pub relay::whatsapp::TemplatesPage::templates: alloc::vec::Vec<relay::whatsapp::templates::TemplateInfo>
+impl core::clone::Clone for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::clone(&self) -> relay::whatsapp::templates::TemplatesPage
+impl core::cmp::PartialEq for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::eq(&self, &relay::whatsapp::templates::TemplatesPage) -> bool
+impl core::fmt::Debug for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Freeze for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Send for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Sync for relay::whatsapp::templates::TemplatesPage
+impl core::marker::Unpin for relay::whatsapp::templates::TemplatesPage
+impl core::marker::UnsafeUnpin for relay::whatsapp::templates::TemplatesPage
+impl core::panic::unwind_safe::RefUnwindSafe for relay::whatsapp::templates::TemplatesPage
+impl core::panic::unwind_safe::UnwindSafe for relay::whatsapp::templates::TemplatesPage
+impl<T, U> core::convert::Into<U> for relay::whatsapp::templates::TemplatesPage where U: core::convert::From<T>
+pub fn relay::whatsapp::templates::TemplatesPage::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for relay::whatsapp::templates::TemplatesPage where U: core::convert::Into<T>
+pub type relay::whatsapp::templates::TemplatesPage::Error = core::convert::Infallible
+pub fn relay::whatsapp::templates::TemplatesPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for relay::whatsapp::templates::TemplatesPage where U: core::convert::TryFrom<T>
+pub type relay::whatsapp::templates::TemplatesPage::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn relay::whatsapp::templates::TemplatesPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for relay::whatsapp::templates::TemplatesPage where T: core::clone::Clone
+pub type relay::whatsapp::templates::TemplatesPage::Owned = T
+pub fn relay::whatsapp::templates::TemplatesPage::clone_into(&self, &mut T)
+pub fn relay::whatsapp::templates::TemplatesPage::to_owned(&self) -> T
+impl<T> core::any::Any for relay::whatsapp::templates::TemplatesPage where T: 'static + ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for relay::whatsapp::templates::TemplatesPage where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for relay::whatsapp::templates::TemplatesPage where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for relay::whatsapp::templates::TemplatesPage where T: core::clone::Clone
+pub unsafe fn relay::whatsapp::templates::TemplatesPage::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for relay::whatsapp::templates::TemplatesPage
+pub fn relay::whatsapp::templates::TemplatesPage::from(T) -> T
+impl<T> pdf_writer::object::Finish for relay::whatsapp::templates::TemplatesPage
+impl<T> tower_http::follow_redirect::policy::PolicyExt for relay::whatsapp::templates::TemplatesPage where T: ?core::marker::Sized
+pub fn relay::whatsapp::templates::TemplatesPage::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn relay::whatsapp::templates::TemplatesPage::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for relay::whatsapp::templates::TemplatesPage
+impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::TemplatesPage
+impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplatesPage
+pub type relay::whatsapp::templates::TemplatesPage::Output = T
 pub struct relay::whatsapp::WhatsApp
+impl relay::whatsapp::WhatsApp
+pub async fn relay::whatsapp::WhatsApp::create_template(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::whatsapp::templates::TemplateDraft) -> core::result::Result<relay::whatsapp::templates::TemplateCreated, relay::error::SdkError>
+pub async fn relay::whatsapp::WhatsApp::delete_template(&self, &relay::secret::Secret<alloc::string::String>, &str, &str, core::option::Option<&str>) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::whatsapp::WhatsApp::get_template(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::whatsapp::templates::TemplateInfo, relay::error::SdkError>
+pub async fn relay::whatsapp::WhatsApp::list_templates(&self, &relay::secret::Secret<alloc::string::String>, &str, core::option::Option<&str>, u32, core::option::Option<&str>) -> core::result::Result<relay::whatsapp::templates::TemplatesPage, relay::error::SdkError>
+impl relay::whatsapp::WhatsApp
+pub async fn relay::whatsapp::WhatsApp::delete_media(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<(), relay::error::SdkError>
+pub async fn relay::whatsapp::WhatsApp::download_media(&self, &relay::secret::Secret<alloc::string::String>, &relay::whatsapp::media::MediaInfo) -> core::result::Result<alloc::vec::Vec<u8>, relay::error::SdkError>
+pub async fn relay::whatsapp::WhatsApp::media_info(&self, &relay::secret::Secret<alloc::string::String>, &str, core::option::Option<&str>) -> core::result::Result<relay::whatsapp::media::MediaInfo, relay::error::SdkError>
+pub async fn relay::whatsapp::WhatsApp::upload_media(&self, &relay::secret::Secret<alloc::string::String>, &str, &str, &str, &[u8]) -> core::result::Result<alloc::string::String, relay::error::SdkError>
 impl relay::whatsapp::WhatsApp
 pub fn relay::whatsapp::WhatsApp::endpoints(&self) -> &relay::whatsapp::WhatsAppEndpoints
 pub fn relay::whatsapp::WhatsApp::new(relay::http::Http, relay::whatsapp::WhatsAppEndpoints, alloc::sync::Arc<dyn relay::clock::Clock>) -> relay::whatsapp::WhatsApp
 impl relay::whatsapp::WhatsApp
 pub async fn relay::whatsapp::WhatsApp::mark_read(&self, &relay::secret::Secret<alloc::string::String>, &str, &str, bool) -> core::result::Result<(), relay::error::SdkError>
 pub async fn relay::whatsapp::WhatsApp::send(&self, &relay::secret::Secret<alloc::string::String>, &str, &relay::whatsapp::send::OutgoingMessage) -> core::result::Result<relay::whatsapp::send::SentMessage, relay::error::SdkError>
+impl relay::whatsapp::WhatsApp
+pub async fn relay::whatsapp::WhatsApp::phone_number(&self, &relay::secret::Secret<alloc::string::String>, &str) -> core::result::Result<relay::whatsapp::number::PhoneNumberInfo, relay::error::SdkError>
 impl core::clone::Clone for relay::whatsapp::WhatsApp
 pub fn relay::whatsapp::WhatsApp::clone(&self) -> relay::whatsapp::WhatsApp
 impl core::fmt::Debug for relay::whatsapp::WhatsApp
@@ -12723,6 +13720,9 @@ pub const relay::whatsapp::LIST_ROWS_MAX: usize
 pub const relay::whatsapp::PLATFORM: &str
 pub const relay::whatsapp::TEXT_MAX_CHARS: usize
 pub fn relay::whatsapp::check_message(&relay::whatsapp::send::OutgoingMessage) -> core::result::Result<(), relay::error::SdkError>
+pub fn relay::whatsapp::check_template(&relay::whatsapp::templates::TemplateDraft) -> core::result::Result<(), relay::error::SdkError>
+pub fn relay::whatsapp::check_upload(&str, u64) -> core::result::Result<(), relay::error::SdkError>
+pub fn relay::whatsapp::media_limit(&str) -> core::option::Option<u64>
 pub mod relay::youtube
 pub mod relay::youtube::comment
 pub struct relay::youtube::comment::CommentId(pub alloc::string::String)

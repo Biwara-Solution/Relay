@@ -17,12 +17,14 @@
 //!   `throughput`
 //!
 //! **Not verified live.** The answers are modelled on the documentation and a local fake. What the
-//! documentation does not say, and this client therefore does not guess, is listed in
+//! documentation read does not say, and this client therefore does not guess, is listed in
 //! `docs/design/meta-platforms.md`: the send-side JSON of `currency`, `date_time` and media-header
 //! template parameters (the [`send::TemplateParam::Raw`] escape hatch carries them), the payload of
-//! a quick-reply template button, and the inbound image, audio, video, document, sticker, reaction,
-//! location and contacts shapes (they are returned as [`webhook::InboundKind::Other`] with the raw
-//! JSON).
+//! a quick-reply template button on send, the inbound `contacts` shape (returned as
+//! [`webhook::InboundKind::Other`] with the raw JSON), and the `referral` object of an ad.
+//!
+//! Also here: [`media`] (upload, locate, download up to 1 MiB, delete), [`templates`] (check, create,
+//! list, read, delete) and [`number`] (the sending number's name and quality).
 //!
 //! **Sending is never repeated by the client** (`Phase::Commit`): a second send is a second message.
 //!
@@ -31,8 +33,11 @@
 //! sender's id in the Meta dashboard, **not** the phone number.
 
 pub mod errors;
+pub mod media;
+pub mod number;
 pub mod rules;
 pub mod send;
+pub mod templates;
 pub mod webhook;
 
 use std::fmt;
@@ -41,12 +46,18 @@ use std::sync::Arc;
 use crate::clock::Clock;
 use crate::http::Http;
 
+pub use media::{MediaInfo, check_upload, media_limit};
+pub use number::PhoneNumberInfo;
 pub use rules::{
     BUTTON_TITLE_MAX, CAPTION_MAX_CHARS, INTERACTIVE_BUTTONS_MAX, LIST_ROWS_MAX, TEXT_MAX_CHARS,
 };
 pub use send::{
     InteractiveButton, ListRow, ListSection, MediaRef, MessageContent, OutgoingMessage,
     SentMessage, TemplateComponent, TemplateParam, check_message,
+};
+pub use templates::{
+    TemplateButton, TemplateCategory, TemplateCreated, TemplateDraft, TemplateInfo, TemplatesPage,
+    check_template,
 };
 
 /// The platform name in errors and logs.

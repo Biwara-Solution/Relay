@@ -134,7 +134,7 @@ fn interactive_replies_are_read() {
 }
 
 #[test]
-fn an_unsupported_message_keeps_its_errors_and_an_unread_type_keeps_its_raw_json() {
+fn an_unsupported_message_keeps_its_errors_and_an_untyped_kind_keeps_its_raw_json() {
     let body = wrap(json!({
         "metadata": metadata(),
         "messages": [
@@ -142,7 +142,7 @@ fn an_unsupported_message_keeps_its_errors_and_an_unread_type_keeps_its_raw_json
              "unsupported":{"type":"edit"},
              "errors":[{"code":131051,"title":"Message type unknown","message":"Message type unknown",
                         "error_data":{"details":"Message type is not currently supported"}}]},
-            {"from":"1","id":"w2","timestamp":"2","type":"image","image":{"id":"9","mime_type":"image/jpeg"}}
+            {"from":"1","id":"w2","timestamp":"2","type":"contacts","contacts":[{"name":{"formatted_name":"Barbara"}}]}
         ]
     }));
     let events = parse(&body).expect("parsed");
@@ -165,8 +165,8 @@ fn an_unsupported_message_keeps_its_errors_and_an_unread_type_keeps_its_raw_json
     };
     match &second.kind {
         InboundKind::Other { kind, raw } => {
-            assert_eq!(kind, "image");
-            assert_eq!(raw["image"]["id"], "9");
+            assert_eq!(kind, "contacts");
+            assert_eq!(raw["contacts"][0]["name"]["formatted_name"], "Barbara");
         }
         other => panic!("{other:?}"),
     }
@@ -237,4 +237,133 @@ fn a_batch_of_updates_is_returned_in_order() {
         .map(WebhookEvent::dedupe_key)
         .collect();
     assert_eq!(keys, ["a", "b", "c:read"]);
+}
+
+#[test]
+fn media_messages_a_template_reply_a_reaction_and_a_location_are_typed() {
+    let body = wrap(json!({
+        "metadata": metadata(),
+        "messages": [
+            {"from":"1","id":"i","timestamp":"1","type":"image",
+             "image":{"caption":"Look","mime_type":"image/jpeg","sha256":"h1","id":"9","url":"u"}},
+            {"from":"1","id":"a","timestamp":"2","type":"audio",
+             "audio":{"mime_type":"audio/ogg; codecs=opus","sha256":"h2","id":"8","voice":true}},
+            {"from":"1","id":"v","timestamp":"3","type":"video",
+             "video":{"mime_type":"video/mp4","sha256":"h3","id":"7"}},
+            {"from":"1","id":"d","timestamp":"4","type":"document",
+             "document":{"filename":"o.pdf","mime_type":"application/pdf","sha256":"h4","id":"6","caption":"c"}},
+            {"from":"1","id":"s","timestamp":"5","type":"sticker",
+             "sticker":{"mime_type":"image/webp","sha256":"h5","id":"5","animated":true}},
+            {"from":"1","id":"b","timestamp":"6","type":"button",
+             "context":{"from":"2","id":"wamid.TPL"},"button":{"payload":"STOP","text":"Stop"}},
+            {"from":"1","id":"r","timestamp":"7","type":"reaction",
+             "reaction":{"message_id":"wamid.X","emoji":"😀"}},
+            {"from":"1","id":"r2","timestamp":"8","type":"reaction","reaction":{"message_id":"wamid.X"}},
+            {"from":"1","id":"l","timestamp":"9","type":"location",
+             "location":{"latitude":37.5,"longitude":-122.25,"name":"Cafe","address":"1 Way"}}
+        ]
+    }));
+    let kinds: Vec<InboundKind> = parse(&body)
+        .expect("parsed")
+        .into_iter()
+        .map(|e| match e {
+            WebhookEvent::Message(m) => m.kind,
+            other => panic!("{other:?}"),
+        })
+        .collect();
+    assert_eq!(
+        kinds[0],
+        InboundKind::Image {
+            id: "9".to_string(),
+            mime_type: "image/jpeg".to_string(),
+            sha256: "h1".to_string(),
+            caption: Some("Look".to_string())
+        }
+    );
+    assert!(matches!(&kinds[1], InboundKind::Audio { voice: true, .. }));
+    assert!(matches!(
+        &kinds[2],
+        InboundKind::Video { caption: None, .. }
+    ));
+    assert!(matches!(
+        &kinds[3],
+        InboundKind::Document { filename: Some(f), .. } if f == "o.pdf"
+    ));
+    assert!(matches!(
+        &kinds[4],
+        InboundKind::Sticker { animated: true, .. }
+    ));
+    assert_eq!(
+        kinds[5],
+        InboundKind::TemplateReply {
+            payload: "STOP".to_string(),
+            text: "Stop".to_string()
+        }
+    );
+    assert_eq!(
+        kinds[6],
+        InboundKind::Reaction {
+            message_id: "wamid.X".to_string(),
+            emoji: Some("😀".to_string())
+        }
+    );
+    assert_eq!(
+        kinds[7],
+        InboundKind::Reaction {
+            message_id: "wamid.X".to_string(),
+            emoji: None
+        }
+    );
+    assert_eq!(
+        kinds[8],
+        InboundKind::Location {
+            latitude: 37.5,
+            longitude: -122.25,
+            name: Some("Cafe".to_string()),
+            address: Some("1 Way".to_string())
+        }
+    );
+}
+
+#[test]
+fn template_status_and_quality_notifications_are_read() {
+    let status = serde_json::to_vec(&json!({
+        "object": "whatsapp_business_account",
+        "entry": [{"id": "102290129340398", "time": 1, "changes": [
+            {"field": "message_template_status_update", "value": {
+                "event": "REJECTED", "message_template_id": 1234567890,
+                "message_template_name": "order_confirmation",
+                "message_template_language": "en-US", "reason": "INVALID_FORMAT",
+                "message_template_category": "UTILITY"}},
+            {"field": "message_template_status_update", "value": {
+                "event": "APPROVED", "message_template_id": 55,
+                "message_template_name": "ok", "message_template_language": "id", "reason": "NONE"}},
+            {"field": "message_template_quality_update", "value": {
+                "previous_quality_score": "GREEN", "new_quality_score": "YELLOW",
+                "message_template_id": 55, "message_template_name": "ok",
+                "message_template_language": "id"}},
+            {"field": "phone_number_quality_update", "value": {"event": "THROUGHPUT_UPGRADE"}}
+        ]}]
+    }))
+    .unwrap();
+    let events = parse(&status).expect("parsed");
+    assert_eq!(events.len(), 3);
+    let WebhookEvent::TemplateStatus(first) = &events[0] else {
+        panic!("{events:?}")
+    };
+    assert_eq!(first.event, "REJECTED");
+    assert_eq!(first.template_id, "1234567890");
+    assert_eq!(first.reason.as_deref(), Some("INVALID_FORMAT"));
+    assert_eq!(first.category.as_deref(), Some("UTILITY"));
+    let WebhookEvent::TemplateStatus(second) = &events[1] else {
+        panic!()
+    };
+    assert_eq!(second.reason, None);
+    let WebhookEvent::TemplateQuality(quality) = &events[2] else {
+        panic!()
+    };
+    assert_eq!(quality.previous_quality, "GREEN");
+    assert_eq!(quality.new_quality, "YELLOW");
+    assert_eq!(events[0].dedupe_key(), "template:1234567890:REJECTED");
+    assert_eq!(events[2].dedupe_key(), "template:55:quality:YELLOW");
 }

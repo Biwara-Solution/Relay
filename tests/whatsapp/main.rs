@@ -8,7 +8,9 @@
 mod support;
 
 mod errors;
+mod media;
 mod send;
+mod templates;
 mod webhook;
 
 use std::sync::Arc;
@@ -47,6 +49,10 @@ pub async fn mount(server: &MockServer, verb: &str, at: &str, response: Response
         .respond_with(response)
         .mount(server)
         .await;
+}
+
+pub async fn requests(server: &MockServer) -> Vec<wiremock::Request> {
+    server.received_requests().await.expect("recorded")
 }
 
 /// The JSON bodies of the requests the fake received, in order.
