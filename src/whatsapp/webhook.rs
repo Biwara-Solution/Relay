@@ -192,6 +192,8 @@ pub enum WebhookEvent {
 pub struct TemplateStatusUpdate {
     /// The WhatsApp Business Account id (`entry.id`).
     pub account_id: String,
+    /// Unix seconds (`entry.time`): a template can return to a status it had before.
+    pub timestamp: i64,
     /// `APPROVED`, `REJECTED`, `PENDING`, `PAUSED`, `DISABLED`, `FLAGGED`, `IN_APPEAL`, ...
     pub event: String,
     pub template_id: String,
@@ -206,6 +208,8 @@ pub struct TemplateStatusUpdate {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TemplateQualityUpdate {
     pub account_id: String,
+    /// Unix seconds (`entry.time`).
+    pub timestamp: i64,
     pub template_id: String,
     pub template_name: String,
     pub language: String,
@@ -219,9 +223,14 @@ impl WebhookEvent {
     pub fn dedupe_key(&self) -> String {
         match self {
             WebhookEvent::Message(m) => m.id.clone(),
-            WebhookEvent::TemplateStatus(t) => format!("template:{}:{}", t.template_id, t.event),
+            WebhookEvent::TemplateStatus(t) => {
+                format!("template:{}:{}:{}", t.template_id, t.event, t.timestamp)
+            }
             WebhookEvent::TemplateQuality(t) => {
-                format!("template:{}:quality:{}", t.template_id, t.new_quality)
+                format!(
+                    "template:{}:quality:{}:{}",
+                    t.template_id, t.new_quality, t.timestamp
+                )
             }
             WebhookEvent::Status(s) => format!(
                 "{}:{}",
@@ -430,6 +439,7 @@ pub fn parse(body: &[u8]) -> Result<Vec<WebhookEvent>, SdkError> {
                     if let Some(template_id) = text(value, "message_template_id") {
                         events.push(WebhookEvent::TemplateStatus(TemplateStatusUpdate {
                             account_id: account_id.clone(),
+                            timestamp: seconds(entry, "time"),
                             event: text(value, "event").unwrap_or_default(),
                             template_id,
                             template_name: text(value, "message_template_name").unwrap_or_default(),
@@ -444,6 +454,7 @@ pub fn parse(body: &[u8]) -> Result<Vec<WebhookEvent>, SdkError> {
                     if let Some(template_id) = text(value, "message_template_id") {
                         events.push(WebhookEvent::TemplateQuality(TemplateQualityUpdate {
                             account_id: account_id.clone(),
+                            timestamp: seconds(entry, "time"),
                             template_id,
                             template_name: text(value, "message_template_name").unwrap_or_default(),
                             language: text(value, "message_template_language").unwrap_or_default(),

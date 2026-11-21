@@ -37,12 +37,12 @@ pub const TEMPLATE_HEADER_MAX: usize = 60;
 /// The longest button text.
 pub const TEMPLATE_BUTTON_TEXT_MAX: usize = 25;
 
-/// What a template is for (it decides the price and the review).
+/// What a template is for (it decides the price and the review). Authentication templates are not
+/// offered: Meta generates their body and they need a one-time-password button.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TemplateCategory {
     Utility,
     Marketing,
-    Authentication,
 }
 
 impl TemplateCategory {
@@ -50,7 +50,6 @@ impl TemplateCategory {
         match self {
             TemplateCategory::Utility => "UTILITY",
             TemplateCategory::Marketing => "MARKETING",
-            TemplateCategory::Authentication => "AUTHENTICATION",
         }
     }
 }
@@ -108,7 +107,15 @@ fn variables(text: &str) -> Result<usize, SdkError> {
                 "a {{ in the text has no closing }}",
             ));
         };
-        let index: usize = after[..end].trim().parse().map_err(|_| {
+        let inner = &after[..end];
+        if inner.is_empty() || inner.starts_with('0') || !inner.chars().all(|c| c.is_ascii_digit())
+        {
+            return Err(refuse(
+                "variable_not_positional",
+                "variables are positional: {{1}}, {{2}}, ... with no space",
+            ));
+        }
+        let index: usize = inner.parse().map_err(|_| {
             refuse(
                 "variable_not_positional",
                 "variables are positional: {{1}}, {{2}}, ...",
@@ -203,6 +210,21 @@ pub fn check_template(draft: &TemplateDraft) -> Result<(), SdkError> {
         return Err(refuse(
             "template_buttons_kind",
             "at most 2 URL buttons and 1 phone button",
+        ));
+    }
+    let quick: Vec<usize> = draft
+        .buttons
+        .iter()
+        .enumerate()
+        .filter(|(_, b)| matches!(b, TemplateButton::QuickReply { .. }))
+        .map(|(i, _)| i)
+        .collect();
+    if let (Some(first), Some(last)) = (quick.first(), quick.last())
+        && last - first + 1 != quick.len()
+    {
+        return Err(refuse(
+            "template_buttons_order",
+            "quick-reply buttons must be grouped together, before or after the other buttons",
         ));
     }
     for button in &draft.buttons {

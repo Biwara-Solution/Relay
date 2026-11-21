@@ -87,7 +87,7 @@ pub fn check_media(category: MediaCategory, mime: &str, size: u64) -> Result<(),
 }
 
 fn multipart(fields: &[(&str, &str)], file_name: &str, bytes: &[u8]) -> (Vec<u8>, String) {
-    let boundary = format!("relay-{:016x}", bytes.len() as u64 ^ 0x9e37_79b9_7f4a_7c15);
+    let boundary = crate::meta::multipart_boundary(bytes);
     let mut body = Vec::with_capacity(bytes.len() + 512);
     for (name, value) in fields {
         body.extend_from_slice(

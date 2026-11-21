@@ -359,3 +359,17 @@ Findings that shaped the client:
 - A `200` can carry an `errors` array for a partial failure; the calls read the `data` they need.
 
 Not verified: the refresh-token rotation (the answer's token is stored, else the old one is kept), the exact `expires_in`, the token-exchange body and the Basic header format (standard assumed), a user-token revoke endpoint, error texts for a duplicate post, a post that is too long and an expired token (none is matched by text), how links and emoji count against the 280 characters (a link is estimated at 23), the Premium length limit (`long_text` leaves it to X), v1.1 media upload, and every live answer. Live check needs a developer app with OAuth 2.0 and the `offline.access` and `media.write` scopes, credits on the account, and the user types the token and the client secret.
+
+### 12.2 Independent review of the WhatsApp client (2026-11-21)
+
+A fresh reviewer (no access to the reasoning) read `src/whatsapp/` and found, and these are fixed:
+
+- **A credential could be sent to a non-Meta host.** The media-URL check was a text prefix test on the API origin and a hand-made host split, so `https://graph.facebook.com.evil.example/` and a `\@` URL passed and `download_media` would have sent the bearer token there. The same flaw was in the Reel upload-URL check of the Facebook client. Both now use `meta::is_meta_url`, which parses the URL, rejects user info, requires https on 443 and a dot-boundary suffix, and trusts a local fake only by its exact origin.
+- Meta serves WhatsApp media from `lookaside.fbsbx.com` (from memory, to be confirmed by one live `media_info` answer); `fbsbx.com` is now on the list.
+- `download_media` accepted a `3xx` (redirects are never followed) as a file and ignored the `sha256` Meta gives. It now needs a `2xx` and checks the hash.
+- Error `131064` (template-violation limit, do not retry) was classified as rate limited; it is a refusal.
+- `TemplateCategory::Authentication` is removed: Meta generates an authentication template's body and needs a one-time-password button, which the client cannot build.
+- Template webhook dedupe keys now include the notification time, so a template that goes `APPROVED`, `PAUSED`, `APPROVED` is not collapsed.
+- Template variables must be exactly `{{1}}` (no spaces, signs or leading zeros), quick-reply buttons must be grouped, reply-button ids must be unique, and the multipart boundary is random and absent from the content.
+
+Not changed: a URL button with an example but no variable is not refused (the reviewer's rule came from memory), `hub.challenge` must be answered as `text/plain` by the HTTP caller, and the BSUID field names (`from_user_id`, `user_id`, `recipient_user_id`) rest on the documentation pages read.

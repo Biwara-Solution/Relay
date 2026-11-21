@@ -464,18 +464,9 @@ impl Facebook {
         Ok(PublishedReel { video_id })
     }
 
-    /// True for an https URL on a Meta upload host (or, for a local fake, under the API origin).
+    /// True for an https URL on a Meta upload host, or exactly the API origin (a local fake).
     fn upload_url_ok(&self, url: &str) -> bool {
-        if url.starts_with(self.endpoints.api_base.trim_end_matches('/')) {
-            return true;
-        }
-        let Some(rest) = url.strip_prefix("https://") else {
-            return false;
-        };
-        let host = rest.split(['/', '?', '#']).next().unwrap_or("");
-        let host = host.split('@').next_back().unwrap_or("");
-        let host = host.split(':').next().unwrap_or("");
-        host == "facebook.com" || host.ends_with(".facebook.com")
+        crate::meta::is_meta_url(url, &self.endpoints.api_base, &["facebook.com"])
     }
 
     async fn wait_reel_published(

@@ -364,6 +364,25 @@ fn template_status_and_quality_notifications_are_read() {
     };
     assert_eq!(quality.previous_quality, "GREEN");
     assert_eq!(quality.new_quality, "YELLOW");
-    assert_eq!(events[0].dedupe_key(), "template:1234567890:REJECTED");
-    assert_eq!(events[2].dedupe_key(), "template:55:quality:YELLOW");
+    assert_eq!(events[0].dedupe_key(), "template:1234567890:REJECTED:1");
+    assert_eq!(events[2].dedupe_key(), "template:55:quality:YELLOW:1");
+}
+
+#[test]
+fn a_template_that_returns_to_a_status_gets_a_new_dedupe_key() {
+    let at = |time: i64| {
+        serde_json::to_vec(&json!({
+            "object": "whatsapp_business_account",
+            "entry": [{"id": "1", "time": time, "changes": [
+                {"field": "message_template_status_update", "value": {
+                    "event": "APPROVED", "message_template_id": 7,
+                    "message_template_name": "t", "message_template_language": "en"}}
+            ]}]
+        }))
+        .unwrap()
+    };
+    let key = |time: i64| parse(&at(time)).expect("parsed")[0].dedupe_key();
+    assert_ne!(key(100), key(200));
+    // The same notification delivered again is still the same event.
+    assert_eq!(key(100), key(100));
 }

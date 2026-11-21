@@ -445,3 +445,28 @@ async fn a_mark_read_answer_without_success_is_malformed() {
         .expect_err("malformed");
     assert_eq!(error.code, "read_not_confirmed");
 }
+
+#[test]
+fn reply_button_ids_must_be_unique_too() {
+    let message = OutgoingMessage::new(
+        "1",
+        MessageContent::Buttons {
+            body: "b".to_string(),
+            footer: None,
+            buttons: vec![
+                InteractiveButton {
+                    id: "same".to_string(),
+                    title: "One".to_string(),
+                },
+                InteractiveButton {
+                    id: "same".to_string(),
+                    title: "Two".to_string(),
+                },
+            ],
+        },
+    );
+    assert_eq!(
+        check_message(&message).unwrap_err().code,
+        "button_id_duplicate"
+    );
+}

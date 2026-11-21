@@ -203,3 +203,113 @@ async fn the_number_info_is_read() {
     assert!(info.quality_is_red());
     assert_eq!(info.name_status, "APPROVED");
 }
+
+fn production_client() -> relay::whatsapp::WhatsApp {
+    relay::whatsapp::WhatsApp::new(
+        crate::support::fast_http(),
+        relay::whatsapp::WhatsAppEndpoints::production(),
+        std::sync::Arc::new(relay::clock::SystemClock),
+    )
+}
+
+#[tokio::test]
+async fn a_url_that_only_looks_like_a_meta_host_never_gets_the_token() {
+    let whatsapp = production_client();
+    for url in [
+        "https://graph.facebook.com.evil.example/x",
+        "https://graph.facebook.com@evil.example/x",
+        "https://evil.example\\@whatsapp.net/x",
+        "https://evilfacebook.com/x",
+        "http://lookaside.fbsbx.com/x",
+    ] {
+        let info = MediaInfo {
+            id: "1".to_string(),
+            url: url.to_string(),
+            mime_type: "image/jpeg".to_string(),
+            sha256: String::new(),
+            file_size: None,
+        };
+        let error = whatsapp
+            .download_media(&token(), &info)
+            .await
+            .expect_err("refused");
+        assert_eq!(error.class, ErrorClass::RuleRefused, "{url}");
+        assert!(!error.connect_failed, "{url}");
+    }
+}
+
+#[tokio::test]
+async fn a_redirect_is_not_a_download_and_the_hash_is_checked() {
+    use sha2::Digest;
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "GET",
+        "/file/r",
+        wiremock::ResponseTemplate::new(302),
+    )
+    .await;
+    mount(
+        &server,
+        "GET",
+        "/file/ok",
+        wiremock::ResponseTemplate::new(200).set_body_bytes(b"BYTES".to_vec()),
+    )
+    .await;
+    let whatsapp = client(&server);
+    let info = |path: &str, sha: String| MediaInfo {
+        id: "1".to_string(),
+        url: format!("{}{path}", server.uri()),
+        mime_type: "image/jpeg".to_string(),
+        sha256: sha,
+        file_size: None,
+    };
+    let error = whatsapp
+        .download_media(&token(), &info("/file/r", String::new()))
+        .await
+        .expect_err("redirect");
+    assert_eq!(error.code, "http_302");
+    let good = hex::encode(sha2::Sha256::digest(b"BYTES"));
+    assert_eq!(
+        whatsapp
+            .download_media(&token(), &info("/file/ok", good.to_uppercase()))
+            .await
+            .expect("bytes"),
+        b"BYTES"
+    );
+    let error = whatsapp
+        .download_media(&token(), &info("/file/ok", "00".repeat(32)))
+        .await
+        .expect_err("mismatch");
+    assert_eq!(error.code, "media_hash_mismatch");
+}
+
+#[tokio::test]
+async fn the_multipart_boundary_differs_between_uploads() {
+    let server = MockServer::start().await;
+    mount(
+        &server,
+        "POST",
+        &format!("/v27.0/{SENDER}/media"),
+        json(200, json!({"id": "1"})),
+    )
+    .await;
+    let whatsapp = client(&server);
+    for _ in 0..2 {
+        whatsapp
+            .upload_media(&token(), SENDER, "a.jpg", "image/jpeg", b"SAME")
+            .await
+            .expect("uploaded");
+    }
+    let sent = requests(&server).await;
+    let boundary = |i: usize| {
+        sent[i]
+            .headers
+            .get("content-type")
+            .unwrap()
+            .to_str()
+            .unwrap()
+            .to_string()
+    };
+    assert_ne!(boundary(0), boundary(1));
+}

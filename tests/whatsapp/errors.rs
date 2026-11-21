@@ -37,7 +37,7 @@ async fn a_dead_token_is_auth_expired() {
 
 #[tokio::test]
 async fn a_limit_is_rate_limited() {
-    for code in [130_429, 131_056, 131_064, 80_007] {
+    for code in [130_429, 131_056, 80_007] {
         assert_eq!(
             failure(400, code).await.class,
             ErrorClass::RateLimited,
@@ -50,7 +50,7 @@ async fn a_limit_is_rate_limited() {
 async fn the_documented_refusals_are_not_retried() {
     for code in [
         131_047, 131_026, 131_050, 131_009, 131_008, 132_001, 132_000, 132_015, 131_042, 368, 10,
-        131_049,
+        131_049, 131_064,
     ] {
         assert_eq!(
             failure(400, code).await.class,

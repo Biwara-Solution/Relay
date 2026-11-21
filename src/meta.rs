@@ -60,6 +60,51 @@ impl Default for PublishWait {
     }
 }
 
+/// True when `candidate` may be sent a credential: it is exactly the `own_origin` (scheme, host and
+/// port, which is how a local fake is trusted), or an `https` URL on port 443 with no user info
+/// whose host is one of `suffixes` or a subdomain of one (a dot boundary: `evilfacebook.com` and
+/// `facebook.com.evil.example` are not). The URL is parsed, not matched as text, so `\` and `@`
+/// tricks name the host the request really goes to.
+pub(crate) fn is_meta_url(candidate: &str, own_origin: &str, suffixes: &[&str]) -> bool {
+    let Ok(url) = url::Url::parse(candidate) else {
+        return false;
+    };
+    if !url.username().is_empty() || url.password().is_some() {
+        return false;
+    }
+    if let Ok(own) = url::Url::parse(own_origin)
+        && url.scheme() == own.scheme()
+        && url.host_str() == own.host_str()
+        && url.port_or_known_default() == own.port_or_known_default()
+    {
+        return true;
+    }
+    if url.scheme() != "https" || url.port_or_known_default() != Some(443) {
+        return false;
+    }
+    let Some(url::Host::Domain(domain)) = url.host() else {
+        return false;
+    };
+    suffixes
+        .iter()
+        .any(|s| domain == *s || domain.ends_with(&format!(".{s}")))
+}
+
+/// A multipart boundary that is random and does not occur in `content`.
+pub(crate) fn multipart_boundary(content: &[u8]) -> String {
+    loop {
+        let boundary = format!(
+            "relay-{:016x}{:016x}",
+            rand::random::<u64>(),
+            rand::random::<u64>()
+        );
+        let needle = boundary.as_bytes();
+        if !content.windows(needle.len()).any(|w| w == needle) {
+            return boundary;
+        }
+    }
+}
+
 /// The codes of an expired or revoked credential.
 const AUTH_EXPIRED_CODES: [i64; 2] = [190, 102];
 
@@ -128,6 +173,58 @@ pub fn graph_error(status: u16, body: &[u8]) -> ApiError {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    const META: [&str; 3] = ["facebook.com", "fbsbx.com", "whatsapp.net"];
+
+    #[test]
+    fn a_credential_goes_only_to_the_own_origin_or_a_real_meta_host() {
+        let own = "https://graph.facebook.com";
+        for ok in [
+            "https://graph.facebook.com/v27.0/1",
+            "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=1",
+            "https://mmg.whatsapp.net/x",
+            "https://facebook.com/x",
+        ] {
+            assert!(is_meta_url(ok, own, &META), "{ok}");
+        }
+        for bad in [
+            "https://graph.facebook.com.evil.example/x",
+            "https://graph.facebook.com@evil.example/x",
+            "https://evil.example\\@whatsapp.net/x",
+            "https://whatsapp.net@evil.example/x",
+            "https://evilfacebook.com/x",
+            "https://lookaside.fbsbx.com.evil.example/x",
+            "http://lookaside.fbsbx.com/x",
+            "https://lookaside.fbsbx.com:8443/x",
+            "https://[::1]/x",
+            "https://127.0.0.1/x",
+            "not a url",
+            "",
+        ] {
+            assert!(!is_meta_url(bad, own, &META), "{bad}");
+        }
+    }
+
+    #[test]
+    fn a_local_fake_is_trusted_only_by_its_exact_origin() {
+        let own = "http://127.0.0.1:4010";
+        assert!(is_meta_url("http://127.0.0.1:4010/file/1", own, &META));
+        assert!(!is_meta_url("http://127.0.0.1:40100/file/1", own, &META));
+        assert!(!is_meta_url("http://127.0.0.1:4011/file/1", own, &META));
+        assert!(!is_meta_url(
+            "http://127.0.0.1:4010@evil.example/",
+            own,
+            &META
+        ));
+    }
+
+    #[test]
+    fn a_multipart_boundary_is_random_and_absent_from_the_content() {
+        let a = multipart_boundary(b"abc");
+        let b = multipart_boundary(b"abc");
+        assert_ne!(a, b);
+        assert!(a.starts_with("relay-"));
+    }
 
     fn read(status: u16, body: &str) -> ApiError {
         graph_error(status, body.as_bytes())

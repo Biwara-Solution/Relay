@@ -17,6 +17,7 @@
 
 use reqwest::Method;
 use serde_json::Value;
+use sha2::Digest;
 
 use super::send::numeric_id;
 use super::{PLATFORM, WhatsApp, errors};
@@ -97,14 +98,7 @@ fn clean(value: &str) -> String {
 
 /// A `multipart/form-data` body and its boundary.
 fn multipart(mime: &str, filename: &str, bytes: &[u8]) -> (Vec<u8>, String) {
-    let boundary = format!("relay-{:016x}", {
-        // Not secret and not random: a boundary only has to be absent from the content.
-        let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-        for b in bytes.iter().take(4096) {
-            h = (h ^ u64::from(*b)).wrapping_mul(0x0100_0000_01b3);
-        }
-        h ^ (bytes.len() as u64)
-    });
+    let boundary = crate::meta::multipart_boundary(bytes);
     let mut body = Vec::with_capacity(bytes.len() + 512);
     let field = |body: &mut Vec<u8>, name: &str, value: &str| {
         body.extend_from_slice(
@@ -216,26 +210,21 @@ impl WhatsApp {
         })
     }
 
-    /// True for an https URL on a Meta host (or, for a local fake, under the API origin).
+    /// True for an https URL on a Meta host (`lookaside.fbsbx.com` is where Meta serves WhatsApp
+    /// media), or exactly the API origin (a local fake).
     fn media_url_ok(&self, url: &str) -> bool {
-        if url.starts_with(self.endpoints.api_base.trim_end_matches('/')) {
-            return true;
-        }
-        let Some(rest) = url.strip_prefix("https://") else {
-            return false;
-        };
-        let host = rest.split(['/', '?', '#']).next().unwrap_or("");
-        let host = host.split('@').next_back().unwrap_or("");
-        let host = host.split(':').next().unwrap_or("");
-        [
-            "facebook.com",
-            "fbcdn.net",
-            "whatsapp.net",
-            "whatsapp.com",
-            "fb.com",
-        ]
-        .iter()
-        .any(|suffix| host == *suffix || host.ends_with(&format!(".{suffix}")))
+        crate::meta::is_meta_url(
+            url,
+            &self.endpoints.api_base,
+            &[
+                "facebook.com",
+                "fbcdn.net",
+                "fbsbx.com",
+                "whatsapp.net",
+                "whatsapp.com",
+                "fb.com",
+            ],
+        )
     }
 
     /// Downloads a media whose URL [`WhatsApp::media_info`] gave (at most 1 MiB: see the module
@@ -263,6 +252,19 @@ impl WhatsApp {
             .bearer(access)
             .send(errors::read_error)
             .await?;
+        // Redirects are never followed, so a 3xx is not a file.
+        if !(200..300).contains(&answer.status) {
+            return Err(answer.unexpected());
+        }
+        if !info.sha256.is_empty() {
+            let digest = hex::encode(sha2::Sha256::digest(&answer.body));
+            if !digest.eq_ignore_ascii_case(info.sha256.trim()) {
+                return Err(answer.malformed(
+                    "media_hash_mismatch",
+                    "the downloaded file does not match the hash Meta gave",
+                ));
+            }
+        }
         Ok(answer.body.to_vec())
     }
 

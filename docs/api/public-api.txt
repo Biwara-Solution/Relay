@@ -11976,7 +11976,6 @@ impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::Temp
 impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateButton
 pub type relay::whatsapp::templates::TemplateButton::Output = T
 pub enum relay::whatsapp::templates::TemplateCategory
-pub relay::whatsapp::templates::TemplateCategory::Authentication
 pub relay::whatsapp::templates::TemplateCategory::Marketing
 pub relay::whatsapp::templates::TemplateCategory::Utility
 impl core::clone::Clone for relay::whatsapp::templates::TemplateCategory
@@ -12554,6 +12553,7 @@ pub relay::whatsapp::webhook::TemplateQualityUpdate::new_quality: alloc::string:
 pub relay::whatsapp::webhook::TemplateQualityUpdate::previous_quality: alloc::string::String
 pub relay::whatsapp::webhook::TemplateQualityUpdate::template_id: alloc::string::String
 pub relay::whatsapp::webhook::TemplateQualityUpdate::template_name: alloc::string::String
+pub relay::whatsapp::webhook::TemplateQualityUpdate::timestamp: i64
 impl core::clone::Clone for relay::whatsapp::webhook::TemplateQualityUpdate
 pub fn relay::whatsapp::webhook::TemplateQualityUpdate::clone(&self) -> relay::whatsapp::webhook::TemplateQualityUpdate
 impl core::cmp::Eq for relay::whatsapp::webhook::TemplateQualityUpdate
@@ -12607,6 +12607,7 @@ pub relay::whatsapp::webhook::TemplateStatusUpdate::language: alloc::string::Str
 pub relay::whatsapp::webhook::TemplateStatusUpdate::reason: core::option::Option<alloc::string::String>
 pub relay::whatsapp::webhook::TemplateStatusUpdate::template_id: alloc::string::String
 pub relay::whatsapp::webhook::TemplateStatusUpdate::template_name: alloc::string::String
+pub relay::whatsapp::webhook::TemplateStatusUpdate::timestamp: i64
 impl core::clone::Clone for relay::whatsapp::webhook::TemplateStatusUpdate
 pub fn relay::whatsapp::webhook::TemplateStatusUpdate::clone(&self) -> relay::whatsapp::webhook::TemplateStatusUpdate
 impl core::cmp::Eq for relay::whatsapp::webhook::TemplateStatusUpdate
@@ -12892,7 +12893,6 @@ impl<T> tracing::instrument::WithSubscriber for relay::whatsapp::templates::Temp
 impl<T> typenum::type_operators::Same for relay::whatsapp::templates::TemplateButton
 pub type relay::whatsapp::templates::TemplateButton::Output = T
 pub enum relay::whatsapp::TemplateCategory
-pub relay::whatsapp::TemplateCategory::Authentication
 pub relay::whatsapp::TemplateCategory::Marketing
 pub relay::whatsapp::TemplateCategory::Utility
 impl core::clone::Clone for relay::whatsapp::templates::TemplateCategory

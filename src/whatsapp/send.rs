@@ -515,6 +515,7 @@ pub fn check_message(message: &OutgoingMessage) -> Result<(), SdkError> {
                 ));
             }
             let mut titles = std::collections::BTreeSet::new();
+            let mut ids = std::collections::BTreeSet::new();
             for b in buttons {
                 if b.id.is_empty() || b.id.chars().count() > BUTTON_ID_MAX {
                     return Err(refuse("button_id", "a button id is 1 to 256 characters"));
@@ -524,6 +525,9 @@ pub fn check_message(message: &OutgoingMessage) -> Result<(), SdkError> {
                         "button_title",
                         "a button title is 1 to 20 characters",
                     ));
+                }
+                if !ids.insert(b.id.as_str()) {
+                    return Err(refuse("button_id_duplicate", "button ids must be unique"));
                 }
                 if !titles.insert(b.title.as_str()) {
                     return Err(refuse(

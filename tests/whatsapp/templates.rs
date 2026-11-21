@@ -255,3 +255,32 @@ async fn one_template_is_read_and_deleted_by_name_and_id() {
         "template_name_invalid"
     );
 }
+
+#[test]
+fn variables_are_strict_and_quick_replies_must_be_grouped() {
+    let code = |d: &TemplateDraft| check_template(d).unwrap_err().code;
+    for body in ["Hi {{ 1 }}", "Hi {{01}}", "Hi {{+1}}", "Hi {{}}"] {
+        let mut d = draft();
+        d.body = body.to_string();
+        d.body_examples = vec!["a".to_string()];
+        assert_eq!(code(&d), "variable_not_positional", "{body}");
+    }
+    let quick = |t: &str| TemplateButton::QuickReply {
+        text: t.to_string(),
+    };
+    let url = TemplateButton::Url {
+        text: "Open".to_string(),
+        url: "https://example.com".to_string(),
+        example: None,
+    };
+    let mut d = draft();
+    d.buttons = vec![quick("a"), url.clone(), quick("b")];
+    assert_eq!(code(&d), "template_buttons_order");
+    for ok in [
+        vec![quick("a"), quick("b"), url.clone()],
+        vec![url.clone(), quick("a"), quick("b")],
+    ] {
+        d.buttons = ok;
+        assert!(check_template(&d).is_ok());
+    }
+}
