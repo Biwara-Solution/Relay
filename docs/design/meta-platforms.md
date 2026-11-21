@@ -294,3 +294,25 @@ has been read. `instagram_manage_contents` (delete posts) exists for the Faceboo
 ### 11.2 Unified login variant (2026-11-20)
 
 Meta states that the Instagram Login setup is not available for newer apps; the app can only use Unified login (Facebook Login for Business, a system-user token that never expires, `instagram_*` scopes, graph.facebook.com). The client gained `InstagramEndpoints::unified()`, `UNIFIED_SCOPES`, `discover_account` and `connected_accounts`; the container, status, publish, read and insights calls are unchanged. There is no code exchange or refresh for it: the system-user token is generated in the dashboard. Not verified live: whether the insights metrics, `content_publishing_limit` and the error subcodes answer the same on the Facebook host.
+
+## 12. WhatsApp: built, not checked live (2026-11-21)
+
+`src/whatsapp/` (`mod.rs`, `send.rs`, `webhook.rs`, `errors.rs`, `rules.rs`), 25 tests against a local fake. Scope as decided in section 7: send, template send, mark read, webhook handshake, signature and parse, error classes. Embedded Signup, template creation and listing, media upload and number management are left for later.
+
+Read on 21 Nov 2026: the send pages for every message type, mark-as-read and typing indicator, contextual replies, the webhook overview, create-endpoint and the `messages`, `text`, `interactive`, `unsupported` and `status` references, the error-code table, the throughput and messaging-limit pages and the template overview and components.
+
+Findings that changed the plan:
+
+- The error table has no HTTP status column and says to build on `code`; `error_subcode` is no longer returned. Transient codes (`131016`, `131057`, `133004`) come as a plain `400`, so the class is corrected after the call (`errors::retag`). `131000` (unknown) while sending is an unknown outcome.
+- The webhook may omit the phone number: a user with a username has only a business-scoped id (`from_user_id`, `recipient_user_id`), so both are carried.
+- The first business-initiated tier is 250 unique users per 24 hours, then 2,000 (the page lists no 1K tier). Throughput is 80 messages per second per number, up to 1,000 on automatic upgrade; the pair limit figure was not found (code `131056`).
+- A `marketing` template can be held back with `131049`; from February 2027 the page says `131066` replaces it for some cases (not classified yet).
+
+Not verified, left as raw JSON or unclassified on purpose:
+
+- Send-side shapes of `currency`, `date_time` and header media template parameters, and the payload of a quick-reply template button: `TemplateParam::Raw` carries them.
+- Inbound `image`, `audio`, `video`, `document`, `sticker`, `button`, `reaction`, `location` and `contacts` shapes (`InboundKind::Other` keeps the raw message), and the `message_template_status_update` webhook.
+- Whether the signature is over the raw bytes (assumed) and whether a send answers differently for a number not yet on WhatsApp.
+- Error `131030` and the pair-limit rate.
+
+Live check needs a WhatsApp Business Account with a test number from the Meta dashboard (the "API setup" page gives a free test number and a 24-hour token), a recipient number added to the allowed list, and the user types the token. It is not set up: the Meta account is currently restricted (section 11.2).

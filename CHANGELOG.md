@@ -5,6 +5,8 @@ in place; each one is listed here. Nothing is released or tagged yet.
 
 ## Added since the first live round (2026-11-20)
 
+- `whatsapp`: a WhatsApp Business Platform (Cloud API) client, messaging rather than publishing. `WhatsApp::send` (text, template with body, header and button parameters, image, video, document, audio or voice note, sticker, location, reaction, reply buttons, list; a media link or an id; a reply context), checked against the documented limits before any request (`check_message`) and never repeated; `mark_read` with the typing indicator; `whatsapp::webhook` (the handshake and signature of `meta::webhook`, and `parse` of a notification into inbound messages and delivery statuses with `dedupe_key`); the Cloud API error table (`whatsapp::errors`). Not verified live; inbound media, reaction, location and contacts payloads and the send shapes of currency, date_time and media-header template parameters are not in the documentation read and are passed through as raw JSON.
+
 - `instagram`: Unified login (the only model a newer Meta app can use): `InstagramEndpoints::unified()` (graph.facebook.com), `UNIFIED_SCOPES`, `discover_account` (profile by Instagram user id) and `connected_accounts` (accounts reached through the Pages of the token). Publishing, reading and the numbers are the same calls. Not verified live.
 
 - `threads`: a Threads client. OAuth with the two-step code exchange (a one-hour token traded for a

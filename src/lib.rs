@@ -41,6 +41,7 @@ pub mod secret;
 pub mod threads;
 pub mod tiktok;
 pub mod token;
+pub mod whatsapp;
 pub mod youtube;
 
 pub use clock::{Clock, SystemClock};

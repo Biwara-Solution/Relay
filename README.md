@@ -16,7 +16,7 @@ and Relay returns typed results and `relay::SdkError`s that say what a failure p
 
 | Module | What it does |
 |---|---|
-| `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules (Threads and Instagram take media by public URL; WhatsApp is designed in `docs/design/meta-platforms.md`) |
+| `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram`, `whatsapp` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules (Threads and Instagram take media by public URL; WhatsApp is messaging: send, mark read, webhook parse; built, not live-checked, see `docs/design/meta-platforms.md`) |
 | `oauth`, `token` | PKCE sign-in, token refresh with a store you provide |
 | `http` | one HTTP core: retries, redaction of secrets, a stable user agent (`relay/<version>`) |
 | `error` | error classes with a `Phase` and a `Hint`, so a retry never double-posts |
