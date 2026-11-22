@@ -3424,6 +3424,10 @@ pub relay::imaging::Prepared::quality: core::option::Option<u8>
 pub relay::imaging::Prepared::sent_sha256: alloc::string::String
 pub relay::imaging::Prepared::source_sha256: alloc::string::String
 pub relay::imaging::Prepared::width: u32
+impl relay::imaging::Prepared
+pub fn relay::imaging::Prepared::measured(&'static str, u64, u32, u32, alloc::string::String) -> relay::imaging::Prepared
+pub fn relay::imaging::Prepared::with_conversion(self, core::option::Option<bytes::bytes::Bytes>, alloc::string::String, core::option::Option<u8>) -> relay::imaging::Prepared
+pub fn relay::imaging::Prepared::with_metadata(self, bool) -> relay::imaging::Prepared
 impl core::clone::Clone for relay::imaging::Prepared
 pub fn relay::imaging::Prepared::clone(&self) -> relay::imaging::Prepared
 impl core::cmp::Eq for relay::imaging::Prepared

@@ -95,6 +95,54 @@ pub struct Prepared {
     pub carries_metadata: bool,
 }
 
+impl Prepared {
+    /// A file that was **measured** and is sent as it is: nothing converted, no bytes kept, the sent
+    /// hash is the source hash and no metadata is claimed. For a service that streams a file once
+    /// while it hashes and measures it (it cannot call the passthrough that reads a whole buffer),
+    /// and for a test double.
+    pub fn measured(
+        mime: &'static str,
+        byte_size: u64,
+        width: u32,
+        height: u32,
+        sha256: String,
+    ) -> Prepared {
+        Prepared {
+            bytes: None,
+            mime,
+            byte_size,
+            width,
+            height,
+            source_sha256: sha256.clone(),
+            sent_sha256: sha256,
+            converted: false,
+            quality: None,
+            carries_metadata: false,
+        }
+    }
+
+    /// The same file as a conversion: `bytes` is what is sent (`None` when only hashed), with its
+    /// hash and the quality it was encoded at.
+    pub fn with_conversion(
+        mut self,
+        bytes: Option<bytes::Bytes>,
+        sent_sha256: String,
+        quality: Option<u8>,
+    ) -> Prepared {
+        self.bytes = bytes;
+        self.sent_sha256 = sent_sha256;
+        self.quality = quality;
+        self.converted = true;
+        self
+    }
+
+    /// Says whether the sent bytes carry EXIF, XMP, Photoshop or PNG text metadata.
+    pub fn with_metadata(mut self, carries_metadata: bool) -> Prepared {
+        self.carries_metadata = carries_metadata;
+        self
+    }
+}
+
 /// Why an image could not be prepared. Everything here happens before any platform request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
@@ -236,4 +284,30 @@ fn convert_with(
         quality: Some(quality),
         carries_metadata: false,
     })
+}
+
+#[cfg(test)]
+mod prepared_builder_tests {
+    use super::*;
+
+    #[test]
+    fn a_measured_file_is_sent_as_it_is_and_a_conversion_replaces_what_is_sent() {
+        let measured = Prepared::measured("image/png", 1000, 640, 480, "a".repeat(64));
+        assert!(!measured.converted && measured.bytes.is_none() && measured.quality.is_none());
+        assert_eq!(measured.source_sha256, measured.sent_sha256);
+        assert!(!measured.carries_metadata);
+        let converted = measured
+            .clone()
+            .with_conversion(
+                Some(bytes::Bytes::from_static(b"JPEG")),
+                "b".repeat(64),
+                Some(90),
+            )
+            .with_metadata(true);
+        assert!(converted.converted && converted.carries_metadata);
+        assert_eq!(converted.quality, Some(90));
+        assert_eq!(converted.sent_sha256, "b".repeat(64));
+        assert_eq!(converted.source_sha256, "a".repeat(64));
+        assert_eq!(converted.byte_size, 1000);
+    }
 }

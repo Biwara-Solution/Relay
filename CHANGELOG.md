@@ -5,6 +5,8 @@ in place; each one is listed here. Nothing is released or tagged yet.
 
 ## Added since the first live round (2026-11-20)
 
+- ,  and : build the as-is and the converted result outside Relay (the struct is ).
+
 - `telegram`: a Telegram Bot API client (no OAuth: the bot token, checked before it goes into the URL path and redacted from every error). `Telegram::send_message`, `send_media` (photo, video, animation, audio, voice, document; by file id, URL or upload), `send_album` (2 to 10 items, uploads with `attach://`), `edit_message_text`, `edit_message_caption`, `delete_message`, `copy_message`, inline keyboards, `answer_callback_query`, `get_me`, `get_updates` (long polling), `set_webhook` / `delete_webhook` / `webhook_info`, `get_file` and `download_file` (up to 1 MiB), `webhook::verify_secret_token` and `parse_update`, `escape_html` and `escape_markdown_v2`, and the error reader (a 429 sets the error's `retry_after`, a migrated group names its new id). Not verified live; the error descriptions of the 400, 401, 403 and 409 answers are not on the pages read, so errors are classified by status.
 
 - Review fixes (all Meta clients, X): `Hint::Unknown` (a temporary or unknown Graph error is an unknown outcome while committing, so nothing is posted twice); every id is checked before it goes into a path (`id_invalid`); `credential_from_grant` and `REFRESH_SKEW` for Threads and Instagram Login; a failed code exchange is not retryable; `Facebook::publish_reel` returns `ReelFailure` (with the video id) and `Facebook::get_video` reads a Reel; carousel video items are awaited; `ChainFailure::outcome_unknown`; X reads a gone post as unavailable, weighs characters like X and treats a dead refresh token as a reconnect.
