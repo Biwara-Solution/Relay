@@ -1,7 +1,8 @@
 # Relay
 
-Reusable platform clients for **YouTube, TikTok, LinkedIn, Bluesky, Threads and Instagram**, extracted from the
-Social-Network service so any application can post, read results and manage connections the same way.
+Reusable platform clients for **YouTube, TikTok, LinkedIn, Bluesky, Threads, Instagram, Facebook, X, Telegram and
+WhatsApp**, extracted from the Social-Network service so any application can post, read results and manage
+connections the same way. Relay is only a library: it has no program, server or deploy of its own.
 
 Relay is a leaf crate: it knows nothing of a database, a queue or a web framework. The caller supplies
 
@@ -16,7 +17,7 @@ and Relay returns typed results and `relay::SdkError`s that say what a failure p
 
 | Module | What it does |
 |---|---|
-| `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram`, `whatsapp`, `facebook`, `x`, `telegram` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules (Threads and Instagram take media by public URL; WhatsApp is messaging: send, mark read, webhook parse; built, not live-checked, see `docs/design/meta-platforms.md`) |
+| `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram`, `whatsapp`, `facebook`, `x`, `telegram` | one client per platform: OAuth/session, upload, publish, comments or replies, post metrics, platform rules (Threads, Instagram and Facebook take media by public URL; WhatsApp is messaging: send, mark read, webhook parse; Facebook, X, Telegram and WhatsApp have no live tests yet: they are built from the platforms' documentation and tested against local fakes, see `docs/design/meta-platforms.md`) |
 | `oauth`, `token` | PKCE sign-in, token refresh with a store you provide |
 | `http` | one HTTP core: retries, redaction of secrets, a stable user agent (`relay/<version>`) |
 | `error` | error classes with a `Phase` and a `Hint`, so a retry never double-posts |
@@ -44,9 +45,9 @@ so it trusts the certificates of the operating system. On a minimal Linux image 
 the CA bundle (`ca-certificates` on Debian and Ubuntu); without it every HTTPS call fails with a
 transport error that looks like a lost connection.
 
-One example per platform is in `examples/` (`cargo run --example youtube`, `tiktok`, `linkedin`,
-`bluesky`, `threads`). They build the requests offline by default; their online path needs a real token and
-`RELAY_EXAMPLE_ONLINE=1`.
+Examples are in `examples/` for `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads` and `instagram`
+(`cargo run --example youtube`, and so on); Facebook, X, Telegram and WhatsApp have none yet. They build the
+requests offline by default; their online path needs a real token and `RELAY_EXAMPLE_ONLINE=1`.
 
 ## Develop
 
@@ -58,8 +59,11 @@ RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
 cargo build --locked --release
 ```
 
-CI (`.github/workflows/ci.yml`) runs exactly these, plus `cargo audit`, `cargo deny` (`deny.toml`) and
-an informational `cargo semver-checks`. It never runs the live tests or the fuzz targets.
+CI (`.github/workflows/ci.yml`) runs the first three (format, clippy, tests) on every pull request; the
+documentation and release-build commands are for your own PC. `cargo audit` and `cargo deny` (`deny.toml`)
+run weekly and when the dependencies change (`.github/workflows/supply-chain.yml`). Run
+`cargo semver-checks --baseline-rev origin/main` by hand when you prepare a release. CI never runs the live
+tests or the fuzz targets.
 
 Every test talks to a local fake of the platform; nothing reaches a real service. All external crates
 are pinned to exact versions (`Cargo.toml`), and `tests/boundary.rs` fails if the manifest ever names a
