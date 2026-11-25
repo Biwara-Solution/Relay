@@ -1,0 +1,54 @@
+name: supply-chain
+
+# The dependency checks: `cargo audit` (a vulnerability or a yanked crate fails; `unmaintained`
+# warnings are shown) and `cargo deny` (deny.toml: banned crates, licences, sources, advisories).
+# They run once a week and when the dependencies themselves change. They do not run on every pull
+# request: a new advisory in a library Relay already uses is not a reason to hold up an unrelated
+# change, and it turned every open pull request red the day it was published.
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  pull_request:
+    branches: [main, development]
+    paths:
+      - Cargo.toml
+      - Cargo.lock
+      - deny.toml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supply-chain-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  supply-chain:
+    name: audit and deny
+    runs-on: biwara-ci
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+
+      - name: Cache the audit tools
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin
+          key: tools-${{ runner.os }}-audit-deny-v1
+
+      - name: Install cargo-audit and cargo-deny
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: cargo install --locked cargo-audit cargo-deny
+
+      # `unmaintained` warnings are shown, a vulnerability or a yanked crate fails.
+      - name: Audit
+        run: cargo audit
+
+      # deny.toml: no sqlx, redis, openssl, native-tls, axum as a normal dependency; crates.io only;
+      # licences checked; private crates ignored; RUSTSEC-2026-0543 ignored with its reason.
+      - name: Deny
+        run: cargo deny --locked check advisories bans licenses sources

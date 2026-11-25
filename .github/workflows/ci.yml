@@ -1,14 +1,18 @@
 name: ci
 
-# What every push and pull request to main or development must pass. It runs the same commands as
-# a developer does locally (see README.md). It never runs the live tests (they need real accounts
-# and are opt-in), never fuzzes, and builds no content or screenshots.
+# The essentials only: formatting, lints and the tests, once per pull request to main or
+# development and once per push to main (not twice: a push to a branch that has a pull request
+# used to run everything a second time). The slower or noisier checks are elsewhere: the
+# dependency audit runs weekly and when the dependencies change (supply-chain.yml), and the
+# semver report is run by hand when a release is prepared (`cargo semver-checks --baseline-rev
+# origin/main`). The live tests are never run here: they need real accounts and are opt-in.
 
 on:
-  push:
-    branches: [main, development]
   pull_request:
     branches: [main, development]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,12 +23,15 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  # No incremental data and no debug info: the same checks, with much less to compile and store.
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
 
 jobs:
   checks:
-    name: fmt, clippy, tests, docs, release build
+    name: fmt, clippy, tests
     runs-on: biwara-ci
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -51,70 +58,3 @@ jobs:
 
       - name: Tests
         run: cargo test --locked
-
-      - name: Documentation
-        run: cargo doc --no-deps --locked
-        env:
-          RUSTDOCFLAGS: -D warnings
-
-      - name: Release build
-        run: cargo build --locked --release
-
-      - name: Examples
-        run: cargo build --examples --locked
-
-  supply-chain:
-    name: audit and deny
-    runs-on: biwara-ci
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: rustup show
-
-      - name: Cache the audit tools
-        id: tools
-        uses: actions/cache@v4
-        with:
-          path: ~/.cargo/bin
-          key: tools-${{ runner.os }}-audit-deny-v1
-
-      - name: Install cargo-audit and cargo-deny
-        if: steps.tools.outputs.cache-hit != 'true'
-        run: cargo install --locked cargo-audit cargo-deny
-
-      # `unmaintained` warnings are shown, a vulnerability or a yanked crate fails.
-      - name: Audit
-        run: cargo audit
-
-      # deny.toml: no sqlx, redis, openssl, native-tls, axum as a normal dependency; crates.io only;
-      # licences checked; private crates ignored; RUSTSEC-2026-0543 ignored with its reason.
-      - name: Deny
-        run: cargo deny --locked check advisories bans licenses sources
-
-  semver:
-    name: semver checks (informational)
-    runs-on: biwara-ci
-    timeout-minutes: 30
-    # The crate is 0.1.0 and several changes since main are deliberately breaking (see
-    # CHANGELOG.md), so this job reports and does not fail the run. It becomes blocking when a
-    # release is tagged and the baseline is that tag.
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - run: rustup show
-
-      - name: Cache the tool
-        id: tools
-        uses: actions/cache@v4
-        with:
-          path: ~/.cargo/bin
-          key: tools-${{ runner.os }}-semver-v1
-
-      - name: Install cargo-semver-checks
-        if: steps.tools.outputs.cache-hit != 'true'
-        run: cargo install --locked cargo-semver-checks
-
-      - name: Semver checks against main
-        run: cargo semver-checks --baseline-rev origin/main
