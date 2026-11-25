@@ -1,0 +1,23 @@
+{
+  "cid": "bafyreidyuufsqe2rqzfpyf6lipw7z26m37swnknimqnzztrojbffu3hfve",
+  "uri": "at://did:plc:livefixture00000000000000/app.bsky.feed.post/3n2pkjiozkw2k",
+  "value": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-11-20T02:37:09.210Z",
+    "facets": [
+      {
+        "features": [
+          {
+            "$type": "app.bsky.richtext.facet#tag",
+            "tag": "relaytest"
+          }
+        ],
+        "index": {
+          "byteEnd": 26,
+          "byteStart": 16
+        }
+      }
+    ],
+    "text": "Relay live test #relaytest, deleted right after."
+  }
+}

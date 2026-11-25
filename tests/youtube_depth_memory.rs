@@ -1,5 +1,6 @@
 //! A 10 MiB thumbnail is streamed, not held: the high-water mark of the process stays flat. This
 //! binary holds one test so that nothing else moves `VmHWM`.
+#![cfg(target_os = "linux")]
 
 #[path = "support/mod.rs"]
 mod support;

@@ -11,6 +11,7 @@ use crate::media::MediaError;
 
 /// How a failure is to be treated by the caller.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum ErrorClass {
     /// Nothing is known to be wrong with the request itself; trying again may work.
     Retryable,
@@ -48,6 +49,7 @@ impl fmt::Display for ErrorClass {
 /// a resumable upload once the session exists, TikTok's chunks after init, LinkedIn's
 /// `POST /rest/posts`, Bluesky `createRecord`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Phase {
     Read,
     Upload,
@@ -74,15 +76,20 @@ impl fmt::Display for Phase {
 /// What the platform module read out of an answer's body (its own error-code table); `None` when
 /// it has no opinion.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Hint {
     None,
     AuthExpired,
     RateLimited,
     Refused,
+    /// The platform says the call may or may not have worked (a temporary or unknown error): a
+    /// retryable error before anything is committed, an unknown outcome while committing.
+    Unknown,
 }
 
 /// What happened to a request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Seen {
     /// Not one request byte left the machine.
     ConnectFailed,
@@ -107,10 +114,19 @@ pub fn classify(phase: Phase, seen: Seen) -> ErrorClass {
     match seen {
         Seen::ConnectFailed => Retryable,
         Seen::TransportLost | Seen::MalformedSuccess => unsure(phase),
+        // A server error while the post is being created does not say whether it was created, so
+        // no hint of the platform can turn it into "refused" (or "expired" or "limited"). `501`
+        // is the exception: the server does not implement the call at all, so nothing was done.
+        Seen::Status { status, .. }
+            if phase == Phase::Commit && (500..=599).contains(&status) && status != 501 =>
+        {
+            OutcomeUnknown
+        }
         Seen::Status { status, hint } => match hint {
             Hint::AuthExpired => AuthExpired,
             Hint::RateLimited => RateLimited,
             Hint::Refused => RuleRefused,
+            Hint::Unknown => unsure(phase),
             Hint::None => match status {
                 401 => AuthExpired,
                 429 => RateLimited,
@@ -130,7 +146,7 @@ pub const MESSAGE_LIMIT: usize = 300;
 /// A failed call to a platform. All text is redacted and bounded when the error is built.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SdkError {
-    /// `youtube`, `tiktok`, `linkedin` or `bluesky`.
+    /// `youtube`, `tiktok`, `linkedin`, `bluesky`, `threads`, `instagram`, `whatsapp`, `facebook`, `x` or `telegram`.
     pub platform: &'static str,
     pub phase: Phase,
     pub class: ErrorClass,
@@ -339,22 +355,53 @@ const SECRET_NAMES: [&str; 14] = [
 /// `Basic `, the value of `client_secret`, `access_token`, `refresh_token`, `password` and their
 /// kin, and every URL path and query (a URL is reduced to its scheme and host).
 pub fn redact(body: &str, secrets: &[&str]) -> String {
-    let mut text = body.to_string();
-    let mut ordered: Vec<&str> = secrets.iter().copied().filter(|s| !s.is_empty()).collect();
-    ordered.sort_by_key(|s| std::cmp::Reverse(s.len()));
-    for secret in ordered {
-        text = text.replace(secret, REDACTED);
+    // Every secret, and its form-encoded spelling, is replaced in ONE pass over the original text,
+    // longest first at each position. Replacing them one after another on the text already
+    // redacted lets a secret match inside the marker of an earlier replacement (a secret of `d`
+    // matches the `d` of `[redacted]`), and the text then grows without bound.
+    let mut needles: Vec<String> = Vec::new();
+    for secret in secrets.iter().copied().filter(|s| !s.is_empty()) {
+        needles.push(secret.to_string());
         let encoded: String = url::form_urlencoded::byte_serialize(secret.as_bytes()).collect();
         if encoded != secret {
-            text = text.replace(&encoded, REDACTED);
+            needles.push(encoded);
         }
     }
+    needles.sort_by_key(|needle| std::cmp::Reverse(needle.len()));
+    needles.dedup();
+    let mut text = replace_secrets(body, &needles);
     text = bounded(text);
     text = redact_after(&text, "bearer ");
     text = redact_after(&text, "basic ");
     text = redact_urls(&text);
     text = redact_assignments(&text);
     text.chars().take(MESSAGE_LIMIT).collect()
+}
+
+/// `text` with every `needles` match (longest first) replaced by the marker, in one pass: the
+/// result is at most `REDACTED.len()` times the length of `text`, whatever the needles are.
+fn replace_secrets(text: &str, needles: &[String]) -> String {
+    if needles.is_empty() {
+        return text.to_string();
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut at = 0;
+    while at < text.len() {
+        let rest = &text[at..];
+        if let Some(needle) = needles
+            .iter()
+            .find(|needle| rest.starts_with(needle.as_str()))
+        {
+            out.push_str(REDACTED);
+            at += needle.len();
+        } else if let Some(c) = rest.chars().next() {
+            out.push(c);
+            at += c.len_utf8();
+        } else {
+            break;
+        }
+    }
+    out
 }
 
 /// How much text the passes after the replacement of the supplied secrets look at. The stored

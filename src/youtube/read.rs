@@ -29,6 +29,7 @@ use crate::secret::Secret;
 
 /// What YouTube says about a video.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum VideoStatus {
     /// No such video.
     NotFound,

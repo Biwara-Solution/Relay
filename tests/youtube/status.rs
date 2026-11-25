@@ -18,6 +18,8 @@ fn render(status: &VideoStatus) -> String {
         VideoStatus::Processing { privacy: p } => format!("processing:{}", privacy(p)),
         VideoStatus::Published { privacy: p } => format!("published:{}", privacy(p)),
         VideoStatus::Failed { code } => format!("failed:{code}"),
+        // The enum may grow: a new state needs a line here.
+        other => panic!("a state this test does not render: {other:?}"),
     }
 }
 
@@ -34,6 +36,15 @@ async fn client(status: u16, body: String) -> (MockServer, YouTube) {
         Arc::new(SystemClock),
     );
     (server, yt)
+}
+
+/// Recorded from the real API (2026-11-20): `videos.list` right after a private upload, while
+/// YouTube is still processing it.
+#[tokio::test]
+async fn live_a_private_upload_still_processing_reads_as_processing_private() {
+    let (_server, yt) = client(200, fixture("live_videos_list_processing.json")).await;
+    let status = yt.video_status(&token(), "vid-1").await.expect("status");
+    assert_eq!(render(&status), "processing:private");
 }
 
 #[tokio::test]

@@ -457,7 +457,9 @@ async fn q_n7_twelve_polls_then_video_processing_timeout() {
         .wait_available("urn:li:video:VID1", &quick(12))
         .await
         .expect_err("timeout");
-    assert_eq!(error.class, ErrorClass::RuleRefused);
+    // still processing is "ask again later", not a refusal
+    assert_eq!(error.class, ErrorClass::Retryable);
+    assert!(error.nothing_created());
     assert_eq!(error.code, "video_processing_timeout");
     assert_eq!(error.status, Some(200));
     let seen = seen(&server).await;
@@ -466,9 +468,9 @@ async fn q_n7_twelve_polls_then_video_processing_timeout() {
 }
 
 #[test]
-fn the_default_wait_is_twelve_polls_five_seconds_apart() {
+fn the_default_wait_is_sixty_polls_five_seconds_apart() {
     let wait = VideoWait::default();
-    assert_eq!(wait.max_polls, 12);
+    assert_eq!(wait.max_polls, 60);
     assert_eq!(wait.interval, Duration::from_secs(5));
 }
 

@@ -1,5 +1,6 @@
 //! Memory stays flat while 512 MiB go up in 8 MiB chunks. This binary holds one test so that
 //! nothing else moves the process high-water mark (`VmHWM`).
+#![cfg(target_os = "linux")]
 
 #[path = "../support/mod.rs"]
 mod support;

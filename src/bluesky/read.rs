@@ -41,6 +41,7 @@ pub fn parse_at_uri(uri: &str) -> Option<AtUri> {
 
 /// What the read found.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum RecordReading {
     Found { uri: String, cid: Option<String> },
     NotFound,

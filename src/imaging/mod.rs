@@ -6,7 +6,10 @@
 //!
 //! - the real type of a file is sniffed from its bytes, the stored MIME is never trusted;
 //! - an image is converted only if its type is not accepted or it is over the byte limit;
-//! - the output is always a JPEG, never resized, with no metadata;
+//! - a converted output is always a JPEG, never resized, with no metadata; a file that passes
+//!   through is sent **as it is** and may carry EXIF (the GPS position of a photo), XMP or text
+//!   chunks: [`Prepared::carries_metadata`] says so, and [`convert_clean`] converts such a file
+//!   instead of passing it through;
 //! - the decoder runs under hard limits (decompression bombs) and the size of the source and of
 //!   the pixel buffer are known before any pixel is decoded.
 //!
@@ -26,7 +29,7 @@ use sha2::{Digest, Sha256};
 pub use fit::fit_quality;
 pub use flatten::flatten_on_background;
 pub use policy::{ImagePolicy, ImageUse, policy_for};
-pub use sniff::{SourceKind, header_size, needs_conversion, sniff};
+pub use sniff::{SourceKind, carries_metadata, header_size, needs_conversion, sniff};
 
 /// Bumped whenever the output of a conversion could change (C6): the pinned `image` or
 /// `moxcms` versions, or any constant of this module. A pinned-hash test
@@ -72,6 +75,7 @@ pub const MAX_ALLOC: u64 = 192 * 1024 * 1024;
 
 /// What a conversion produced, or what a passthrough measured.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Prepared {
     /// `Some` for a conversion kept in memory (C5); `None` for a passthrough and for hash-only
     /// use.
@@ -86,10 +90,62 @@ pub struct Prepared {
     pub sent_sha256: String,
     pub converted: bool,
     pub quality: Option<u8>,
+    /// True for a passthrough whose bytes carry EXIF, XMP, Photoshop or PNG text metadata (see
+    /// [`carries_metadata`]). Always false for a conversion, which writes none.
+    pub carries_metadata: bool,
+}
+
+impl Prepared {
+    /// A file that was **measured** and is sent as it is: nothing converted, no bytes kept, the sent
+    /// hash is the source hash and no metadata is claimed. For a service that streams a file once
+    /// while it hashes and measures it (it cannot call the passthrough that reads a whole buffer),
+    /// and for a test double.
+    pub fn measured(
+        mime: &'static str,
+        byte_size: u64,
+        width: u32,
+        height: u32,
+        sha256: String,
+    ) -> Prepared {
+        Prepared {
+            bytes: None,
+            mime,
+            byte_size,
+            width,
+            height,
+            source_sha256: sha256.clone(),
+            sent_sha256: sha256,
+            converted: false,
+            quality: None,
+            carries_metadata: false,
+        }
+    }
+
+    /// The same file as a conversion: `bytes` is what is sent (`None` when only hashed), with its
+    /// hash and the quality it was encoded at.
+    pub fn with_conversion(
+        mut self,
+        bytes: Option<bytes::Bytes>,
+        sent_sha256: String,
+        quality: Option<u8>,
+    ) -> Prepared {
+        self.bytes = bytes;
+        self.sent_sha256 = sent_sha256;
+        self.quality = quality;
+        self.converted = true;
+        self
+    }
+
+    /// Says whether the sent bytes carry EXIF, XMP, Photoshop or PNG text metadata.
+    pub fn with_metadata(mut self, carries_metadata: bool) -> Prepared {
+        self.carries_metadata = carries_metadata;
+        self
+    }
 }
 
 /// Why an image could not be prepared. Everything here happens before any platform request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum ConvertError {
     #[error("source too big")]
     SourceTooBig,
@@ -124,6 +180,7 @@ pub fn mime_of(kind: SourceKind) -> &'static str {
 /// A file that needs nothing: sent as it is, so both hashes are the source hash. The pixel size
 /// is the one the header declares (0 x 0 when the header does not say); no pixel is decoded.
 fn passthrough(source: &[u8], kind: SourceKind, source_sha256: String) -> Prepared {
+    let carries_metadata = carries_metadata(source, kind);
     let (width, height) = header_size(source, kind).unwrap_or((0, 0));
     Prepared {
         bytes: None,
@@ -135,6 +192,7 @@ fn passthrough(source: &[u8], kind: SourceKind, source_sha256: String) -> Prepar
         source_sha256,
         converted: false,
         quality: None,
+        carries_metadata,
     }
 }
 
@@ -145,11 +203,38 @@ fn passthrough(source: &[u8], kind: SourceKind, source_sha256: String) -> Prepar
 /// A file that needs nothing passes through (both hashes are the source hash); one that does
 /// is decoded under the caps of C5, never resized, and encoded at the highest JPEG quality
 /// whose measured size fits the policy's byte limit.
+///
+/// A passthrough is the file as it is: its pixel size is checked against the policy's
+/// `max_pixels` (a header that declares more is [`ConvertError::Pixels`]), but its metadata is
+/// kept. Use [`convert_clean`] to send no metadata at all.
 pub fn convert(
     source: &[u8],
     expected_sha256: Option<&str>,
     policy: &ImagePolicy,
     keep: bool,
+) -> Result<Prepared, ConvertError> {
+    convert_with(source, expected_sha256, policy, keep, false)
+}
+
+/// Like [`convert`], but a file that carries metadata (EXIF with the GPS position of a photo, XMP,
+/// PNG text) is never passed through: a JPEG or PNG is decoded, oriented and written again as a
+/// JPEG with no metadata. A WebP that carries metadata cannot be rewritten here and is
+/// [`ConvertError::NotConvertible`]. Use it for pictures a person took.
+pub fn convert_clean(
+    source: &[u8],
+    expected_sha256: Option<&str>,
+    policy: &ImagePolicy,
+    keep: bool,
+) -> Result<Prepared, ConvertError> {
+    convert_with(source, expected_sha256, policy, keep, true)
+}
+
+fn convert_with(
+    source: &[u8],
+    expected_sha256: Option<&str>,
+    policy: &ImagePolicy,
+    keep: bool,
+    strip_metadata: bool,
 ) -> Result<Prepared, ConvertError> {
     if source.len() as u64 > MAX_SOURCE_BYTES {
         return Err(ConvertError::SourceTooBig);
@@ -159,8 +244,20 @@ pub fn convert(
         return Err(ConvertError::SourceChanged);
     }
     let kind = sniff(source);
+    // the platform's pixel limit holds for a file that passes through as well: its header says
+    if let (Some(max), Some((width, height))) = (policy.max_pixels, header_size(source, kind))
+        && u64::from(width) * u64::from(height) > max
+    {
+        return Err(ConvertError::Pixels);
+    }
+    let dirty = strip_metadata && carries_metadata(source, kind);
     if !needs_conversion(kind, source.len() as u64, policy)? {
-        return Ok(passthrough(source, kind, source_sha256));
+        if !dirty {
+            return Ok(passthrough(source, kind, source_sha256));
+        }
+        if kind == SourceKind::Webp {
+            return Err(ConvertError::NotConvertible);
+        }
     }
     let rgb = decode::decode_rgb(source, kind)?;
     // never resized (C4): an image over the platform's pixel limit is refused
@@ -185,5 +282,32 @@ pub fn convert(
         sent_sha256,
         converted: true,
         quality: Some(quality),
+        carries_metadata: false,
     })
+}
+
+#[cfg(test)]
+mod prepared_builder_tests {
+    use super::*;
+
+    #[test]
+    fn a_measured_file_is_sent_as_it_is_and_a_conversion_replaces_what_is_sent() {
+        let measured = Prepared::measured("image/png", 1000, 640, 480, "a".repeat(64));
+        assert!(!measured.converted && measured.bytes.is_none() && measured.quality.is_none());
+        assert_eq!(measured.source_sha256, measured.sent_sha256);
+        assert!(!measured.carries_metadata);
+        let converted = measured
+            .clone()
+            .with_conversion(
+                Some(bytes::Bytes::from_static(b"JPEG")),
+                "b".repeat(64),
+                Some(90),
+            )
+            .with_metadata(true);
+        assert!(converted.converted && converted.carries_metadata);
+        assert_eq!(converted.quality, Some(90));
+        assert_eq!(converted.sent_sha256, "b".repeat(64));
+        assert_eq!(converted.source_sha256, "a".repeat(64));
+        assert_eq!(converted.byte_size, 1000);
+    }
 }

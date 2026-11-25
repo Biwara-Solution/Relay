@@ -314,6 +314,7 @@ async fn a_stale_revision_never_overwrites_a_newer_one() {
     {
         relay::token::Claim::Won(token) => token,
         relay::token::Claim::Lost => panic!("the first claim wins"),
+        other => panic!("an unexpected claim: {other:?}"),
     };
     assert!(
         store
@@ -395,6 +396,38 @@ async fn a_holder_whose_lease_expired_cannot_write() {
     let stored = kit.store.get(&account()).expect("row");
     assert_eq!(access_of(&stored.credential), "a-quick");
     assert_eq!(stored.revision, 2);
+}
+
+#[tokio::test]
+async fn a_claim_that_is_lost_three_rounds_in_a_row_gives_up_with_claim_timeout() {
+    // Another worker holds a live claim and never writes: the manual clock does not move, so the
+    // claim does not lapse and every round of waiting ends with the revision unchanged.
+    let kit = kit_with_lease("a-old", 60, true, Duration::from_millis(20));
+    let store: Arc<dyn TokenStore> = kit.store.clone();
+    store
+        .claim_refresh(&account(), 1, Duration::from_secs(60))
+        .await
+        .expect("claim");
+    let refresher = ScriptRefresher::new(vec![]);
+    let error = kit.manager.fresh(&account(), &refresher).await.unwrap_err();
+    assert_eq!(
+        error,
+        TokenError::RefreshFailed {
+            code: "claim_timeout".to_string()
+        }
+    );
+    assert_eq!(
+        refresher.calls(),
+        0,
+        "a caller that never won does not refresh"
+    );
+    assert_eq!(
+        kit.store.failures(&account()),
+        0,
+        "the account is not flagged"
+    );
+    assert_eq!(kit.store.reauth(&account()), None);
+    assert_eq!(kit.store.get(&account()).expect("kept").revision, 1);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]

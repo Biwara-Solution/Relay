@@ -15,12 +15,19 @@
 //!
 //! The write is one `createRecord` in the Commit phase, sent once: an answer that is lost or a
 //! `5xx` leaves the outcome unknown and nothing here repeats it.
+//!
+//! A repost is **idempotent**: before the write, the account's own repost records are listed
+//! (`com.atproto.repo.listRecords`, newest first, at most [`MAX_LIST_PAGES`] pages of 100) and a
+//! record whose `subject` is this post is returned as [`RepostOutcome::AlreadyReposted`] with no
+//! write. So a caller that got an unknown answer can simply call again: if the first write landed,
+//! the second call finds it instead of reposting twice. A failed listing is an error and nothing is
+//! written.
 
 use std::time::Duration;
 
 use chrono::SecondsFormat;
 use reqwest::Method;
-use serde_json::json;
+use serde_json::{Value, json};
 
 use super::errors::{PLATFORM, error_reader};
 use super::publish::CreatedPost;
@@ -33,13 +40,95 @@ use crate::token::BlueskyCredential;
 /// The collection of a repost.
 pub const REPOST_COLLECTION: &str = "app.bsky.feed.repost";
 
-/// Reposts the account's own post at `post_uri`: reads the `cid` of the post, then makes the
-/// single `createRecord`. Returns the address and hash of the new repost record.
+/// How many pages of the account's reposts are searched for an earlier repost of the post.
+pub const MAX_LIST_PAGES: u32 = 5;
+
+/// What a repost call came to.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum RepostOutcome {
+    /// A new repost record was written.
+    Created(CreatedPost),
+    /// The account had already reposted this post: nothing was written, and the record is the
+    /// repost that exists.
+    AlreadyReposted(CreatedPost),
+}
+
+impl RepostOutcome {
+    /// The repost record, new or existing.
+    pub fn record(&self) -> &CreatedPost {
+        match self {
+            RepostOutcome::Created(record) | RepostOutcome::AlreadyReposted(record) => record,
+        }
+    }
+}
+
+/// The account's repost of `post_uri`, if it has one: pages of its repost records, newest first.
+async fn find_existing(
+    http: &Http,
+    session: &BlueskyCredential,
+    base: &str,
+    post_uri: &str,
+) -> Result<Option<CreatedPost>, SdkError> {
+    let mut cursor: Option<String> = None;
+    for _ in 0..MAX_LIST_PAGES {
+        let mut query = vec![
+            ("repo", session.did.as_str()),
+            ("collection", REPOST_COLLECTION),
+            ("limit", "100"),
+        ];
+        if let Some(cursor) = &cursor {
+            query.push(("cursor", cursor.as_str()));
+        }
+        let answer = http
+            .request(
+                PLATFORM,
+                Phase::Read,
+                Method::GET,
+                &xrpc(base, "com.atproto.repo.listRecords"),
+            )
+            .query(&query)
+            .send(error_reader)
+            .await?;
+        let page: Value = answer.json()?;
+        for record in page
+            .get("records")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let subject = record.pointer("/value/subject/uri").and_then(Value::as_str);
+            let uri = record.get("uri").and_then(Value::as_str);
+            let cid = record.get("cid").and_then(Value::as_str);
+            if let (Some(subject), Some(uri), Some(cid)) = (subject, uri, cid)
+                && subject == post_uri
+            {
+                return Ok(Some(CreatedPost {
+                    uri: uri.to_string(),
+                    cid: cid.to_string(),
+                }));
+            }
+        }
+        cursor = page
+            .get("cursor")
+            .and_then(Value::as_str)
+            .filter(|cursor| !cursor.is_empty())
+            .map(str::to_string);
+        if cursor.is_none() {
+            break;
+        }
+    }
+    Ok(None)
+}
+
+/// Reposts the account's own post at `post_uri`: reads the `cid` of the post, looks for a repost
+/// the account already made, and only then makes the single `createRecord`. A repost that already
+/// exists is returned as [`RepostOutcome::AlreadyReposted`] and nothing is written.
 pub async fn create(
     http: &Http,
     session: &BlueskyCredential,
     post_uri: &str,
-) -> Result<CreatedPost, SdkError> {
+) -> Result<RepostOutcome, SdkError> {
     let subject = strong_ref(http, session, post_uri).await?;
     let base = validate_service(&session.service).map_err(|error| {
         SdkError::refused(
@@ -49,6 +138,9 @@ pub async fn create(
             "the service is not valid",
         )
     })?;
+    if let Some(existing) = find_existing(http, session, base.as_str(), post_uri).await? {
+        return Ok(RepostOutcome::AlreadyReposted(existing));
+    }
     let body = json!({
         "repo": session.did,
         "collection": REPOST_COLLECTION,
@@ -75,5 +167,5 @@ pub async fn create(
     if !created.uri.starts_with("at://") || created.cid.is_empty() {
         return Err(answer.malformed("record_malformed", "the repost answer is not usable"));
     }
-    Ok(created)
+    Ok(RepostOutcome::Created(created))
 }

@@ -468,6 +468,72 @@ async fn q_y6_a_stream_that_does_not_match_its_size_never_sends_the_last_chunk()
 }
 
 #[tokio::test]
+async fn q_y7_a_source_that_fails_after_an_open_outcome_leaves_the_outcome_open() {
+    // The second chunk is cut off after half of it landed, so the upload resumes in the middle of
+    // it and has to read the rest from the source. The source fails there: the video may exist,
+    // so the outcome stays open and the code says why the source was not read.
+    let w = world().await;
+    w.fake
+        .script(|s| drop(s.chunk_faults.insert(1, reset(CHUNK / 2))));
+    let broken = ScriptedSource::new(
+        4 * CHUNK,
+        vec![
+            Step::Data(vec![1; (2 * CHUNK) as usize]),
+            Step::Fail("disk"),
+        ],
+    );
+    let error =
+        w.yt.upload_video(&token(), &request(), &broken, &w.sink(), CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "media_unreadable");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown);
+    assert_eq!(error.phase, Phase::Commit);
+    assert!(!error.nothing_created());
+    assert_eq!(
+        w.fake.chunks().len(),
+        2,
+        "nothing was sent after the failure"
+    );
+}
+
+#[tokio::test]
+async fn q_y7_a_source_that_ends_early_after_an_open_outcome_is_unknown_too() {
+    let w = world().await;
+    w.fake
+        .script(|s| drop(s.chunk_faults.insert(1, reset(CHUNK / 2))));
+    // Declared 4 chunks; the stream ends 100 bytes after the second one.
+    let short = ScriptedSource::new(
+        4 * CHUNK,
+        vec![Step::Data(vec![1; (2 * CHUNK + 100) as usize])],
+    );
+    let error =
+        w.yt.upload_video(&token(), &request(), &short, &w.sink(), CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "media_length_mismatch");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown);
+    assert_eq!(error.phase, Phase::Commit);
+    assert!(!error.nothing_created());
+    assert_eq!(w.fake.chunks().len(), 2);
+}
+
+#[tokio::test]
+async fn q_y5_a_non_success_answer_below_400_to_the_session_request_sends_nothing() {
+    // A 304 is not an error status for the HTTP layer and not a success for the upload: it is an
+    // unexpected answer, and no byte leaves.
+    let w = world().await;
+    w.fake.script(|s| s.init_reply = Some((304, String::new())));
+    let sink = w.sink();
+    let error = w.upload(2 * CHUNK, &sink).await.unwrap_err();
+    assert_eq!(error.status, Some(304));
+    assert!(error.nothing_created());
+    assert!(w.fake.chunks().is_empty(), "no byte may leave");
+    assert!(sink.sessions.lock().expect("sessions lock").is_empty());
+    assert!(!w.log().contains(&"sink".to_string()));
+}
+
+#[tokio::test]
 async fn q_y7_connection_reset_status_query_then_resume() {
     // The chunk landed, the answer did not: the status query says so and the upload goes on.
     let w = world().await;
@@ -893,4 +959,99 @@ async fn q_y7_query_upload_reads_the_session_without_sending_bytes() {
     // Only empty PUTs were sent by the queries.
     assert!(w.fake.statuses().iter().all(|s| s.body_len == 0));
     assert_eq!(w.fake.chunks().len(), 2);
+}
+
+#[tokio::test]
+async fn q_y7_a_saved_session_is_resumed_from_what_youtube_holds() {
+    let w = world().await;
+    let size = 4 * CHUNK;
+    // The first run stores chunk 0 and ends when chunk 1 is refused.
+    w.fake.script(|s| {
+        s.chunk_faults
+            .insert(1, reply(400, "error_invalid_metadata.json"));
+    });
+    let sink = w.sink();
+    w.upload(size, &sink).await.unwrap_err();
+    let session = sink.sessions.lock().expect("sessions lock")[0].clone();
+
+    // A new process with the saved session: the fault is gone, the session continues.
+    w.fake.script(|s| s.chunk_faults.clear());
+    let media = GeneratedSource::new(size, "video/mp4");
+    let outcome =
+        w.yt.resume_upload(&token(), &session, &media, CHUNK)
+            .await
+            .expect("resumed");
+    assert_eq!(outcome, done());
+    let ranges = w.fake.ranges();
+    assert_eq!(
+        &ranges[ranges.len() - 3..],
+        [
+            (CHUNK, 2 * CHUNK - 1),
+            (2 * CHUNK, 3 * CHUNK - 1),
+            (3 * CHUNK, size - 1)
+        ],
+        "the resume sends only what YouTube does not hold"
+    );
+    assert_eq!(w.fake.inits().len(), 1, "no second session is started");
+    assert_eq!(sink.sessions.lock().expect("sessions lock").len(), 1);
+    clean(&w);
+}
+
+#[tokio::test]
+async fn q_y7_resuming_a_finished_or_vanished_session_sends_no_byte() {
+    let w = world().await;
+    let size = 3 * CHUNK;
+    let session = session_of(&w, size);
+    let media = GeneratedSource::new(size, "video/mp4");
+
+    // The upload had in fact finished: the answer is the video.
+    w.fake.script(|s| {
+        s.all_status = Some(StatusFault::Reply {
+            status: 200,
+            body: fixture("y5_video_created.json"),
+        });
+    });
+    assert_eq!(
+        w.yt.resume_upload(&token(), &session, &media, CHUNK)
+            .await
+            .expect("finished"),
+        done()
+    );
+
+    // The session is gone: unknown, never a new session.
+    w.fake.script(|s| {
+        s.all_status = Some(StatusFault::Reply {
+            status: 404,
+            body: "{}".to_string(),
+        });
+    });
+    let error =
+        w.yt.resume_upload(&token(), &session, &media, CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "session_expired");
+    assert_eq!(error.class, ErrorClass::OutcomeUnknown);
+    assert!(!error.nothing_created());
+    assert!(w.fake.chunks().is_empty(), "no byte was sent");
+    assert!(w.fake.inits().is_empty(), "no new session was started");
+}
+
+#[tokio::test]
+async fn q_y7_resuming_with_another_file_or_a_bad_chunk_size_asks_nothing() {
+    let w = world().await;
+    let session = session_of(&w, 3 * CHUNK);
+    let other = GeneratedSource::new(2 * CHUNK, "video/mp4");
+    let error =
+        w.yt.resume_upload(&token(), &session, &other, CHUNK)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "media_length_mismatch");
+    assert!(error.nothing_created());
+    let same = GeneratedSource::new(3 * CHUNK, "video/mp4");
+    let error =
+        w.yt.resume_upload(&token(), &session, &same, CHUNK + 1)
+            .await
+            .unwrap_err();
+    assert_eq!(error.code, "bad_chunk_size");
+    assert!(w.fake.statuses().is_empty(), "no request was made");
 }

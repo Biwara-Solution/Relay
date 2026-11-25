@@ -86,6 +86,29 @@ impl Pkce {
     }
 }
 
+const STATE_LENGTH: usize = 32;
+
+/// A fresh random `state` for the authorize URL: 32 characters from `[A-Za-z0-9-._~]`.
+pub fn generate_state() -> String {
+    (0..STATE_LENGTH)
+        .map(|_| VERIFIER_ALPHABET[rand::random_range(0..VERIFIER_ALPHABET.len())] as char)
+        .collect()
+}
+
+/// True when the `state` the platform returned is the one that was sent. The comparison does not
+/// stop at the first difference, so its time says nothing about how much matched. An empty
+/// `expected` never matches.
+pub fn verify_state(expected: &str, returned: &str) -> bool {
+    if expected.is_empty() || expected.len() != returned.len() {
+        return false;
+    }
+    expected
+        .bytes()
+        .zip(returned.bytes())
+        .fold(0u8, |difference, (a, b)| difference | (a ^ b))
+        == 0
+}
+
 /// The URL the member is sent to. `state` is returned unchanged by the platform. PKCE parameters
 /// are added only when the spec says `S256`.
 pub fn authorize_url(
@@ -148,6 +171,10 @@ pub struct TokenGrant {
 /// The longest lifetime that is believed: ten years.
 const MAX_LIFETIME_SECONDS: u64 = 10 * 365 * 24 * 60 * 60;
 
+/// The lifetime assumed for an access token whose answer did not state one, when a refresh token
+/// is held: short enough that the token is refreshed rather than trusted for ever.
+pub const ASSUMED_ACCESS_LIFETIME_SECONDS: u64 = 3600;
+
 fn expiry(now: DateTime<Utc>, seconds: Option<u64>) -> Option<DateTime<Utc>> {
     let seconds = seconds?.min(MAX_LIFETIME_SECONDS);
     now.checked_add_signed(ChronoDuration::seconds(seconds as i64))
@@ -170,8 +197,13 @@ impl TokenGrant {
         let open_id = self
             .open_id
             .or_else(|| previous.and_then(|tokens| tokens.open_id.clone()));
+        // No stated lifetime and a way to renew: assume a short one. With no refresh token the
+        // expiry stays unknown (`None`), as the platform never said.
+        let lifetime = self.expires_in.or(refresh_token
+            .is_some()
+            .then_some(ASSUMED_ACCESS_LIFETIME_SECONDS));
         let meta = TokenMeta {
-            access_expires_at: expiry(now, self.expires_in),
+            access_expires_at: expiry(now, lifetime),
             refresh_expires_at: expiry(now, self.refresh_expires_in),
             scopes: self.scope,
             refreshable: refresh_token.is_some(),
@@ -180,6 +212,27 @@ impl TokenGrant {
             access_token: self.access_token,
             refresh_token,
             open_id,
+        };
+        (tokens, meta)
+    }
+}
+
+impl TokenGrant {
+    /// The tokens and metadata for a platform whose access token **refreshes itself** (Threads,
+    /// Instagram Login): there is no refresh token, so [`TokenGrant::into_tokens`] would store the
+    /// credential as not refreshable and the token manager would let it die at its expiry. Here
+    /// `refreshable` is `true`.
+    pub fn into_self_refreshing(self, now: DateTime<Utc>) -> (OAuthTokens, TokenMeta) {
+        let meta = TokenMeta {
+            access_expires_at: expiry(now, self.expires_in),
+            refresh_expires_at: None,
+            scopes: self.scope,
+            refreshable: true,
+        };
+        let tokens = OAuthTokens {
+            access_token: self.access_token,
+            refresh_token: None,
+            open_id: self.open_id,
         };
         (tokens, meta)
     }
@@ -196,6 +249,12 @@ fn token_api_error(extra: fn(u16, &[u8]) -> Hint, status: u16, body: &[u8]) -> A
         }
         _ => {
             let hint = extra(status, body);
+            // A 401 with no OAuth error code is a failed client authentication, not a dead grant.
+            let hint = if status == 401 && hint == Hint::None {
+                Hint::Refused
+            } else {
+                hint
+            };
             (code, hint)
         }
     };
@@ -235,10 +294,17 @@ fn error_inside(value: &Value) -> bool {
     }
 }
 
+/// A whole number of seconds. Some platforms answer a float (`3600.0`) or a string.
 fn number(value: &Value, key: &str) -> Option<u64> {
+    let seconds = |float: f64| (float.is_finite() && float >= 0.0).then(|| float.floor() as u64);
     match value.get(key)? {
-        Value::Number(n) => n.as_u64(),
-        Value::String(s) => s.trim().parse().ok(),
+        Value::Number(n) => n.as_u64().or_else(|| n.as_f64().and_then(seconds)),
+        Value::String(s) => {
+            let s = s.trim();
+            s.parse()
+                .ok()
+                .or_else(|| s.parse::<f64>().ok().and_then(seconds))
+        }
         _ => None,
     }
 }
@@ -293,6 +359,10 @@ async fn token_request(
         )
         .header("accept", "application/json")
         .secret(app.client_secret.expose())
+        // Never repeated: a code or a rotating refresh token is spent by the first request, so a
+        // repeat after a lost answer would be refused as `invalid_grant` and look like a revoked
+        // grant.
+        .no_retry()
         .form(&pairs);
     for secret in secrets {
         call = call.secret(secret);
@@ -337,9 +407,15 @@ pub async fn exchange_code(
         ("redirect_uri", redirect_uri.to_string()),
     ];
     let mut secrets = vec![code];
-    if spec.pkce == PkceMode::S256
-        && let Some(pkce) = pkce
-    {
+    if spec.pkce == PkceMode::S256 {
+        let Some(pkce) = pkce else {
+            return Err(SdkError::refused(
+                spec.platform,
+                Phase::Read,
+                "pkce_required",
+                "this platform needs the PKCE verifier to trade the code",
+            ));
+        };
         form.push(("code_verifier", pkce.verifier.expose().clone()));
         secrets.push(pkce.verifier.expose().as_str());
     }

@@ -26,6 +26,7 @@ pub trait MediaSource: Send + Sync {
 
 /// How a stream disagreed with its declared size.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum LengthKind {
     /// The stream ended after `got` bytes.
     Shorter { got: u64 },
@@ -50,6 +51,7 @@ impl fmt::Display for LengthKind {
 
 /// A media stream that failed or did not match its size.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum MediaError {
     #[error("the media stream does not match its declared size of {declared} bytes: {kind}")]
     LengthMismatch { declared: u64, kind: LengthKind },

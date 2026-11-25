@@ -1,5 +1,6 @@
 //! Memory stays flat while a 300 MiB video goes through the LinkedIn client. This binary holds a
 //! single test so that nothing else moves the process high-water mark.
+#![cfg(target_os = "linux")]
 
 #[path = "../support/mod.rs"]
 mod support;

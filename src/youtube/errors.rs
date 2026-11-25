@@ -16,8 +16,67 @@
 //! | 401 | `authError`, `unauthorized`, `expired`, ... | auth expired |
 //! | 5xx | `backendError`, `internalError`, `notReady` | per phase (unknown after a commit request) |
 
+use std::time::Duration;
+
+use chrono::{DateTime, Datelike, NaiveDate, Utc, Weekday};
+
 use crate::error::Hint;
 use crate::http::{ApiError, generic_error};
+
+/// The reasons of the daily quota, which resets at midnight Pacific Time.
+///
+/// The reader returns the reason as Google writes it (`quotaExceeded`); the error built from it has
+/// it in snake_case. Both spellings are listed so the check holds on either.
+pub(crate) const DAILY_QUOTA_CODES: [&str; 4] = [
+    "quotaExceeded",
+    "dailyLimitExceeded",
+    "quota_exceeded",
+    "daily_limit_exceeded",
+];
+
+/// The `n`th Sunday of `month`.
+fn nth_sunday(year: i32, month: u32, n: u32) -> NaiveDate {
+    let first = NaiveDate::from_ymd_opt(year, month, 1).expect("a real date");
+    let offset =
+        (7 + Weekday::Sun.num_days_from_monday() - first.weekday().num_days_from_monday()) % 7;
+    first + chrono::Days::new(u64::from(offset + 7 * (n - 1)))
+}
+
+/// Pacific Time's offset from UTC, in hours, at `instant`: -7 in daylight saving time (from 2:00 on
+/// the second Sunday of March to 2:00 on the first Sunday of November), else -8.
+fn pacific_offset_hours(instant: DateTime<Utc>) -> i64 {
+    let year = instant.year();
+    let starts = nth_sunday(year, 3, 2)
+        .and_hms_opt(10, 0, 0)
+        .expect("a time")
+        .and_utc();
+    let ends = nth_sunday(year, 11, 1)
+        .and_hms_opt(9, 0, 0)
+        .expect("a time")
+        .and_utc();
+    if instant >= starts && instant < ends {
+        -7
+    } else {
+        -8
+    }
+}
+
+/// How long until YouTube's daily quota resets: the next midnight in Pacific Time
+/// (<https://developers.google.com/youtube/v3/getting-started#quota>).
+pub fn quota_resets_in(now: DateTime<Utc>) -> Duration {
+    let offset = pacific_offset_hours(now);
+    let local_today = (now + chrono::Duration::hours(offset)).date_naive();
+    let midnight = |offset: i64| {
+        (local_today + chrono::Days::new(1))
+            .and_hms_opt(0, 0, 0)
+            .expect("a time")
+            .and_utc()
+            - chrono::Duration::hours(offset)
+    };
+    // A change of offset between now and that midnight (the switch is at 2:00) moves it by an hour.
+    let reset = midnight(pacific_offset_hours(midnight(offset)));
+    (reset - now).to_std().unwrap_or(Duration::from_secs(3600))
+}
 
 /// The reasons that mean a quota or rate limit was reached.
 const RATE_LIMITED: [&str; 6] = [

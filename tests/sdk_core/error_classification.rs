@@ -73,6 +73,12 @@ fn a_hint_overrides_the_status() {
     for phase in PHASES {
         for status in [200u16, 400, 401, 403, 409, 429, 500, 503] {
             for (hint, class) in expected {
+                // a server error while the post is made is the one status no hint can override
+                let class = if phase == Phase::Commit && (500..=599).contains(&status) {
+                    ErrorClass::OutcomeUnknown
+                } else {
+                    class
+                };
                 assert_eq!(
                     classify(phase, Seen::Status { status, hint }),
                     class,
@@ -80,6 +86,47 @@ fn a_hint_overrides_the_status() {
                 );
             }
         }
+    }
+}
+
+#[test]
+fn a_5xx_in_commit_stays_unknown_whatever_the_platform_hint_says() {
+    for status in [500u16, 502, 503, 504, 599] {
+        for hint in [
+            Hint::None,
+            Hint::Refused,
+            Hint::AuthExpired,
+            Hint::RateLimited,
+        ] {
+            let error = error_for(Phase::Commit, Seen::Status { status, hint });
+            assert_eq!(error.class, ErrorClass::OutcomeUnknown, "{status} {hint:?}");
+            assert!(!error.nothing_created(), "{status} {hint:?}");
+        }
+    }
+    // 501: the server does not implement the call, nothing was done: a hint of "refused" holds
+    assert_eq!(
+        classify(
+            Phase::Commit,
+            Seen::Status {
+                status: 501,
+                hint: Hint::Refused
+            }
+        ),
+        ErrorClass::RuleRefused
+    );
+    // outside Commit nothing is created, so the hint still decides
+    for phase in [Phase::Read, Phase::Upload] {
+        assert_eq!(
+            classify(
+                phase,
+                Seen::Status {
+                    status: 503,
+                    hint: Hint::Refused
+                }
+            ),
+            ErrorClass::RuleRefused,
+            "{phase}"
+        );
     }
 }
 
@@ -121,6 +168,8 @@ fn nothing_created_is_true_exactly_when_the_platform_provably_holds_no_post() {
                 ErrorClass::RuleRefused | ErrorClass::AuthExpired | ErrorClass::RateLimited => true,
                 ErrorClass::Retryable => phase != Phase::Commit || *seen == Seen::ConnectFailed,
                 ErrorClass::OutcomeUnknown => false,
+                // The enum may grow: a new class needs an expectation here.
+                other => panic!("a class this test has no expectation for: {other:?}"),
             };
             assert_eq!(error.nothing_created(), expected, "{phase} {seen:?}");
         }

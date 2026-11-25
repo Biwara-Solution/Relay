@@ -26,6 +26,17 @@ async fn read(name: &str) -> PublishStatus {
         .unwrap_or_else(|e| panic!("{name}: {e}"))
 }
 
+/// Recorded from the real API (2026-11-20, sandbox, a SELF_ONLY direct post of the account that
+/// authorised the app): the finished post has no `publicaly_available_post_id` at all, so it
+/// reads as published with no post ids.
+#[tokio::test]
+async fn live_a_finished_private_post_is_published_with_no_post_ids() {
+    assert_eq!(
+        read("live_publish_status_private.json").await,
+        PublishStatus::Published { post_ids: vec![] }
+    );
+}
+
 #[tokio::test]
 async fn q_k10_the_request_carries_the_publish_id_as_a_string() {
     let server = serving(200, fixture("k10_status_processing_upload.json")).await;

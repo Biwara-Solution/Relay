@@ -18,8 +18,9 @@ use relay::imaging::policy::{
     BLUESKY_POST_IMAGE, LINKEDIN_POST_IMAGE, TIKTOK_PHOTO_PULL, YOUTUBE_THUMBNAIL,
 };
 use relay::imaging::{
-    CONVERTER_ID, ConvertError, ImagePolicy, ImageUse, MAX_SOURCE_BYTES, SourceKind, convert,
-    fit_quality, flatten_on_background, needs_conversion, policy_for, sniff,
+    CONVERTER_ID, ConvertError, ImagePolicy, ImageUse, MAX_SOURCE_BYTES, SourceKind,
+    carries_metadata, convert, convert_clean, fit_quality, flatten_on_background, needs_conversion,
+    policy_for, sniff,
 };
 use relay::linkedin::rules as linkedin_rules;
 use relay::tiktok::rules as tiktok_rules;
@@ -906,4 +907,142 @@ fn q_c7_source_hash_must_match_the_approved_hash() {
         convert(&jpeg, Some(&approved), &TIKTOK_PHOTO_PULL, true),
         Err(ConvertError::SourceChanged)
     );
+}
+
+// ---- a passthrough keeps the platform's pixel limit and says whether it carries metadata ----
+
+#[test]
+fn a_file_that_passes_through_is_held_to_the_pixel_limit_of_the_platform() {
+    // LinkedIn takes fewer than 36 152 320 pixels. A PNG declaring 8000 x 5000 is within the byte
+    // limit and of an accepted type, so it used to pass through unchecked.
+    let too_many = headed_png(8000, 5000);
+    assert_eq!(
+        convert(&too_many, None, &LINKEDIN_POST_IMAGE, false).unwrap_err(),
+        ConvertError::Pixels
+    );
+    // within the limit it passes through and reports the size its header declares
+    let fine = headed_png(6000, 5000);
+    let prepared = convert(&fine, None, &LINKEDIN_POST_IMAGE, false).expect("passthrough");
+    assert!(!prepared.converted);
+    assert_eq!((prepared.width, prepared.height), (6000, 5000));
+    // a platform with no pixel limit does not care
+    assert!(convert(&too_many, None, &BLUESKY_POST_IMAGE, false).is_ok());
+}
+
+fn plain_jpeg() -> Vec<u8> {
+    jpeg_bytes(32, 24, |x, y| [(x * 7) as u8, (y * 9) as u8, 90], 90)
+}
+
+#[test]
+fn metadata_in_a_jpeg_is_found_by_its_segments() {
+    let plain = plain_jpeg();
+    assert!(!carries_metadata(&plain, SourceKind::Jpeg));
+    let exif = with_segments(&plain, &[exif_orientation(6)]);
+    assert!(carries_metadata(&exif, SourceKind::Jpeg), "EXIF");
+    let xmp = with_segments(
+        &plain,
+        &[segment(0xE1, b"http://ns.adobe.com/xap/1.0/\0<x:xmpmeta/>")],
+    );
+    assert!(carries_metadata(&xmp, SourceKind::Jpeg), "XMP");
+    let photoshop = with_segments(&plain, &[segment(0xED, b"Photoshop 3.0\0")]);
+    assert!(
+        carries_metadata(&photoshop, SourceKind::Jpeg),
+        "Photoshop resources"
+    );
+    // a colour profile is not metadata: it changes how the picture looks
+    let profile = with_segments(&plain, &[icc_segment(&[0u8; 16])]);
+    assert!(!carries_metadata(&profile, SourceKind::Jpeg), "ICC");
+}
+
+#[test]
+fn a_jpeg_with_exif_passes_through_flagged_and_convert_clean_rewrites_it_without_metadata() {
+    let exif = with_segments(&plain_jpeg(), &[exif_orientation(1)]);
+    // accepted as it is: the default keeps the file and says it carries metadata
+    let kept = convert(&exif, None, &BLUESKY_POST_IMAGE, true).expect("passthrough");
+    assert!(!kept.converted);
+    assert!(kept.carries_metadata);
+    assert_eq!(kept.sent_sha256, kept.source_sha256);
+    // clean: decoded and written again, with no EXIF in the bytes
+    let clean = convert_clean(&exif, None, &BLUESKY_POST_IMAGE, true).expect("clean");
+    assert!(clean.converted);
+    assert!(!clean.carries_metadata);
+    let bytes = clean.bytes.expect("kept");
+    assert!(!contains(&bytes, b"Exif"), "no EXIF in the output");
+    assert!(!carries_metadata(&bytes, SourceKind::Jpeg));
+    assert_ne!(clean.sent_sha256, clean.source_sha256);
+    // a file with nothing to strip still passes through, byte for byte
+    let plain = plain_jpeg();
+    let same = convert_clean(&plain, None, &BLUESKY_POST_IMAGE, false).expect("passthrough");
+    assert!(!same.converted);
+    assert!(!same.carries_metadata);
+}
+
+#[test]
+fn a_png_with_text_chunks_is_flagged_and_cleaned() {
+    let mut out = Vec::new();
+    {
+        let mut encoder = png::Encoder::new(&mut out, 16, 16);
+        encoder.set_color(png::ColorType::Rgb);
+        encoder.set_depth(png::BitDepth::Eight);
+        encoder
+            .add_text_chunk("Comment".to_string(), "taken at 52.5N 13.4E".to_string())
+            .expect("a text chunk");
+        let mut writer = encoder.write_header().expect("header");
+        writer
+            .write_image_data(&[120u8; 16 * 16 * 3])
+            .expect("pixels");
+    }
+    assert!(carries_metadata(&out, SourceKind::Png));
+    let kept = convert(&out, None, &LINKEDIN_POST_IMAGE, false).expect("passthrough");
+    assert!(kept.carries_metadata && !kept.converted);
+    let clean = convert_clean(&out, None, &LINKEDIN_POST_IMAGE, true).expect("clean");
+    assert!(clean.converted);
+    assert!(!contains(&clean.bytes.expect("kept"), b"52.5N"));
+    // a PNG with no text passes through
+    let mut plain = Vec::new();
+    {
+        let mut encoder = png::Encoder::new(&mut plain, 16, 16);
+        encoder.set_color(png::ColorType::Rgb);
+        encoder.set_depth(png::BitDepth::Eight);
+        let mut writer = encoder.write_header().expect("header");
+        writer
+            .write_image_data(&[120u8; 16 * 16 * 3])
+            .expect("pixels");
+    }
+    assert!(!carries_metadata(&plain, SourceKind::Png));
+}
+
+#[test]
+fn a_webp_with_metadata_is_flagged_and_cannot_be_cleaned_here() {
+    let chunk = |name: &[u8; 4], data: &[u8]| {
+        let mut bytes = name.to_vec();
+        bytes.extend_from_slice(&(data.len() as u32).to_le_bytes());
+        bytes.extend_from_slice(data);
+        if data.len() % 2 == 1 {
+            bytes.push(0);
+        }
+        bytes
+    };
+    let riff = |chunks: &[Vec<u8>]| {
+        let body: Vec<u8> = chunks.concat();
+        let mut bytes = b"RIFF".to_vec();
+        bytes.extend_from_slice(&((body.len() + 4) as u32).to_le_bytes());
+        bytes.extend_from_slice(b"WEBP");
+        bytes.extend_from_slice(&body);
+        bytes
+    };
+    let with_exif = riff(&[chunk(b"VP8 ", &[0; 10]), chunk(b"EXIF", &[1, 2, 3])]);
+    let plain = riff(&[chunk(b"VP8 ", &[0; 10])]);
+    assert!(carries_metadata(&with_exif, SourceKind::Webp));
+    assert!(!carries_metadata(&plain, SourceKind::Webp));
+    assert!(
+        convert(&with_exif, None, &BLUESKY_POST_IMAGE, false)
+            .expect("passthrough")
+            .carries_metadata
+    );
+    assert_eq!(
+        convert_clean(&with_exif, None, &BLUESKY_POST_IMAGE, false).unwrap_err(),
+        ConvertError::NotConvertible
+    );
+    assert!(convert_clean(&plain, None, &BLUESKY_POST_IMAGE, false).is_ok());
 }

@@ -1,0 +1,10 @@
+{
+  "data": {
+    "status": "PUBLISH_COMPLETE"
+  },
+  "error": {
+    "code": "ok",
+    "log_id": "LIVE-LOG-ID",
+    "message": ""
+  }
+}

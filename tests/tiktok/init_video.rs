@@ -28,8 +28,17 @@ pub fn options() -> TikTokOptions {
 
 const UPLOAD_URL: &str = "https://upload.tiktok-test.example/up/abc?upload_id=SECRET-UP-1";
 
-async fn serving(status: u16, body: Value) -> MockServer {
+/// The upload address of a fake: on the fake's own origin, which is what a trusted address is
+/// in a test (an address on another host is refused, see `strict_host` and `upload_url_trust`).
+fn local_upload(server: &MockServer) -> String {
+    format!("{}/up/abc?upload_id=SECRET-UP-1", server.uri())
+}
+
+async fn serving(status: u16, mut body: Value) -> MockServer {
     let server = MockServer::start().await;
+    if body["data"]["upload_url"] == UPLOAD_URL {
+        body["data"]["upload_url"] = Value::String(local_upload(&server));
+    }
     Mock::given(method("POST"))
         .and(path("/v2/post/publish/video/init/"))
         .respond_with(json_response(status, body))
@@ -60,7 +69,7 @@ async fn q_k6_the_init_body_is_the_documented_one() {
     .await
     .expect("init");
     assert_eq!(response.publish_id, "v_pub_file~v2.123456789");
-    assert_eq!(response.upload_url.expose(), UPLOAD_URL);
+    assert_eq!(response.upload_url.expose(), &local_upload(&server));
     assert!(
         !format!("{response:?}").contains("SECRET-UP-1"),
         "the upload URL is a secret"
@@ -230,7 +239,7 @@ async fn q_k6_init_creates_no_post_so_a_server_error_is_repeated() {
         .respond_with(Flaky {
             failures: 2,
             seen: AtomicUsize::new(0),
-            answer: init_answer(UPLOAD_URL),
+            answer: init_answer(&local_upload(&server)),
         })
         .mount(&server)
         .await;

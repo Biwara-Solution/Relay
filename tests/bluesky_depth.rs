@@ -258,7 +258,10 @@ async fn q_s10_no_write_when_a_read_fails() {
     let error = create(&fast_http(), &session, "a", &uri("3kroot"), &uri("3kroot"))
         .await
         .expect_err("server error");
-    assert_not_sent(&error, "parent_read_failed");
+    // the read keeps the class of what happened (a server error is retryable), not a refusal
+    assert_eq!(error.class, ErrorClass::Retryable, "{error}");
+    assert_eq!(error.status, Some(500), "{error}");
+    assert!(error.nothing_created(), "{error}");
     assert!(requests_to(&server, CREATE_RECORD).await.is_empty());
 
     // the root reads fine but the parent does not: still no write

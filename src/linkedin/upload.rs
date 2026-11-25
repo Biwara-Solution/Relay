@@ -38,7 +38,7 @@ use serde_json::{Value, json};
 
 use super::errors::{Api, PLATFORM, api_error, part_error};
 use super::identity::{encode_component, is_author, is_urn};
-use crate::error::{Phase, SdkError};
+use crate::error::{ErrorClass, Phase, SdkError};
 use crate::media::{ChunkReader, LengthKind, MediaError, MediaSource};
 
 /// The largest part this client will hold in memory. LinkedIn's parts are 4 MiB.
@@ -53,17 +53,18 @@ pub struct VideoWait {
 }
 
 impl Default for VideoWait {
-    /// 12 requests, 5 seconds apart.
+    /// 60 requests, 5 seconds apart: five minutes, which a video needs.
     fn default() -> VideoWait {
         VideoWait {
             interval: Duration::from_secs(5),
-            max_polls: 12,
+            max_polls: 60,
         }
     }
 }
 
 /// What the wait for a video found.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum VideoReady {
     /// LinkedIn says `AVAILABLE`.
     Available,
@@ -338,11 +339,14 @@ impl Api {
                 _ => {}
             }
         }
-        Err(SdkError::refused(
+        // Still processing is not a refusal: nothing is wrong, the caller waits and asks again.
+        Err(SdkError::new(
             PLATFORM,
             Phase::Read,
+            ErrorClass::Retryable,
             "video_processing_timeout",
             "LinkedIn is still processing the video",
+            &[],
         )
         .with_status(200))
     }

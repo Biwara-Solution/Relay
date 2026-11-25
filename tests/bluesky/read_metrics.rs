@@ -13,6 +13,40 @@ use crate::support::fast_http;
 const GET_POSTS: &str = "app.bsky.feed.getPosts";
 const GET_RECORD: &str = "com.atproto.repo.getRecord";
 
+/// Recorded from the real service (2026-11-20): `getRecord` of a post that carries a `#tag`. It is
+/// read as found with its cid, and the tag facet Relay builds for the same text has exactly the
+/// UTF-8 byte offsets the service stored.
+#[tokio::test]
+async fn live_get_record_is_found_and_the_tag_facet_offsets_match() {
+    let body = fixture!("live_get_record_with_tag.json");
+    let value: serde_json::Value = serde_json::from_str(body).expect("json");
+    let uri = value["uri"].as_str().expect("uri").to_string();
+    let server = MockServer::start().await;
+    mount(&server, "GET", GET_RECORD, answer(200, body)).await;
+    let found = get_record(&fast_http(), &server.uri(), &uri)
+        .await
+        .expect("read");
+    assert_eq!(
+        found,
+        RecordReading::Found {
+            uri: uri.clone(),
+            cid: value["cid"].as_str().map(str::to_string),
+        }
+    );
+    let text = value["value"]["text"].as_str().expect("text");
+    let stored = &value["value"]["facets"][0]["index"];
+    let built = relay::bluesky::facets::tag_facets(text);
+    assert_eq!(built.len(), 1);
+    assert_eq!(
+        built[0].index.byte_start as u64,
+        stored["byteStart"].as_u64().unwrap()
+    );
+    assert_eq!(
+        built[0].index.byte_end as u64,
+        stored["byteEnd"].as_u64().unwrap()
+    );
+}
+
 #[tokio::test]
 async fn q_s8_metrics_missing_fields_are_none() {
     let server = MockServer::start().await;

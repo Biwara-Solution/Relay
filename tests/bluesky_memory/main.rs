@@ -1,6 +1,7 @@
 //! A 100 MiB video goes through the video upload as one streamed request and the process memory
 //! stays flat. This binary holds a single test so that nothing else moves the high-water mark.
 //! The fake service keeps counts only (a mock server would buffer the whole body).
+#![cfg(target_os = "linux")]
 
 #[path = "../support/mod.rs"]
 mod support;

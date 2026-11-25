@@ -227,3 +227,59 @@ fn a_failing_call_leaves_no_secret_in_the_error_or_the_log() {
     }
     assert!(!error.message.contains(&uri));
 }
+
+/// The input the fuzzer found: a text and secrets (split on NUL) whose letters are in the marker.
+const FUZZ_OOM: [u8; 219] = [
+    8, 0, 16, 0, 8, 48, 0, 8, 0, 0, 0, 0, 0, 156, 255, 0, 100, 0, 114, 101, 76, 76, 76, 76, 76, 59,
+    76, 76, 76, 8, 0, 16, 0, 8, 48, 0, 8, 0, 0, 0, 0, 0, 156, 255, 0, 100, 0, 114, 101, 76, 76, 76,
+    76, 76, 59, 76, 76, 76, 114, 108, 91, 114, 101, 100, 97, 99, 116, 0, 0, 8, 0, 0, 0, 0, 0, 100,
+    0, 0, 100, 0, 0, 0, 116, 0, 72, 0, 100, 0, 100, 0, 0, 100, 0, 0, 0, 100, 255, 255, 191, 255,
+    255, 255, 255, 1, 100, 0, 0, 0, 116, 0, 72, 0, 100, 0, 100, 0, 0, 100, 0, 0, 0, 108, 0, 100,
+    16, 0, 100, 0, 0, 0, 100, 0, 100, 16, 0, 0, 100, 0, 114, 108, 91, 114, 101, 100, 97, 99, 116,
+    0, 0, 8, 0, 0, 0, 0, 0, 100, 0, 0, 100, 0, 0, 0, 116, 0, 72, 0, 100, 0, 100, 0, 0, 100, 0, 0,
+    0, 100, 255, 255, 191, 255, 255, 255, 255, 1, 100, 0, 0, 0, 116, 0, 72, 0, 100, 0, 100, 0, 0,
+    100, 0, 0, 0, 108, 0, 100, 16, 0, 100, 0, 0, 0, 100, 0, 100, 16, 0, 0, 100, 0, 72,
+];
+
+#[test]
+fn secrets_that_appear_in_the_marker_cannot_make_the_text_grow() {
+    // `redact` replaced the secrets one after another on the text already redacted, so a secret
+    // such as `d` matched inside `[redacted]` again and the text grew exponentially (2 GB from
+    // 219 bytes). All secrets are now replaced in one pass over the original text.
+    let mut parts = FUZZ_OOM.split(|byte| *byte == 0);
+    let text = String::from_utf8_lossy(parts.next().expect("a text")).to_string();
+    let secrets: Vec<String> = parts
+        .filter_map(|part| std::str::from_utf8(part).ok().map(str::to_string))
+        .collect();
+    let refs: Vec<&str> = secrets.iter().map(String::as_str).collect();
+    let started = std::time::Instant::now();
+    let redacted = relay::error::redact(&text, &refs);
+    assert!(redacted.chars().count() <= relay::error::MESSAGE_LIMIT);
+    assert!(
+        started.elapsed() < std::time::Duration::from_secs(2),
+        "it is not slow either"
+    );
+
+    // the same shape, spelled out: many secrets, all letters of the marker, a long text
+    let letters: Vec<&str> = ["d", "e", "r", "a", "c", "t", "[", "]"]
+        .into_iter()
+        .cycle()
+        .take(96)
+        .collect();
+    let long = "reacted [d] ".repeat(2000);
+    let started = std::time::Instant::now();
+    let redacted = relay::error::redact(&long, &letters);
+    assert!(redacted.chars().count() <= relay::error::MESSAGE_LIMIT);
+    assert!(started.elapsed() < std::time::Duration::from_secs(2));
+}
+
+#[test]
+fn a_secret_is_replaced_once_and_the_longest_match_wins() {
+    let out = relay::error::redact("token=abc-SECRET-123 and abc", &["abc", "abc-SECRET-123"]);
+    assert!(!out.contains("SECRET"), "{out}");
+    assert!(!out.contains("abc"), "{out}");
+    // a form-encoded spelling goes in the same pass
+    let out = relay::error::redact("q=a+b%26c and a b&c", &["a b&c"]);
+    assert!(!out.contains("a+b"), "{out}");
+    assert!(!out.contains("a b&c"), "{out}");
+}

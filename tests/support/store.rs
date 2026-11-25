@@ -78,6 +78,21 @@ impl MemoryTokenStore {
         );
     }
 
+    /// Another worker's refresh lands: the stored credential is replaced, the revision moves on
+    /// and any claim is gone.
+    pub fn force_revision(&self, account: &AccountKey, credential: Credential, meta: TokenMeta) {
+        let mut rows = self.rows.lock().expect("rows lock");
+        if let Some(row) = rows.get_mut(&account.0) {
+            let revision = row.stored.revision + 1;
+            row.stored = StoredCredential {
+                credential,
+                meta,
+                revision,
+            };
+            row.claim = None;
+        }
+    }
+
     /// The stored credential exactly as saved.
     pub fn get(&self, account: &AccountKey) -> Option<StoredCredential> {
         self.rows
@@ -221,9 +236,16 @@ impl TokenStore for MemoryTokenStore {
         Ok(count)
     }
 
-    async fn require_reauth(&self, account: &AccountKey, code: &str) -> Result<(), StoreError> {
+    async fn require_reauth(
+        &self,
+        account: &AccountKey,
+        code: &str,
+        expected_revision: i64,
+    ) -> Result<(), StoreError> {
         let mut rows = self.rows.lock().expect("rows lock");
-        if let Some(row) = rows.get_mut(&account.0) {
+        if let Some(row) = rows.get_mut(&account.0)
+            && row.stored.revision == expected_revision
+        {
             row.reauth = Some(code.to_string());
         }
         drop(rows);

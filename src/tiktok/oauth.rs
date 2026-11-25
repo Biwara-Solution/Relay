@@ -102,6 +102,7 @@ pub fn authorize_url(
 
 /// What a grant allows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct GrantedScopes {
     /// `video.list` was granted: the account's posts can be measured.
     pub metrics: bool,

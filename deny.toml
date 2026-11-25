@@ -1,0 +1,48 @@
+# cargo-deny configuration, run by CI (`cargo deny --locked check advisories bans licenses sources`).
+
+# Development dependencies (the test servers, the fakes) are not part of what a consumer links.
+[graph]
+exclude-dev = true
+
+[advisories]
+version = 2
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono is in the public API (Clock, TokenMeta, upload sessions); replacing it is a deliberate breaking change, not a patch" },
+]
+
+[licenses]
+version = 2
+# Relay itself has no licence yet (the owner decides), so a private crate is not checked.
+private = { ignore = true }
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
+    "CC0-1.0",
+    "BSL-1.0",
+]
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
+deny = [
+    { crate = "sqlx" },
+    { crate = "redis" },
+    { crate = "openssl" },
+    { crate = "native-tls" },
+    # axum is a test server only: it must never become a normal dependency
+    { crate = "axum" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

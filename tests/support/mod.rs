@@ -114,3 +114,85 @@ pub fn serve_then_vanish(replies: &[(u16, &[(&str, &str)])]) -> std::net::Socket
 pub fn answer_once_then_vanish(status: u16) -> std::net::SocketAddr {
     serve_then_vanish(&[(status, &[])])
 }
+
+/// What a scripted server does with one connection.
+pub enum Turn {
+    /// Reads the request, then answers with `status` and a JSON `body`.
+    Reply { status: u16, body: String },
+    /// Reads the whole request and closes the connection without a word: the answer is lost.
+    DropAfterRequest,
+    /// Reads the whole request and stays silent for `real` time before closing: a host that hangs.
+    Hang { real: std::time::Duration },
+}
+
+/// A listener that handles one connection per turn, in order, then closes for good. Returns its
+/// address and the request lines it read (`POST /path`), in order, so a test can count writes.
+/// Every answer carries `connection: close`, so each request is a new connection.
+pub fn scripted_server(
+    turns: Vec<Turn>,
+) -> (
+    std::net::SocketAddr,
+    std::sync::Arc<std::sync::Mutex<Vec<String>>>,
+) {
+    use std::io::{Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
+    let addr = listener.local_addr().expect("address");
+    let log = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let seen = log.clone();
+    std::thread::spawn(move || {
+        for turn in turns {
+            let Ok((mut stream, _)) = listener.accept() else {
+                return;
+            };
+            let mut bytes: Vec<u8> = Vec::new();
+            let mut buffer = [0u8; 65536];
+            let mut total: Option<usize> = None;
+            loop {
+                let n = match stream.read(&mut buffer) {
+                    Ok(0) | Err(_) => break,
+                    Ok(n) => n,
+                };
+                bytes.extend_from_slice(&buffer[..n]);
+                if total.is_none()
+                    && let Some(end) = bytes.windows(4).position(|w| w == b"\r\n\r\n")
+                {
+                    let head = String::from_utf8_lossy(&bytes[..end]).to_ascii_lowercase();
+                    let length = head
+                        .lines()
+                        .find_map(|line| line.strip_prefix("content-length:"))
+                        .and_then(|value| value.trim().parse::<usize>().ok())
+                        .unwrap_or(0);
+                    total = Some(end + 4 + length);
+                }
+                if total.is_some_and(|total| bytes.len() >= total) {
+                    break;
+                }
+            }
+            let head = String::from_utf8_lossy(&bytes);
+            let line = head.lines().next().unwrap_or("").to_string();
+            let mut parts = line.split_whitespace();
+            let request = format!(
+                "{} {}",
+                parts.next().unwrap_or(""),
+                parts.next().unwrap_or("").split('?').next().unwrap_or("")
+            );
+            seen.lock().expect("log lock").push(request);
+            match turn {
+                Turn::Reply { status, body } => {
+                    let text = format!(
+                        "HTTP/1.1 {status} Answer\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}",
+                        body.len()
+                    );
+                    let _ = stream.write_all(text.as_bytes());
+                    let _ = stream.flush();
+                }
+                Turn::DropAfterRequest => drop(stream),
+                Turn::Hang { real } => {
+                    std::thread::sleep(real);
+                    drop(stream);
+                }
+            }
+        }
+    });
+    (addr, log)
+}

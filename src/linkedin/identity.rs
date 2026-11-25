@@ -22,6 +22,7 @@ use crate::error::{Phase, SdkError};
 
 /// A connected member.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Person {
     /// The `sub` claim of the userinfo answer.
     pub sub: String,

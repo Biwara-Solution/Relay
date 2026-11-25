@@ -8,7 +8,7 @@
 //! - reads the answer through a bounded reader (1 MiB; a larger success answer is
 //!   `MalformedSuccess`),
 //! - turns every status of 400 or more into an [`SdkError`] through the platform's [`ErrorReader`]
-//!   and [`classify`],
+//!   and [`classify`](crate::classify),
 //! - repeats a request only in the `Read` and `Upload` phases, only when its body can be replayed,
 //!   at most 3 times in all, 500 ms doubling, honouring `Retry-After` up to 30 seconds. A
 //!   `Commit`-phase request is never repeated here.
@@ -559,7 +559,9 @@ impl Call {
         );
         if status >= 400 {
             let info = reader(status, &body);
-            let retry_after = self.retry_after(&headers);
+            let retry_after = self.retry_after(&headers).or_else(|| {
+                implied_retry_after(self.platform, &info.code, self.http.inner.clock.now())
+            });
             let error = SdkError::from_answer(
                 self.platform,
                 self.phase,
@@ -713,4 +715,11 @@ pub fn parse_retry_after(value: &str, now: DateTime<Utc>) -> Option<Duration> {
         .with_timezone(&Utc);
     let wait = (date - now).to_std().unwrap_or(Duration::ZERO);
     Some(wait.min(RETRY_AFTER_CEILING))
+}
+
+/// The pause a platform's answer implies when it sent no `Retry-After`: YouTube's daily quota
+/// resets at midnight Pacific Time, so a `quotaExceeded` answer says when to ask again.
+fn implied_retry_after(platform: &str, code: &str, now: DateTime<Utc>) -> Option<Duration> {
+    (platform == "youtube" && crate::youtube::errors::DAILY_QUOTA_CODES.contains(&code))
+        .then(|| crate::youtube::errors::quota_resets_in(now))
 }

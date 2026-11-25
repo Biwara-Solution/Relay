@@ -6,7 +6,8 @@ use std::time::Duration;
 use chrono::{TimeZone, Utc};
 use relay::error::{ErrorClass, Hint};
 use relay::oauth::{
-    OAuthApp, OAuthSpec, Pkce, PkceMode, TokenGrant, authorize_url, exchange_code, refresh,
+    ASSUMED_ACCESS_LIFETIME_SECONDS, OAuthApp, OAuthSpec, Pkce, PkceMode, TokenGrant,
+    authorize_url, exchange_code, generate_state, refresh, verify_state,
 };
 use relay::secret::Secret;
 use relay::token::{OAuthTokens, TokenMeta};
@@ -334,8 +335,8 @@ async fn a_server_error_in_an_exchange_is_retryable() {
     assert_eq!(error.class, ErrorClass::Retryable);
     assert!(error.nothing_created());
     assert_eq!(
-        count, 3,
-        "a read-phase request is repeated by the HTTP layer"
+        count, 1,
+        "a token request is never repeated: a code or a rotating refresh token is spent by it"
     );
 }
 
@@ -486,5 +487,164 @@ fn a_missing_refresh_token_keeps_the_stored_one_and_the_open_id() {
     assert_eq!(
         rotated.refresh_token.as_ref().map(|t| t.expose().as_str()),
         Some("r-new")
+    );
+}
+
+#[tokio::test]
+async fn a_refresh_is_sent_once_whatever_the_answer() {
+    for status in [500u16, 503] {
+        let server = MockServer::start().await;
+        Mock::given(any())
+            .respond_with(
+                ResponseTemplate::new(status)
+                    .set_body_json(serde_json::json!({"error": "server_error"})),
+            )
+            .mount(&server)
+            .await;
+        let spec = tiktok(&format!("{}/token", server.uri()));
+        let error = refresh(
+            &fast_http(),
+            &spec,
+            &app(),
+            &Secret::new("r-old".to_string()),
+        )
+        .await
+        .expect_err("the refresh fails");
+        assert_eq!(error.class, ErrorClass::Retryable, "{status}");
+        assert_eq!(
+            server.received_requests().await.expect("recorded").len(),
+            1,
+            "{status}: a rotating refresh token is spent by the first request"
+        );
+    }
+}
+
+#[tokio::test]
+async fn a_bare_401_from_a_token_endpoint_is_not_a_dead_grant() {
+    // No OAuth error code: the endpoint refused the client's authentication, which says nothing
+    // about the member's grant, so it must not flag the account for reconnecting.
+    for body in [
+        serde_json::json!({}),
+        serde_json::json!({"message": "Unauthorized"}),
+    ] {
+        let (error, count) = failing(401, body, &[]).await;
+        assert_ne!(error.class, ErrorClass::AuthExpired, "{error}");
+        assert_eq!(error.class, ErrorClass::RuleRefused, "{error}");
+        assert_eq!(error.status, Some(401));
+        assert_eq!(count, 1);
+    }
+    // invalid_grant stays what it was
+    let (error, _) = failing(400, serde_json::json!({"error": "invalid_grant"}), &[]).await;
+    assert_eq!(error.class, ErrorClass::AuthExpired);
+}
+
+#[tokio::test]
+async fn a_lifetime_sent_as_a_float_or_text_is_read() {
+    for (raw, want) in [
+        ("3600.0", Some(3600)),
+        ("3599.9", Some(3599)),
+        ("\"7200\"", Some(7200)),
+        ("\"7200.5\"", Some(7200)),
+        ("-5", None),
+        ("null", None),
+    ] {
+        let server = MockServer::start().await;
+        let body = format!(r#"{{"access_token":"a","expires_in":{raw}}}"#);
+        Mock::given(any())
+            .respond_with(ResponseTemplate::new(200).set_body_raw(body, "application/json"))
+            .mount(&server)
+            .await;
+        let spec = google(&format!("{}/token", server.uri()));
+        let grant = refresh(&fast_http(), &spec, &app(), &Secret::new("r".to_string()))
+            .await
+            .expect("a grant");
+        assert_eq!(grant.expires_in, want, "{raw}");
+    }
+}
+
+#[test]
+fn a_grant_with_no_lifetime_is_not_valid_for_ever() {
+    let now = Utc.with_ymd_and_hms(2026, 11, 18, 0, 0, 0).unwrap();
+    let grant = |refresh_token: Option<&str>| TokenGrant {
+        access_token: Secret::new("a".to_string()),
+        refresh_token: refresh_token.map(|t| Secret::new(t.to_string())),
+        expires_in: None,
+        refresh_expires_in: None,
+        scope: vec![],
+        open_id: None,
+    };
+    // A refresh token is held: assume a short life so the token is renewed, never trusted for ever.
+    let (_, meta) = grant(Some("r")).into_tokens(now, None);
+    assert_eq!(
+        meta.access_expires_at,
+        Some(now + chrono::Duration::seconds(ASSUMED_ACCESS_LIFETIME_SECONDS as i64))
+    );
+    // Nothing to renew with: the platform never said, so the expiry stays unknown.
+    let (_, meta) = grant(None).into_tokens(now, None);
+    assert_eq!(meta.access_expires_at, None);
+    // A stated lifetime is used as it is.
+    let mut stated = grant(Some("r"));
+    stated.expires_in = Some(120);
+    let (_, meta) = stated.into_tokens(now, None);
+    assert_eq!(
+        meta.access_expires_at,
+        Some(now + chrono::Duration::seconds(120))
+    );
+}
+
+#[test]
+fn the_state_is_random_and_verified_without_an_early_exit() {
+    let a = generate_state();
+    let b = generate_state();
+    assert_eq!(a.len(), 32);
+    assert_ne!(a, b, "two states are never the same");
+    assert!(
+        a.bytes()
+            .all(|c| c.is_ascii_alphanumeric() || b"-._~".contains(&c)),
+        "{a}"
+    );
+    assert!(verify_state(&a, &a));
+    assert!(!verify_state(&a, &b));
+    assert!(!verify_state(&a, &a[..31]), "a shorter state never matches");
+    assert!(
+        !verify_state(&a, &format!("{a}x")),
+        "a longer state never matches"
+    );
+    assert!(!verify_state("", ""), "an empty state never matches");
+}
+
+#[tokio::test]
+async fn a_pkce_exchange_without_the_verifier_is_refused_before_any_request() {
+    let server = MockServer::start().await;
+    Mock::given(any())
+        .respond_with(
+            ResponseTemplate::new(200).set_body_json(serde_json::json!({"access_token": "a"})),
+        )
+        .mount(&server)
+        .await;
+    let mut spec = google(&format!("{}/token", server.uri()));
+    spec.pkce = PkceMode::S256;
+    let error = exchange_code(&fast_http(), &spec, &app(), REDIRECT, "CODE-1", None)
+        .await
+        .expect_err("no verifier");
+    assert_eq!(error.code, "pkce_required");
+    assert_eq!(error.class, ErrorClass::RuleRefused);
+    assert!(error.nothing_created());
+    assert!(
+        server
+            .received_requests()
+            .await
+            .expect("recorded")
+            .is_empty()
+    );
+    // with the verifier the code is traded and the verifier travels in the form
+    let pkce = Pkce::generate();
+    exchange_code(&fast_http(), &spec, &app(), REDIRECT, "CODE-1", Some(&pkce))
+        .await
+        .expect("traded");
+    let form = form_of(&server.received_requests().await.expect("recorded")[0].body);
+    assert_eq!(
+        form.get("code_verifier").map(String::as_str),
+        Some(pkce.verifier.expose().as_str())
     );
 }

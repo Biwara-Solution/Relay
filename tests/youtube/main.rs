@@ -11,6 +11,7 @@ mod errors_table;
 mod fake;
 mod metrics;
 mod oauth_flow;
+mod quota_and_scope;
 mod rules_options;
 mod status;
 mod upload;

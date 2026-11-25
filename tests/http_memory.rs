@@ -1,6 +1,7 @@
 //! Memory stays flat while hundreds of megabytes go through the HTTP layer, both as one streamed
 //! body and as chunks cut by the chunk reader. This binary holds a single test so that nothing else
 //! moves the process high-water mark.
+#![cfg(target_os = "linux")]
 
 mod support;
 

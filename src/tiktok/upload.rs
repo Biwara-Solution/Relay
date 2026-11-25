@@ -22,17 +22,21 @@
 //!   posted" is `OutcomeUnknown`, and the publish id (known since init) lets the caller read the
 //!   status instead of guessing.
 
+use std::fmt;
 use std::time::Duration;
 
+use async_trait::async_trait;
 use bytes::Bytes;
 use reqwest::Method;
 
 use crate::error::{ErrorClass, Phase, SdkError};
-use crate::http::{ApiError, Http};
+use crate::http::{ApiError, Http, untrusted_upload_url};
 use crate::media::{ChunkReader, MediaSource};
 use crate::secret::Secret;
 
 use super::errors::PLATFORM;
+use super::oauth::TikTokEndpoints;
+use super::publish::{InitRequest, init_video};
 
 pub const MIN_CHUNK: u64 = 5 * 1024 * 1024;
 pub const MAX_CHUNK: u64 = 64_000_000;
@@ -49,6 +53,7 @@ pub const CHUNK_TIMEOUT: Duration = Duration::from_secs(300);
 
 /// A video size no plan can carry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum PlanError {
     #[error("the video size is zero or above 4 GB, or does not fit in 1000 chunks")]
     Size,
@@ -205,6 +210,28 @@ async fn send_chunk(
     }
 }
 
+/// True for an address the video may be sent to: https, or http on a loopback address (a local
+/// test host), and no user or password. Where the address came from is checked by `init`, which
+/// knows the endpoints; this is the check that holds for any caller of [`upload_chunks`].
+fn upload_target_is_acceptable(address: &str) -> bool {
+    let Ok(url) = url::Url::parse(address) else {
+        return false;
+    };
+    if !url.username().is_empty() || url.password().is_some() {
+        return false;
+    }
+    match url.scheme() {
+        "https" => url.host().is_some(),
+        "http" => match url.host() {
+            Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
+            Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+            Some(url::Host::Domain(name)) => name.eq_ignore_ascii_case("localhost"),
+            None => false,
+        },
+        _ => false,
+    }
+}
+
 /// Uploads `source` to `upload_url` in the chunks of `plan`, one after the other, holding one chunk
 /// in memory at a time. Returns when TikTok answered `201` to the final chunk.
 ///
@@ -217,6 +244,9 @@ pub async fn upload_chunks(
     plan: &ChunkPlan,
     mime: &str,
 ) -> Result<(), SdkError> {
+    if !upload_target_is_acceptable(upload_url.expose()) {
+        return Err(untrusted_upload_url(PLATFORM, Phase::Upload));
+    }
     if plan.video_size != source.size() || plan.total_chunk_count == 0 {
         return Err(SdkError::refused(
             PLATFORM,
@@ -246,4 +276,105 @@ pub async fn upload_chunks(
         send_chunk(http, upload_url, body, range, plan.video_size, mime, last).await?;
     }
     Ok(())
+}
+
+/// The upload task TikTok created for a video: what a caller must keep to ask about the post, or
+/// to know that bytes may have been sent, after a crash. The upload address is a secret: `Debug`
+/// hides it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UploadTask {
+    /// The record of the post at TikTok; status reads use it.
+    pub publish_id: String,
+    pub upload_url: Secret<String>,
+    pub video_size: u64,
+}
+
+/// The sink could not keep the task.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SinkError {
+    /// A short fixed code; never text from a person or a platform.
+    pub code: String,
+}
+
+impl SinkError {
+    pub fn new(code: &str) -> SinkError {
+        SinkError {
+            code: code.to_string(),
+        }
+    }
+}
+
+/// Where the caller keeps the task. [`UploadTaskSink::task_started`] is awaited after `init` and
+/// before the first byte is sent; an error from it ends the upload with no byte sent. It mirrors
+/// YouTube's `UploadSessionSink`: without it a crash between `init` and the last chunk loses the
+/// `publish_id`, and the post can no longer be looked up.
+#[async_trait]
+pub trait UploadTaskSink: Send + Sync {
+    async fn task_started(&self, task: &UploadTask) -> Result<(), SinkError>;
+}
+
+/// An upload that did not finish. `publish_id` is known from the moment `init` answered, so a
+/// failure of the sink or of any chunk carries it: the caller reads the status with it instead of
+/// guessing. It is `None` only when `init` itself failed and no task exists.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UploadFailure {
+    pub error: SdkError,
+    pub publish_id: Option<String>,
+}
+
+impl fmt::Display for UploadFailure {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.error.fmt(f)
+    }
+}
+
+impl std::error::Error for UploadFailure {}
+
+/// Posts a video in one call: `init`, then the sink, then the chunks. Returns the `publish_id`
+/// once TikTok has answered `201` to the final chunk; the post is processed afterwards, so read
+/// its status with [`super::status::publish_status`].
+///
+/// The sink is awaited before the first byte. When it fails nothing was sent, and the failure
+/// still carries the `publish_id` of the empty task.
+pub async fn upload_video(
+    http: &Http,
+    endpoints: &TikTokEndpoints,
+    access: &Secret<String>,
+    request: &InitRequest<'_>,
+    source: &dyn MediaSource,
+    mime: &str,
+    sink: &dyn UploadTaskSink,
+) -> Result<String, UploadFailure> {
+    let init = init_video(http, endpoints, access, request)
+        .await
+        .map_err(|error| UploadFailure {
+            error,
+            publish_id: None,
+        })?;
+    let task = UploadTask {
+        publish_id: init.publish_id.clone(),
+        upload_url: init.upload_url.clone(),
+        video_size: request.plan.video_size,
+    };
+    let known = Some(init.publish_id.clone());
+    if sink.task_started(&task).await.is_err() {
+        return Err(UploadFailure {
+            error: SdkError::new(
+                PLATFORM,
+                Phase::Upload,
+                ErrorClass::Retryable,
+                "task_not_saved",
+                "the upload task could not be kept, so no byte was sent",
+                &[],
+            ),
+            publish_id: known,
+        });
+    }
+    upload_chunks(http, &init.upload_url, source, &request.plan, mime)
+        .await
+        .map_err(|error| UploadFailure {
+            error,
+            publish_id: known.clone(),
+        })?;
+    Ok(init.publish_id)
 }
