@@ -5,7 +5,9 @@ in place; each one is listed here. Nothing is released or tagged yet.
 
 ## Added since the first live round (2026-11-20)
 
-- ,  and : build the as-is and the converted result outside Relay (the struct is ).
+- Relay is open source under the MIT License (`LICENSE`), with public documentation (`README.md`, `docs/guide.md`, `docs/platforms.md`), `CONTRIBUTING.md`, `SECURITY.md` and the Biwara Solution brand assets (`assets/brand/`).
+
+- `Prepared::measured`, `with_conversion` and `with_metadata`: build the as-is and the converted result outside Relay (the struct is `#[non_exhaustive]`).
 
 - `telegram`: a Telegram Bot API client (no OAuth: the bot token, checked before it goes into the URL path and redacted from every error). `Telegram::send_message`, `send_media` (photo, video, animation, audio, voice, document; by file id, URL or upload), `send_album` (2 to 10 items, uploads with `attach://`), `edit_message_text`, `edit_message_caption`, `delete_message`, `copy_message`, inline keyboards, `answer_callback_query`, `get_me`, `get_updates` (long polling), `set_webhook` / `delete_webhook` / `webhook_info`, `get_file` and `download_file` (up to 1 MiB), `webhook::verify_secret_token` and `parse_update`, `escape_html` and `escape_markdown_v2`, and the error reader (a 429 sets the error's `retry_after`, a migrated group names its new id). Not verified live; the error descriptions of the 400, 401, 403 and 409 answers are not on the pages read, so errors are classified by status.
 
