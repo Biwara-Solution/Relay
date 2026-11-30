@@ -1,11 +1,16 @@
 # Changelog
 
-Changes since `main` (commit cbb48cd). Relay is 0.1.0 with one consumer, so breaking changes are made
-in place; each one is listed here. Nothing is released or tagged yet.
+Relay follows [semantic versioning](https://semver.org) from its first release. While it is 0.x, a
+minor release may break the API; every break is listed under **Breaking changes**.
 
-## Added since the first live round (2026-11-20)
+## 0.1.0 (2026-11-30)
 
-- Relay is open source under the MIT License (`LICENSE`), with public documentation (`README.md`, `docs/guide.md`, `docs/platforms.md`), `CONTRIBUTING.md`, `SECURITY.md` and the Biwara Solution brand assets (`assets/brand/`).
+The first public release, under the MIT License. It lists everything since the crate was extracted
+from the Social-Network service (commit cbb48cd).
+
+### Added since the first live round (2026-11-20)
+
+- Relay is open source under the MIT License (`LICENSE`), with public documentation (`README.md`, `docs/guide.md`, `docs/platforms.md`), the API reference on GitHub Pages, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates, the Relay mark and the Biwara Solution brand assets (`assets/brand/`).
 
 - `Prepared::measured`, `with_conversion` and `with_metadata`: build the as-is and the converted result outside Relay (the struct is `#[non_exhaustive]`).
 
@@ -49,7 +54,7 @@ in place; each one is listed here. Nothing is released or tagged yet.
   shared with Threads (`threads::PublishWait` is the same type).- `meta`: the Graph API error reader shared by the Meta platforms.
 - `docs/design/meta-platforms.md`: findings and the design for Instagram and WhatsApp.
 - A live test for Threads (`RELAY_LIVE_THREADS_ACCESS_TOKEN`).
-## Breaking changes
+### Breaking changes
 
 - `TokenStore::require_reauth(account, code, expected_revision)` takes the revision the refusal was
   seen on; a store must ignore the flag when its stored revision is newer.
@@ -78,7 +83,7 @@ in place; each one is listed here. Nothing is released or tagged yet.
 - The `tokio` features of the library are only `time`: a consumer that relied on Relay to enable the
   runtime, macros, net, fs or sync features of Tokio must enable them itself.
 
-## Added
+### Added
 
 - `TokenManager::force_refresh`, `oauth::generate_state`, `oauth::verify_state`.
 - A float or text `expires_in` is read; a missing one is 3600 s when a refresh token is held.

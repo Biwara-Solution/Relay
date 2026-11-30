@@ -7,6 +7,8 @@
 
 <p align="center">
   <a href="https://github.com/Biwara-Solution/Relay/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Biwara-Solution/Relay/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Biwara-Solution/Relay/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Biwara-Solution/Relay?color=217AFF"></a>
+  <a href="https://biwara-solution.github.io/Relay/relay/"><img alt="API docs" src="https://img.shields.io/badge/docs-API%20reference-217AFF.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-217AFF.svg"></a>
   <img alt="Rust 1.99.1" src="https://img.shields.io/badge/rust-1.99.1-217AFF.svg">
   <img alt="unsafe forbidden" src="https://img.shields.io/badge/unsafe-forbidden-217AFF.svg">
@@ -17,6 +19,8 @@
   <a href="#platforms">Platforms</a> ·
   <a href="docs/guide.md">Guide</a> ·
   <a href="docs/platforms.md">Platform reference</a> ·
+  <a href="https://biwara-solution.github.io/Relay/relay/">API reference</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -73,11 +77,12 @@ for what is and is not verified on each.
 
 ## Quick start
 
-Relay is not on crates.io yet. Add it from Git and pin it to a tag or a commit, never to a branch:
+Relay is not on crates.io yet. Add it from Git and pin it to a release tag (or a commit), never to a
+branch:
 
 ```toml
 [dependencies]
-relay = { git = "https://github.com/Biwara-Solution/Relay.git", rev = "<commit sha>" }
+relay = { git = "https://github.com/Biwara-Solution/Relay.git", tag = "v0.1.0" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -142,7 +147,7 @@ model.
 | [Live tests](docs/live-tests.md) | running the clients against real accounts |
 | [Meta platforms design](docs/design/meta-platforms.md) | Instagram, Threads, Facebook and WhatsApp findings |
 | [Changelog](CHANGELOG.md) | every change, breaking ones first |
-| API docs | `cargo doc --open` |
+| [API reference](https://biwara-solution.github.io/Relay/relay/) | every public type and call (or `cargo doc --open` locally) |
 
 ## Develop
 
@@ -160,8 +165,8 @@ live tests or the fuzz targets. Every test talks to a local fake of the platform
 real service, and `tests/boundary.rs` fails if a database, queue, web-framework or cloud crate ever
 becomes a normal dependency. Five bounded fuzz targets live in [`fuzz/`](fuzz/README.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and [SECURITY.md](SECURITY.md)
-to report a vulnerability.
+See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, [SECURITY.md](SECURITY.md) to
+report a vulnerability, and the [code of conduct](CODE_OF_CONDUCT.md) for how we work together.
 
 ## Status
 

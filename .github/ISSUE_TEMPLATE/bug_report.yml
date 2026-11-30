@@ -1,0 +1,44 @@
+name: Bug report
+description: A call that fails, answers wrongly, or no longer matches the platform.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Never paste a token, app password, bot token, webhook secret or upload URL.**
+        A security problem goes to [SECURITY.md](https://github.com/Biwara-Solution/Relay/blob/main/SECURITY.md), not here.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [YouTube, TikTok, LinkedIn, Bluesky, Threads, Instagram, Facebook Pages, X, WhatsApp, Telegram, "Shared (http, token, oauth, rules, imaging)"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Relay version
+      description: The tag or commit you depend on.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: What you called
+      description: The function and the input, as a short code sample if you can.
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What happened
+      description: "The SdkError (platform, phase, class, status, code, message). Its message is already redacted; check it before you paste."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the platform says should happen
+      description: A link to the platform's documentation page helps a lot.
