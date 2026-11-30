@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 #![doc(
-    html_logo_url = "https://raw.githubusercontent.com/Biwara-Solution/Relay/main/assets/brand/biwara-mark.svg",
-    html_favicon_url = "https://raw.githubusercontent.com/Biwara-Solution/Relay/main/assets/brand/biwara-mark.svg"
+    html_logo_url = "https://raw.githubusercontent.com/Biwara-Solution/Relay/main/assets/brand/relay-mark.svg",
+    html_favicon_url = "https://raw.githubusercontent.com/Biwara-Solution/Relay/main/assets/brand/relay-mark.svg"
 )]
 //! Social platform clients for YouTube, TikTok, LinkedIn, Bluesky, Threads, Instagram, Facebook
 //! Pages, X, WhatsApp and Telegram, made by [Biwara Solution](https://biwarasolution.com) and

@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Relay by Biwara Solution: one Rust crate for ten social platforms">
   <rect width="1280" height="320" rx="24" fill="#0D0D0D"/>
   <rect x="0.5" y="0.5" width="1279" height="319" rx="23.5" fill="none" stroke="#292929"/>
-  <g transform="translate(96 74) scale(0.344)">
-    <g transform="translate(-94 -63)">
-      <path d="M313.671 63H188.259H187.985L156.307 181.223H281.994L313.671 63Z" fill="#217AFF"/>
-      <path d="M253.761 285.068H128.349H128.246L94 412.876L191.454 527.904H306.615L334.44 424.06H216.518L253.761 285.068Z" fill="#217AFF"/>
-      <path d="M335.239 424.06H460.651H460.754L495 296.251L397.546 181.223H282.385L254.56 285.068H372.482L335.239 424.06Z" fill="#217AFF"/>
+  <g transform="translate(96 94) scale(0.344)">
+    <g transform="translate(-63 -181)">
+      <path d="M128.12 285 L254.12 285 L189.0 528 L63.0 528Z" fill="#217AFF"/>
+      <path d="M282.49 181 L397.59 181 L494.99 296.3 L480.6 350 L355.0 350 L372.52 285 L254.52 285Z" fill="#217AFF"/>
     </g>
   </g>
   <text x="276" y="150" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="88" font-weight="600" fill="#F4F4F2" letter-spacing="-2">Relay</text>
