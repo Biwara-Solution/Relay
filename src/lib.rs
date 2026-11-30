@@ -1,5 +1,14 @@
 #![forbid(unsafe_code)]
-//! Reusable platform clients for YouTube, TikTok, LinkedIn, Bluesky, Threads and Instagram.
+#![doc(
+    html_logo_url = "https://raw.githubusercontent.com/Biwara-Solution/Relay/main/assets/brand/biwara-mark.svg",
+    html_favicon_url = "https://raw.githubusercontent.com/Biwara-Solution/Relay/main/assets/brand/biwara-mark.svg"
+)]
+//! Social platform clients for YouTube, TikTok, LinkedIn, Bluesky, Threads, Instagram, Facebook
+//! Pages, X, WhatsApp and Telegram, made by [Biwara Solution](https://biwarasolution.com) and
+//! released under the MIT License.
+//!
+//! Start with the [guide](https://github.com/Biwara-Solution/Relay/blob/main/docs/guide.md) and the
+//! [platform reference](https://github.com/Biwara-Solution/Relay/blob/main/docs/platforms.md).
 //!
 //! This crate is a leaf: it knows nothing of the service, its database or its queues. A caller
 //! supplies a `reqwest` client (through [`http::Http`]), a [`media::MediaSource`] and a
@@ -10,9 +19,10 @@
 //!
 //! Every module below is public API and follows semver once the crate is released.
 //!
-//! - **Entry points**: [`youtube`], [`tiktok`], [`linkedin`], [`bluesky`] and [`threads`], one
-//!   module per platform. Their sub-modules (`oauth`, `upload`, `publish`, `read`, `metrics`,
-//!   `rules`, ...) are public so that each call can be reached by its own path.
+//! - **Entry points**: [`youtube`], [`tiktok`], [`linkedin`], [`bluesky`], [`threads`],
+//!   [`instagram`], [`facebook`], [`x`], [`whatsapp`] and [`telegram`], one module per platform.
+//!   Their sub-modules (`oauth`, `upload`, `publish`, `read`, `metrics`, `rules`, ...) are public
+//!   so that each call can be reached by its own path.
 //! - **Shared building blocks**: [`http`], [`oauth`], [`token`], [`media`], [`rules`], [`metrics`],
 //!   [`meta`] (what the Meta platforms share), [`imaging`], [`clock`], [`secret`] and [`error`].
 //!   The most used names are re-exported at the crate root.

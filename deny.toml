@@ -12,7 +12,7 @@ ignore = [
 
 [licenses]
 version = 2
-# Relay itself has no licence yet (the owner decides), so a private crate is not checked.
+# Relay itself is MIT (LICENSE). It is `publish = false`, so cargo-deny treats it as private and skips it.
 private = { ignore = true }
 allow = [
     "MIT",

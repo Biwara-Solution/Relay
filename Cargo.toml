@@ -3,10 +3,16 @@ name = "relay"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99.1"
-license = "UNLICENSED"
+license = "MIT"
+# Not on crates.io yet (the name `relay` is taken there): use it as a Git dependency.
 publish = false
-description = "Relay: reusable platform clients (YouTube, TikTok, LinkedIn, Bluesky) with typed results and honest error classes."
+description = "Social platform clients for YouTube, TikTok, LinkedIn, Bluesky, Threads, Instagram, Facebook, X, WhatsApp and Telegram, with typed results and honest error classes."
+authors = ["Biwara Solution <contact@biwarasolution.com>"]
 repository = "https://github.com/Biwara-Solution/Relay"
+homepage = "https://github.com/Biwara-Solution/Relay"
+readme = "README.md"
+keywords = ["social-media", "oauth", "youtube", "bluesky", "api-client"]
+categories = ["api-bindings", "web-programming::http-client", "asynchronous"]
 
 [features]
 # Opt-in live tests against the real platforms (tests/live). Off by default, never used in CI.
