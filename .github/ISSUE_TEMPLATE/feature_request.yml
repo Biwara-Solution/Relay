@@ -1,0 +1,23 @@
+name: Feature request
+description: A platform call, a platform, or a building block Relay does not have yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The task in your application, not the API you imagine for it.
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Platform documentation
+      description: Links to the pages that describe the call or limit.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Helping
+      options:
+        - label: I can test it against a real account.
+        - label: I would like to open the pull request myself.

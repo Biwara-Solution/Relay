@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Biwara-Solution/Relay/security/advisories/new
+    about: Report it privately, never in a public issue.
+  - name: Read the guide
+    url: https://github.com/Biwara-Solution/Relay/blob/main/docs/guide.md
+    about: How the HTTP core, errors, tokens, media and rules work.
