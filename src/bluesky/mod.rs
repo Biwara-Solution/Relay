@@ -1,4 +1,6 @@
-//! Bluesky client: filled in by the Bluesky task.
+//! Bluesky client: a session from a handle and an app password, posts with rich-text facets
+//! (links, hashtags, mentions), image blobs, video, replies, reposts, reading a record back and the
+//! numbers of a post from the public AppView.
 
 pub mod blob;
 pub mod errors;
