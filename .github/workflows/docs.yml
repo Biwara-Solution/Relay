@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     name: build the API reference
-    runs-on: biwara-ci
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +40,7 @@ jobs:
   deploy:
     name: publish to GitHub Pages
     needs: build
-    runs-on: biwara-ci
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
