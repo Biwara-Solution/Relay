@@ -27,7 +27,7 @@ concurrency:
 jobs:
   supply-chain:
     name: audit and deny
-    runs-on: biwara-ci
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
