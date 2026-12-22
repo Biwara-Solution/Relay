@@ -3,6 +3,12 @@
 Relay follows [semantic versioning](https://semver.org) from its first release. While it is 0.x, a
 minor release may break the API; every break is listed under **Breaking changes**.
 
+## Unreleased
+
+### Security
+
+- `serde_json` 1.0.157 (from 1.0.154): RUSTSEC-2026-0649, RUSTSEC-2026-0650 (a crafted JSON document could overflow the stack) and RUSTSEC-2026-0659. `serde` 1.0.230 and `pin-project-lite` 0.2.19 replace yanked releases. Relay pins exact versions, so a service that uses it can only take these fixes by moving to this commit.
+
 ## 0.1.0 (2026-11-30)
 
 The first public release, under the MIT License. It lists everything since the crate was extracted

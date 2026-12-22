@@ -48,8 +48,8 @@ pdf-writer = "=0.15.0"
 png = "=0.18.1"
 rand = "=0.10.3"
 reqwest = { version = "=0.13.5", default-features = false, features = ["json", "rustls", "stream"] }
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
 sha2 = "=0.11.1"
 thiserror = "=2.0.21"
 # Only tokio::time is used by the library (sleep and timeout). The runtime, macros, net, fs and sync features belong to the tests and examples, see dev-dependencies.
