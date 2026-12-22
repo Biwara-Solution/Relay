@@ -40,7 +40,7 @@ jobs:
   deploy:
     name: publish to GitHub Pages
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: biwara-ci
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
