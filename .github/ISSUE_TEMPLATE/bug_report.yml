@@ -19,7 +19,7 @@ body:
     attributes:
       label: Relay version
       description: The tag or commit you depend on.
-      placeholder: v0.1.0
+      placeholder: v0.1.1
     validations:
       required: true
   - type: textarea
