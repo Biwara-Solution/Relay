@@ -15,8 +15,8 @@ in the release notes if you wish.
 
 ## Supported versions
 
-Relay is at 0.1 and has no released versions yet. Fixes land on `main`; pin to a commit at or after
-the fix.
+Relay is at 0.1. Security fixes go into a new release; only the latest release is supported, so move
+your pin to it.
 
 ## What is in scope
 

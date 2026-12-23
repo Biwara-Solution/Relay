@@ -82,7 +82,7 @@ branch:
 
 ```toml
 [dependencies]
-relay = { git = "https://github.com/Biwara-Solution/Relay.git", tag = "v0.1.0" }
+relay = { git = "https://github.com/Biwara-Solution/Relay.git", tag = "v0.1.1" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
